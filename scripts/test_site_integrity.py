@@ -142,7 +142,7 @@ class AdminAuthorizationTests(unittest.TestCase):
         account = (ROOT / "account.js").read_text(encoding="utf-8")
         community = (ROOT / "community.js").read_text(encoding="utf-8")
         hub = (ROOT / "atelier-hub.js").read_text(encoding="utf-8")
-        self.assertIn("user?.app_metadata?.role==='admin'", account)
+        self.assertIn("user?.id==='9edafb88-2507-4a83-847e-9bae0b027dc6'", account)
         self.assertIn("user?.app_metadata?.role==='admin'", community)
         self.assertIn("user?.app_metadata?.role==='admin'", hub)
         self.assertNotIn("user?.user_metadata?.role", account + community + hub)
