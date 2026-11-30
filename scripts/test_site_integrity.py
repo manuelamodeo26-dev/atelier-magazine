@@ -143,8 +143,8 @@ class AdminAuthorizationTests(unittest.TestCase):
         community = (ROOT / "community.js").read_text(encoding="utf-8")
         hub = (ROOT / "atelier-hub.js").read_text(encoding="utf-8")
         self.assertIn("user?.id==='9edafb88-2507-4a83-847e-9bae0b027dc6'", account)
-        self.assertIn("user?.app_metadata?.role==='admin'", community)
-        self.assertIn("user?.app_metadata?.role==='admin'", hub)
+        self.assertIn("user?.id==='9edafb88-2507-4a83-847e-9bae0b027dc6'", community)
+        self.assertIn("user?.id==='9edafb88-2507-4a83-847e-9bae0b027dc6'", hub)
         self.assertNotIn("user?.user_metadata?.role", account + community + hub)
 
     def test_maintenance_bypass_requires_admin_access_event(self):
