@@ -16,6 +16,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 API_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 MAX_SOURCE_CHARS = 12000
+MIN_SOURCE_CHARS = 1000
 QUOTA_EXHAUSTED_FOR_RUN = False
 AI_PROVIDER_UNAVAILABLE_FOR_RUN = False
 AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
@@ -76,6 +77,28 @@ def fetch_article_text(url):
             if "html" not in content_type:
                 return ""
             raw = response.read(900000).decode("utf-8", errors="replace")
+        # Prefer structured articleBody data when publishers expose it.
+        bodies = []
+        for match in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw, re.I | re.S):
+            try:
+                payload = json.loads(match.group(1).strip())
+            except (ValueError, TypeError):
+                continue
+            stack = payload if isinstance(payload, list) else [payload]
+            while stack:
+                item = stack.pop()
+                if isinstance(item, list):
+                    stack.extend(item)
+                elif isinstance(item, dict):
+                    body = item.get("articleBody")
+                    if isinstance(body, str) and len(body.strip()) > 1000:
+                        bodies.append(re.sub(r"\s+", " ", body).strip())
+                    for key in ("@graph", "mainEntity", "subjectOf"):
+                        value = item.get(key)
+                        if isinstance(value, (dict, list)):
+                            stack.append(value)
+        if bodies:
+            return max(bodies, key=len)[:MAX_SOURCE_CHARS]
         parser = ArticleTextParser()
         parser.feed(raw)
         return "\n".join(parser.parts)[:MAX_SOURCE_CHARS]
@@ -88,12 +111,21 @@ def _word_count(value):
 
 
 def is_valid_editorial_summary(summary, level):
-    """Enforce the mandatory THE ATELIER VERSE editorial format."""
+    """Enforce paragraph, length and central-highlight requirements."""
     if level not in ("standard", "approfondimento") or not isinstance(summary, str):
         return False
     paragraphs = [part.strip() for part in re.split(r"\n\s*\n", summary) if part.strip()]
     words = _word_count(summary)
-    return 4 <= len(paragraphs) <= 5 and 300 <= words <= 400
+    if not (4 <= len(paragraphs) <= 5 and 300 <= words <= 400):
+        return False
+    if any(re.match(r"^(?:#{1,6}\s|[-*]\s|\d+[.)]\s)", p) for p in paragraphs):
+        return False
+    marked = [(i, m.group(1).strip()) for i, p in enumerate(paragraphs)
+              for m in re.finditer(r"\*\*([^*]+)\*\*", p)]
+    if len(marked) != 1 or marked[0][0] != 2:
+        return False
+    sentence = marked[0][1]
+    return 15 <= len(sentence) <= 220 and sentence.endswith((".", "!", "?"))
 
 
 def generate_editorial_summary(article, source_text):
@@ -106,7 +138,7 @@ def generate_editorial_summary(article, source_text):
     title = str(article.get("title") or "").strip()
     combined = "\n\n".join(part for part in (title, excerpt, source_text.strip()) if part)
     combined = combined[:MAX_SOURCE_CHARS]
-    if len(combined) < 500:
+    if len(source_text.strip()) < MIN_SOURCE_CHARS or len(combined) < 1200:
         return "", ""
 
     prompt = (
@@ -121,14 +153,13 @@ def generate_editorial_summary(article, source_text):
         "concetti. Usa un italiano naturale, contemporaneo e preciso, senza gergo inutile e senza "
         "tono scolastico o pubblicitario. Apri spiegando chiaramente che cosa è successo e perché "
         "è interessante; sviluppa i fatti, il contesto e i dettagli concreti; spiega le possibili "
-        "ricadute sul settore solo se supportate dalla fonte. Inserisci nel terzo paragrafo una "
-        "frase centrale che riassuma il punto più importante: sarà evidenziata in grassetto sul sito, "
-        "quindi deve essere autonoma, informativa e non generica. Chiudi con una conclusione utile. "
-        "Non usare titoli, elenchi o sottotitoli nei paragrafi. Se la fonte è troppo povera per "
-        "una sintesi affidabile, restituisci JSON con level 'standard' e paragraphs come array vuoto. "
+        "ricadute sul settore solo se supportate dalla fonte. Nel terzo paragrafo inserisci UNA "
+        "sola frase autonoma e informativa racchiusa tra **due coppie di asterischi**; non usare "
+        "grassetto altrove. Chiudi con una conclusione utile. Non usare titoli, elenchi, sottotitoli "
+        "o frasi riempitive. Se la fonte è troppo povera, restituisci paragraphs come array vuoto. "
         "Non aggiungere fatti non presenti nel materiale.\n\n"
         "Rispondi esclusivamente in JSON valido con le chiavi 'level' (standard o approfondimento) "
-        "e 'paragraphs' (array di 3-5 paragrafi, secondo la lunghezza scelta).\n\n"
+        "e 'paragraphs' (array di 4 o 5 paragrafi).\n\n"
         "TITOLO: " + title + "\n"
         "FONTE: " + str(article.get("source") or "") + "\n"
         "MATERIALE DISPONIBILE:\n" + combined
@@ -164,6 +195,9 @@ def generate_editorial_summary(article, source_text):
             return "", ""
         if not min_words <= words <= max_words:
             print("{}: articolo scartato ({} parole).".format(provider, words))
+            return "", ""
+        if not is_valid_editorial_summary(summary, level):
+            print("{}: frase centrale o struttura non valida.".format(provider))
             return "", ""
         return summary, level
 

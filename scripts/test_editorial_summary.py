@@ -16,6 +16,7 @@ class EditorialSummaryTests(unittest.TestCase):
     def _response(self, level="standard"):
         count = 4
         paragraphs = [" ".join(["moda"] * 80) for _ in range(count)]
+        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 70)
         body = json.dumps({
             "choices": [{
                 "finish_reason": "stop",
@@ -32,6 +33,7 @@ class EditorialSummaryTests(unittest.TestCase):
     def _gemini_response(self, level="standard"):
         count = 4
         paragraphs = [" ".join(["moda"] * 90) for _ in range(count)]
+        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 80)
         body = json.dumps({
             "candidates": [{
                 "content": {"parts": [{"text": json.dumps({
@@ -52,7 +54,9 @@ class EditorialSummaryTests(unittest.TestCase):
         }
 
     def test_summary_format_validator_accepts_only_complete_editorial_summaries(self):
-        valid = "\n\n".join([" ".join(["moda"] * 80) for _ in range(4)])
+        valid_parts = [" ".join(["moda"] * 80) for _ in range(4)]
+        valid_parts[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 70)
+        valid = "\n\n".join(valid_parts)
         self.assertTrue(editorial_summary.is_valid_editorial_summary(valid, "standard"))
         short = "\n\n".join([" ".join(["moda"] * 50) for _ in range(3)])
         self.assertFalse(editorial_summary.is_valid_editorial_summary(short, "standard"))
@@ -62,8 +66,12 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertTrue(editorial_summary.is_valid_editorial_summary(valid, "approfondimento"))
         too_long = "\n\n".join([" ".join(["moda"] * 85) for _ in range(5)])
         self.assertFalse(editorial_summary.is_valid_editorial_summary(too_long, "standard"))
-        valid_deep = "\n\n".join([" ".join(["moda"] * 90) for _ in range(4)])
+        deep_parts = [" ".join(["moda"] * 90) for _ in range(4)]
+        deep_parts[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 80)
+        valid_deep = "\n\n".join(deep_parts)
         self.assertTrue(editorial_summary.is_valid_editorial_summary(valid_deep, "approfondimento"))
+        missing_central = valid.replace("**Questa è la frase centrale che riassume il dato principale.** ", "")
+        self.assertFalse(editorial_summary.is_valid_editorial_summary(missing_central, "standard"))
 
     def test_uses_groq_chat_completions_and_json_mode(self):
         response = self._response()

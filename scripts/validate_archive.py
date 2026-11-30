@@ -86,12 +86,19 @@ def validate_payload(payload):
         except ValueError:
             errors.append(label + "data non valida.")
         summary = article.get("editorial_summary")
+        editorial_status = article.get("editorial_status", "pending")
+        if editorial_status not in ("pending", "ready", "source_unavailable", "generation_deferred"):
+            errors.append(label + "stato editoriale non riconosciuto.")
         if summary:
             if not is_valid_editorial_summary(summary, article.get("editorial_level")):
                 errors.append(label + "sintesi editoriale fuori standard.")
+            if editorial_status != "ready":
+                errors.append(label + "sintesi presente ma stato editoriale diverso da ready.")
             stored_count = article.get("editorial_word_count")
-            if stored_count is not None and stored_count != _word_count(summary):
-                errors.append(label + "conteggio parole della sintesi non coerente.")
+            if type(stored_count) is not int or stored_count != _word_count(summary):
+                errors.append(label + "conteggio parole mancante o non coerente.")
+        elif article.get("editorial_level") or article.get("editorial_word_count") is not None:
+            errors.append(label + "metadati editoriali presenti senza sintesi.");
         if article.get("image_verified") is True:
             image = urlparse(str(article.get("image", "")))
             if image.scheme != "https" or not image.netloc:

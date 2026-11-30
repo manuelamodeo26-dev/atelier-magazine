@@ -32,7 +32,7 @@ MAX_PER_FEED = 18
 MAX_ARTICLES = 180
 MAX_AGE_DAYS = 120
 MAX_SUMMARIES_PER_RUN = 12  # Keep each editorial backfill batch bounded; continue on the next scheduled run.
-EDITORIAL_REBUILD_VERSION = "2026-11-12-atelier-editorial-v2"
+EDITORIAL_REBUILD_VERSION = "2026-12-01-atelier-editorial-v3"
 MAX_IMAGE_BACKFILLS_PER_RUN = 18
 IMAGE_BACKFILL_RETRY_HOURS = 12
 EDITORIAL_QUOTA_RETRY_HOURS = 24
@@ -680,29 +680,7 @@ def main():
         fresh.extend(items)
 
     if not fresh:
-        print("Nessun nuovo articolo: archivio precedente preservato.")
-        if not previous:
-            raise SystemExit("Archivio vuoto e nessun nuovo articolo utilizzabile: aggiornamento annullato.")
-        try:
-            with open(OUT, encoding="utf-8") as file:
-                payload = json.load(file)
-            archive_status = archive_status_from_previous(payload, len(previous), successful_feeds)
-            if (payload.get("feed_status") != feed_status
-                    or payload.get("feeds_ok") != successful_feeds
-                    or payload.get("archive_status") != archive_status):
-                payload["updated_at"] = datetime.now(timezone.utc).isoformat()
-                payload["archive_status"] = archive_status
-                payload["feeds_ok"] = successful_feeds
-                payload["feeds_total"] = len(FEEDS)
-                payload["feed_status"] = feed_status
-                temporary = OUT + ".tmp"
-                with open(temporary, "w", encoding="utf-8") as file:
-                    json.dump(payload, file, ensure_ascii=False, indent=2)
-                    file.write("\n")
-                os.replace(temporary, OUT)
-        except (OSError, ValueError, TypeError) as exc:
-            print("Stato feed non salvato: {}.".format(type(exc).__name__))
-        return
+        print("Nessuna nuova notizia dai feed: continuo il backfill dell’archivio esistente.")
 
     # Do not re-import or overwrite stories already in the archive.
     # Normalize every URL before comparing so tracking parameters and URL
@@ -788,9 +766,8 @@ def main():
             if not article.get("author") and metadata.get("author"):
                 article["author"] = metadata["author"]
 
-    # Generate a small batch of source-grounded editorial summaries per run.
-    # The publisher excerpt remains the fallback whenever source text is thin
-    # or the optional AI service is unavailable.
+    # Process existing articles even when RSS has no new entries. Publisher
+    # excerpts are metadata only and are never substituted for editorial copy.
     editorial_api_retry_after = prior_payload.get("editorial_api_retry_after")
     has_ai_provider = bool(os.getenv("GROQ_API_KEY", "").strip() or os.getenv("GEMINI_API_KEY", "").strip())
     # Gemini fallback is attempted within one generation attempt. A persisted
@@ -823,12 +800,17 @@ def main():
                 article["editorial_summary"] = summary
                 article["editorial_level"] = level
                 article["editorial_word_count"] = len(re.findall(r"\b[\wÀ-ÖØ-öø-ÿ’'-]+\b", summary, flags=re.UNICODE))
+                article["editorial_status"] = "ready"
                 article.pop("editorial_retry_after", None)
                 article.pop("editorial_attempted_at", None)
                 print("Sintesi editoriale generata: {}".format(article.get("title", "")[:90]))
             else:
                 attempted_at = datetime.now(timezone.utc)
                 article["editorial_attempted_at"] = attempted_at.isoformat()
+                article["editorial_status"] = (
+                    "source_unavailable" if len(source_text.strip()) < 1000
+                    else "generation_deferred"
+                )
                 global_retry_after = editorial_global_retry_after(attempted_at)
                 if editorial_summary.QUOTA_EXHAUSTED_FOR_RUN:
                     article["editorial_retry_after"] = global_retry_after
@@ -844,7 +826,10 @@ def main():
     elif has_ai_provider and not editorial_api_ready:
         print("Quota AI in pausa fino a {}: evito richieste inutili.".format(editorial_api_retry_after))
     else:
-        print("Nessun provider AI configurato: si mantiene il testo originale delle fonti.")
+        for article in articles:
+            if not article.get("editorial_summary"):
+                article["editorial_status"] = "generation_deferred"
+        print("Nessun provider AI configurato: nessun estratto viene promosso ad articolo editoriale.")
 
     # Verify images for new articles and the bounded archive backfill batch.
     new_urls = {canonical_url(item.get("url")) for item in fresh}

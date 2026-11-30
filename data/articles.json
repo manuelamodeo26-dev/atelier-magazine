@@ -1,5 +1,5 @@
 {
-  "editorial_rebuild_version": "2026-11-12-atelier-editorial-v2",
+  "editorial_rebuild_version": "2026-12-01-atelier-editorial-v3",
   "editorial_api_retry_after": "2026-11-30T19:48:12.938686+00:00",
   "archive_status": "active",
   "updated_at": "2026-11-30T19:18:51.915312+00:00",
@@ -69,7 +69,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/come-abbinare-il-rosso-idee-outfit-feste-natale-capodanno",
@@ -85,7 +86,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/gallery/opening-boutique-novita-2026",
@@ -101,7 +103,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/kolor-sceglie-zara-per-il-debutto-nel-mondo-kidswear-502495/",
@@ -119,7 +122,8 @@
       "image_retry_after": "2026-12-01T07:18:48.759181+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/fondotinta-dermacol-make-up-cover-correttore-over-50-black-friday-2026",
@@ -135,7 +139,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/bernard-arnault-affida-a-damien-bertrand-il-timone-di-louis-vuitton-502468/",
@@ -151,7 +156,8 @@
       "language": "it",
       "image_width": 2560,
       "image_height": 1527,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/objet-petit-a-il-desiderio-e-linvisibile-attraverso-le-ricerche-di-tre-giovani-artisti-a-pesaro/",
@@ -167,7 +173,8 @@
       "language": "it",
       "image_width": 1000,
       "image_height": 1000,
-      "image_format": "png"
+      "image_format": "png",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/progetti-e-iniziative/cento-mostre-per-cento-giovani-artisti-il-progetto-bcc-artecultura/",
@@ -183,7 +190,8 @@
       "language": "it",
       "image_width": 2154,
       "image_height": 1195,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/lululemon-holiday-connect-2026-collezione-ispirazione",
@@ -199,7 +207,8 @@
       "language": "it",
       "image_width": 1008,
       "image_height": 567,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/teaser-metiers-dart-2027-chanel",
@@ -215,7 +224,8 @@
       "language": "it",
       "image_width": 1088,
       "image_height": 612,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/trucco-giapponese-come-mettere-blush-per-ringiovanire-viso",
@@ -231,7 +241,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPS2NMRXRMNVFuU1ZBX0dkcFA3LVZoN1BIRzhRa3ZoR1VPYi1CR3U3Zi1lVlVsZDlHMVlTaDRyTjRCdFVneVNYQk4tNVJpcFhBSy1QczQxQzQ5TWJIVW1KVU5rUTN1bm42Q1dMUGM5aEg2am5lakFVU1AtWEo5eDRub3Nn?oc=5",
@@ -249,7 +260,8 @@
       "image_retry_after": "2026-12-01T07:18:48.759181+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/nasa-lancia-nello-spazio-una-luce-d-artista-di-tony-oursler",
@@ -265,7 +277,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/fabiana-filippi-maglioni-cardo-campagna-di-natale",
@@ -281,7 +294,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/da-nicola-da-urbino-ai-vetri-veneziani-58-capolavori-rinascimentali-arrivano-a-mantova",
@@ -297,7 +311,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/archeologia/oria-brindisi-torna-accessibile-santuario-di-demetra-persefone-luogo-di-culto-della-civilta-messapica",
@@ -313,7 +328,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/unghie-minimaliste-anni-90-tendenza-autunno-inverno",
@@ -329,7 +345,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/da-dove-nascono-le-immagini-alain-urrutia-ci-porta-in-un-viaggio-dentro-alla-memoria-della-pittura/",
@@ -345,7 +362,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 682,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15a0FWdGd6YTNwdEZYaTAxLUFZTE92cDllclpha2VSYS1MY0N5ZzV3X1EtR3JWckdyWEJpam1sN1otY3hteXpzM3ZiOUZYaXhkN3c?oc=5",
@@ -358,7 +376,8 @@
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15a0FWdGd6YTNwdEZYaTAxLUFZTE92cDllclpha2VSYS1MY0N5ZzV3X1EtR3JWckdyWEJpam1sN1otY3hteXpzM3ZiOUZYaXhkN3c?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/palazzo-corsini-roma-mostra-la-regina-della-cultura-cristina-di-svezia-a-roma",
@@ -374,7 +393,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 605,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/archeologia/pompei-apre-necropoli-di-porta-nocera-restauri-si-potranno-seguire-direttamente-in-cantiere",
@@ -390,7 +410,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/musica/sulle-infinite-possibilita-del-suono-intervista-a-davide-boosta-dileo/",
@@ -406,7 +427,8 @@
       "language": "it",
       "image_width": 4000,
       "image_height": 5333,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/location-particolari-matrimoni-italia-luoghi-straordinari-foto",
@@ -422,7 +444,8 @@
       "language": "it",
       "image_width": 1075,
       "image_height": 1600,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/come-racconta-vita-un-santo-con-pochi-tratti-mostra-di-jean-blanchaert-varese",
@@ -438,7 +461,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/firenze-palazzo-davanzati-quattrocento-si-racconta-attraverso-tre-capolavori-degli-uffizi",
@@ -454,7 +478,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mercato/karen-archey-per-zero-10-il-digitale-alla-prova-del-sistema-dellarte/",
@@ -470,7 +495,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 858,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/teatro/in-scena-gli-spettacoli-e-i-festival-della-settimana-dal-30-novembre-al-6-dicembre/",
@@ -486,7 +512,8 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 1066,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/correttore-maybelline-bestseller-black-friday-2026",
@@ -502,7 +529,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/marina-abramovic-stile",
@@ -518,7 +546,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/gallery/matrimonio-a-treviso-giulia-tieppo-abito-da-sposa-giambattista-valli",
@@ -534,7 +563,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/pranzi-di-natale-abbinamenti-franciacorta",
@@ -550,7 +580,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/in-heal-kate-middleton-racconta-il-suo-percorso-di-guarigione",
@@ -566,7 +597,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/clementine-vaughn-figlia-claudia-schiffer-al-bal-des-debutantes-abito-chloe",
@@ -582,7 +614,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/sneakers-nike-nere-preferite-kaia-gerber-modelli-black-friday-2026",
@@ -600,7 +633,8 @@
       "image_retry_after": "2026-12-01T01:33:16.805720+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/film-e-serie-tv/digger-nellultimo-film-di-inarritu-la-catastrofe-diventa-spettacolo/",
@@ -616,7 +650,8 @@
       "language": "it",
       "image_width": 1148,
       "image_height": 765,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/immagini-ingannano-lo-sguardo-roccasalva-marwitz-alla-fondazione-bonollo-di-thiene-vicenza",
@@ -632,7 +667,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/cinquant-anni-di-arte-italiana-indagano-volto-umano-al-museo-diocesano-di-vicenza",
@@ -648,7 +684,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/armani-gli-eredi-valutano-di-entrare-nella-cessione-del-15-loreal-verso-il-10-502391/",
@@ -664,7 +701,8 @@
       "language": "it",
       "image_width": 1500,
       "image_height": 1044,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/richemont-il-tribunale-di-firenze-da-ragione-ai-lavoratori-pakistani-di-z-production-502385/",
@@ -680,7 +718,8 @@
       "language": "it",
       "image_width": 2048,
       "image_height": 1536,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMickFVX3lxTE9nSEg0NmdReG5xUExqa2Q2d24zMGI3M0l3RWE2SzBhdXN1UkpuQXVPemJSM1dKWmM2dWI4SXJ6cWFLamMyVWZ1Q0ZCMUtTMHkyRGVscEJOSDV6eG5FV2d1Z0xnWF91cjhuY1pNT2RwUzQ1QQ?oc=5",
@@ -698,7 +737,8 @@
       "image_retry_after": "2026-12-01T01:33:16.805720+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/miniconf-presenta-blumy-il-suo-primo-fashion-brand-per-pre-teen-502349/",
@@ -716,7 +756,8 @@
       "image_retry_after": "2026-12-01T01:33:16.805720+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/mia-goth-migliori-look-stile",
@@ -732,7 +773,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/cartoleria-luogo-dei-sogni-pettinaroli",
@@ -748,7 +790,8 @@
       "language": "it",
       "image_width": 1072,
       "image_height": 603,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/progetti-e-iniziative/le-nuove-opere-di-gemellarte-2026-arte-pubblica-tra-italia-e-francia/",
@@ -764,7 +807,8 @@
       "language": "it",
       "image_width": 1500,
       "image_height": 2000,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/chanel-arriva-a-roma-sulle-note-di-viola-valentino-502377/",
@@ -780,7 +824,8 @@
       "language": "it",
       "image_width": 1814,
       "image_height": 900,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/gas-lights-on-the-party-edit-il-denim-si-accende-per-brillare-in-ogni-occasione-502359/",
@@ -796,7 +841,8 @@
       "language": "it",
       "image_width": 1500,
       "image_height": 750,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/nellarte-di-alberto-gianfreda-la-forma-sopravvive-alla-propria-frantumazione/",
@@ -812,7 +858,8 @@
       "language": "it",
       "image_width": 4480,
       "image_height": 6720,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/rilancio-per-atlantic-stars-il-nuovo-azionista-punta-sullo-sviluppo-internazionale-500987/",
@@ -828,7 +875,8 @@
       "language": "it",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/di-chi-sono-gli-oggetti-nei-musei-grande-progetto-humboldt-forum-berlino",
@@ -846,7 +894,8 @@
       "editorial_retry_after": "2026-11-30T19:48:12.938686+00:00",
       "image_width": 1280,
       "image_height": 818,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/mangiare-proteine-prima-di-dormire-benefici-favorisce-massa-muscolare-sazieta-sonno",
@@ -862,7 +911,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/isabelle-huppert-torino-film-festival-2026-look-balenciaga",
@@ -878,7 +928,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/zendaya-e-tom-holland-avrebbero-comprato-una-casa-da-108-milioni-di-dollari/",
@@ -894,7 +945,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/migliori-smartphone-da-regalare-a-natale-accessori-utili-per-spendere-meno/",
@@ -910,7 +962,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/giorgio-cassetta-storie-di-mare-la-mia-prima-barca-un-tappo-di-sughero/",
@@ -926,7 +979,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/casa-piccola-a-barcellona-ristrutturazione-lucernario-blu-colori/",
@@ -942,7 +996,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/italia-vince-coppa-davis-2026",
@@ -958,7 +1013,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/in-australia-la-citta-di-sydney-paga-40-artisti-per-aiutarli-a-restare-in-citta-ecco-perche",
@@ -974,7 +1030,8 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 821,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/archeologia/sotto-foligno-riaffiora-la-citta-romana-scoperto-un-anfiteatro-monumentale-di-120-metri/",
@@ -992,7 +1049,8 @@
       "image_retry_after": "2026-11-30T13:30:44.671852+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/novantanni-di-eur-roma-e-il-confronto-con-uneredita-storica-ingombrante/",
@@ -1008,7 +1066,8 @@
       "language": "it",
       "image_width": 714,
       "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/pelo-di-cane-e-sangue-di-bue-la-nuova-personale-di-giuseppe-abate-a-venezia/",
@@ -1026,7 +1085,8 @@
       "editorial_retry_after": "2026-11-30T07:04:38.775963+00:00",
       "image_width": 684,
       "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/arte-della-resistenza-e-della-riparazione-in-senegal-il-racconto-della-biennale-di-dakar-2026/",
@@ -1042,7 +1102,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 768,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/atanasio-soldati-e-franco-fontana-due-sguardi-sulla-geometria-e-sul-colore/",
@@ -1058,7 +1119,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 683,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/fumetti-e-illustrazione/magnus-il-fumetto-come-arte-totale-a-bologna-una-mostra-nel-segno-della-contaminazione/",
@@ -1074,7 +1136,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 738,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/viaggi/a-bistagno-davanti-ai-gessi-di-giulio-monteverde-scultore-che-tolse-angeli-promessa-eternita",
@@ -1090,7 +1153,8 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 822,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/design/larcheologia-affettiva-del-guardaroba-perche-conserviamo-cio-che-non-indossiamo-piu/",
@@ -1106,7 +1170,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 806,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/stefano-russo-porta-pietrasanta-ceramica-raku-per-interrogare-coscienza-nell-era-degli-algoritmi",
@@ -1122,7 +1187,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mercato/cambi-mette-allasta-i-grandi-maestri-dellarte-moderna-e-contemporanea/",
@@ -1138,7 +1204,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 748,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/turismo/peru-cinque-itinerari-per-scoprire-paese-seguendo-nuove-tendenze-viaggio-del-2027",
@@ -1154,7 +1221,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fazJuVVprTHVydjBmckpFT1VnOVlvVWtBUGZseWhlOENnTHQ2cnNlMVI2SEQxUWd3NVJOMmdwQ01ZcXg2b2JKMUY3SGVUU0RVbVdfTlhwRkVhaTc1cm9RNQ?oc=5",
@@ -1172,7 +1240,8 @@
       "image_retry_after": "2026-11-30T13:30:44.671852+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/natura-non-e-uno-spettacolo-da-osservare-dodici-artisti-ortisei",
@@ -1188,7 +1257,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/balsamo-labbra-coreano-haruharu-wonder-black-friday-2026",
@@ -1204,7 +1274,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/fotografia/other-identity-231-altre-forme-di-identita-culturali-e-pubbliche-roberto-kusterle/",
@@ -1220,7 +1291,8 @@
       "language": "it",
       "image_width": 1155,
       "image_height": 1417,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/cinema-teatro-e-tv/programmi-tv-arte-5-dicembre-2026",
@@ -1236,7 +1308,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/calendari-avvento-beauty-acqua-di-parma-guerlain/",
@@ -1252,7 +1325,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/venus-alfa-cyberfemminismo-arte-digitale-e-corpi-in-rivolta/",
@@ -1268,7 +1342,8 @@
       "language": "it",
       "image_width": 1550,
       "image_height": 860,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/cappotti-black-friday-2026",
@@ -1284,7 +1359,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/elezioni-spagna-2026-date-previsioni-programmi-diritti",
@@ -1300,7 +1376,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/skincare-nad-migliori-prodotti-invecchiamento",
@@ -1316,7 +1393,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/manucurist-smalto-active-smooth-per-manicure-nude-black-friday-2026",
@@ -1332,7 +1410,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/ghostlighting-psicologia-manipolazione-relazione-coppia-consigli",
@@ -1348,7 +1427,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/l-amore-non-va-in-vacanza-film-2006",
@@ -1364,7 +1444,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/linoleum-ritorno-inaspettato-rivestimento-naturale-sostenibile-tendenza/",
@@ -1380,7 +1461,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/casa-di-montagna-stile-rustico-colori-geometrie/",
@@ -1396,7 +1478,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/quando-guido-strazza-attraverso-sud-america-pisa-mostra-sugli-anni-1948-1954",
@@ -1414,7 +1497,8 @@
       "editorial_retry_after": "2026-11-29T13:24:56.430873+00:00",
       "image_width": 1800,
       "image_height": 924,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/musei/in-germania-un-museo-si-trasforma-in-palestra-kunstpalast-dusseldorf",
@@ -1430,7 +1514,8 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 821,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/asia-argento-collant-grigi-decollete-mandorla-torino-film-festival-2026-look",
@@ -1446,7 +1531,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/sneakers-salomon-donna-black-friday-2026",
@@ -1462,7 +1548,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/da-ensor-a-warhol-il-kmska-di-anversa-riscrive-il-percorso-della-sua-collezione/",
@@ -1478,7 +1565,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 683,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/28/blumarine-e-david-kona-si-salutano-di-comune-accordo-dopo-due-anni-502339/",
@@ -1494,7 +1582,8 @@
       "language": "it",
       "image_width": 1156,
       "image_height": 574,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/monica-bellucci-bond-girl-intervista",
@@ -1510,7 +1599,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/borse-demellier-tendenza-black-friday-2026",
@@ -1526,7 +1616,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/progetti-e-iniziative/casa-paradiso-a-rimini-una-storica-discoteca-diventa-spazio-culturale/",
@@ -1542,7 +1633,8 @@
       "language": "it",
       "image_width": 4000,
       "image_height": 2667,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/quel-momento-in-cui-accade-oppure-no-serck-hanssen-e-lippens-da-camera-doppia/",
@@ -1558,7 +1650,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 683,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/santa-sofia-arte-contemporanea-ripensa-rapporto-tra-esseri-umani-natura",
@@ -1574,7 +1667,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/stick-collagene-medicube-black-friday-2026",
@@ -1590,7 +1684,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/ruth-asawa-alla-fondation-beyeler-il-filo-metallico-si-trasforma-in-mondi-sospesi/",
@@ -1606,7 +1701,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 768,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/larte-italiana-in-messico-la-collezione-farnesina-a-guadalajara/",
@@ -1622,7 +1718,8 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 1200,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mercato/sothebys-lasta-dei-sogni-a-new-york-il-mondo-surreale-dei-lalanne/",
@@ -1638,7 +1735,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 658,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/musei/londra-il-nuovo-london-museum-riapre-a-smithfield-viaggio-nella-storia-della-citta/",
@@ -1654,7 +1752,8 @@
       "language": "it",
       "image_width": 977,
       "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/david-koma-intervista-stilista-direttore-creativo-blumarine",
@@ -1670,7 +1769,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-antica/santa-caterina-da-siena-la-lunga-storia-della-costruzione-di-unimmagine-sacra/",
@@ -1686,7 +1786,8 @@
       "language": "it",
       "image_width": 3000,
       "image_height": 2000,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/focus/collezionista-speculatore-o-mercante-qualificazione-fiscale-mondo-arte",
@@ -1702,7 +1803,8 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 822,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/korff-fondotinta-fluido-effetto-lifting-pelle-matura-black-friday-2026",
@@ -1718,7 +1820,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/new-balance-black-friday-2026",
@@ -1734,7 +1837,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/turismo/oman-siti-archeologici-si-aprono-al-pubblico-proposta-per-turismo-2027",
@@ -1750,7 +1854,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/la-sinfonia-pittorica-tra-natura-e-cosmo-di-abel-herrero-va-in-mostra-a-miami/",
@@ -1768,7 +1873,8 @@
       "image_retry_after": "2026-11-30T19:48:07.714210+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/david-koma-lascia-blumarine",
@@ -1784,7 +1890,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/borse-firmate-black-friday-2026",
@@ -1800,7 +1907,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/giovanni-dalle-bande-nere-firenze-giornata-studi-musica-per-500-anni-dalla-morte",
@@ -1816,7 +1924,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/jeans-levis-black-friday-2026",
@@ -1832,7 +1941,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1vMU1JYkhwT3JSNHRERXBIOWtVWVFCWkV2UkhuQ3ZFVUF1anRWek51VlNjbTlqV2J2MjRzbTdsTDlyTkVmUWd4ZGVZSWlSbjR2a1JjSlFTMVBWc1c2ZFpzbGwwVWpBSnVYZE4wblRZeVB2SDZjekV6eEZn?oc=5",
@@ -1850,7 +1960,8 @@
       "image_retry_after": "2026-11-30T19:48:07.714210+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/nike-skims-black-friday-2026-must-have-scontati",
@@ -1866,7 +1977,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/piumino-the-north-face-modelli-black-friday-2026",
@@ -1882,7 +1994,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1na3BPT2tNNWVMYTM2U2VEbm5tc1NvYWFadjRUTmNkdkthb05HczlIUk1hVlRhTC04ZGVuOFdEZmVDRmw1VUJQS3Q1b0toUU1tN3VieEo0ODdWZw?oc=5",
@@ -1900,7 +2013,8 @@
       "image_retry_after": "2026-11-30T19:48:07.714210+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/libri-ed-editoria/nicolas-ballario-una-storia-verosimile-dellarte-contemporanea-lincontro-a-book-city-milano/",
@@ -1918,7 +2032,8 @@
       "image_retry_after": "2026-11-30T19:48:07.714210+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/enrico-cattaneo-cinquant-anni-dietro-obiettivo-milano-riscopre-protagonista-della-fotografia",
@@ -1934,7 +2049,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/alice-neel-collezionista-di-anime-la-mostra-al-museo-serralves-di-porto/",
@@ -1950,7 +2066,8 @@
       "language": "it",
       "image_width": 1349,
       "image_height": 2048,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/you-can-see-everything-recensione-film-chi-e-elizabeth-holmes",
@@ -1966,7 +2083,8 @@
       "language": "it",
       "image_width": 3000,
       "image_height": 1688,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/christmas-gala-di-fondazione-ieo-monzino-ets",
@@ -1982,7 +2100,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/venice-sustainable-fashion-forum-2026-intervista-luca-sburlati",
@@ -1998,7 +2117,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/volumi-materiali-nuove-forme-reggio-emilia-scultura-del-novecento-incontra-presente",
@@ -2014,7 +2134,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 615,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/musei/ferrara-palazzo-massari-si-prepara-riaprire-50-sale-per-raccontare-due-secoli-arte",
@@ -2030,7 +2151,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/celeste-dalla-porta-torino-film-festival-2026-look-hermes",
@@ -2048,7 +2170,8 @@
       "editorial_retry_after": "2026-11-28T19:27:05.494130+00:00",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/look-sienna-miller-war-il-divorzio-del-secolo-da-copiare-brand-capi-accessori",
@@ -2064,7 +2187,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/mizon-collagen-power-firming-eye-cream-contorno-occhi-coreano-collagene-marino-benefici",
@@ -2080,7 +2204,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/tecnica-alexander-terapia-rieducazione-posturale-esperienze",
@@ -2096,7 +2221,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/lavare-i-capelli-tutti-i-giorni-fa-male-vero-falso-risposta-definitiva-dermatologi",
@@ -2112,7 +2238,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/trattamenti-corpo-viso-per-rimettersi-in-forma-novita",
@@ -2128,7 +2255,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/crema-capelli-anticrespo-bed-head-by-tigi-black-friday-2026",
@@ -2144,7 +2272,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/ad100-info/",
@@ -2160,7 +2289,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/saint-germain-des-pres-un-appartamento-in-stile-haussmann-di-130-m2-ripensato-come-una-casa-di-campagna/",
@@ -2176,7 +2306,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/estasi-stimmate-devozione-siena-dedica-una-mostra-santa-caterina",
@@ -2192,7 +2323,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/ulay-torna-alla-neue-nationalgalerie-a-berlino-una-mostra-ripercorre-il-sodalizio-con-abramovic/",
@@ -2210,7 +2342,8 @@
       "image_retry_after": "2026-11-30T13:30:44.671852+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/jasmine-trinca-marrakech-film-festival-2026-look-prada",
@@ -2226,7 +2359,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/scarponcini-timberland-donna-black-friday-2026",
@@ -2242,7 +2376,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/siero-capelli-uklash-hair-growth-black-friday-2026",
@@ -2258,7 +2393,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/da-severini-a-morandi-la-stagione-degli-italiani-a-parigi-in-un-ampia-rassegna/",
@@ -2276,7 +2412,8 @@
       "editorial_retry_after": "2026-11-28T07:09:50.186196+00:00",
       "image_width": 1024,
       "image_height": 848,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/profumi-black-friday-2026",
@@ -2292,7 +2429,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/remescar-gravity-day-cream-pelle-viso-piu-compatta-black-friday-2026",
@@ -2308,7 +2446,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/medicube-age-r-booster-tool-viso-lifting-rassodante-black-friday-2026",
@@ -2324,7 +2463,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/gallery/men-of-the-year-2026-gq-italia",
@@ -2340,7 +2480,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/pittura-tra-segnatempo-e-temperanza-peter-marcasiano-e-michele-tocca-alla-fonazione-giuliani-di-roma/",
@@ -2356,7 +2497,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 768,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/pittura-tra-segnatempo-e-temperanza-peter-marcasiano-e-michele-tocca-alla-fonazione-giuliani-di-roma/",
@@ -2372,7 +2514,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 768,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/beauty-secrets-stephanie-cavalli-modella-italiana-skincare-capelli-make-up-50-anni",
@@ -2388,7 +2531,8 @@
       "language": "it",
       "image_width": 1072,
       "image_height": 603,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/denti-invecchiano-consigli-rimedi-per-longevita-dentale",
@@ -2404,7 +2548,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/nikeskims-black-friday-2026-must-have-scontati",
@@ -2420,7 +2565,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/riparazione-kintsugi-come-si-fa-ceramica-porcellana-arte",
@@ -2436,7 +2582,8 @@
       "language": "it",
       "image_width": 1042,
       "image_height": 1570,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/fondazione-vezza-langhe-arte-contemporanea-monforte-alba/",
@@ -2452,7 +2599,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/news/article/migliori-film-di-natale-netflix-prime-video-da-vedere",
@@ -2468,7 +2616,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-antica/chi-erano-i-volti-dipinti-da-van-eyck-alla-national-gallery-una-mostra-riunisce-per-la-prima-volta-tutti-i-suoi-ritratti/",
@@ -2484,7 +2633,8 @@
       "language": "it",
       "image_width": 750,
       "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/musei/un-museo-americano-su-quattro-perde-turisti-stranieri-rapporto-aam-2026",
@@ -2500,7 +2650,8 @@
       "language": "it",
       "image_width": 1800,
       "image_height": 924,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/archeologia/avellino-monumento-romano-eta-imperiale-riemerge-durante-lavori-per-rete-elettrica",
@@ -2516,7 +2667,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/come-indossare-il-maglione-over-outfit-inverno",
@@ -2532,7 +2684,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mercato/finarte-il-novecento-in-primo-piano-con-savinio-de-chirico-e-alviani/",
@@ -2548,7 +2701,8 @@
       "language": "it",
       "image_width": 843,
       "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/kate-middleton-jeans-caffe-e-stivaletti-chelsea-outfit-27-11-2026",
@@ -2564,7 +2718,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/gallery/matrimonio-in-austria-abito-da-sposa-pizzo-francese-alessandra-rich",
@@ -2580,7 +2735,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/arte-antica/come-lavorava-rubens-restauro-del-cenacolo-svela-segreti-della-sua-pittura",
@@ -2596,7 +2752,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/alba-capitale-dellarte-contemporanea-un-anno-di-mostre-e-progetti-il-programma/",
@@ -2612,7 +2769,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 1800,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/the-body-costumi-serie-tv-intervista-costumista",
@@ -2628,7 +2786,8 @@
       "language": "it",
       "image_width": 3600,
       "image_height": 2178,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/carmen-kassovitz-campus-drivers-chi-e-attrice",
@@ -2644,7 +2803,8 @@
       "language": "it",
       "image_width": 1920,
       "image_height": 1080,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/tre-strappi-nella-lunga-ricerca-di-mimmo-rotella-lartista-on-the-road/",
@@ -2660,7 +2820,8 @@
       "language": "it",
       "image_width": 1284,
       "image_height": 1772,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/arte-contemporanea/bruxelles-ex-autorimessa-citroen-diventa-nuovo-centro-per-arte-contemporanea",
@@ -2676,7 +2837,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/cinema-teatro-e-tv/monet-dedico-trent-anni-alle-ninfee-documentario-ne-racconta-la-storia",
@@ -2692,7 +2854,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/black-friday-2026-amazon-nuove-migliori-offerte",
@@ -2708,7 +2871,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/omar-galliani-dona-alla-gnamc-di-roma-dittico-monumentale-omar-roma-amor",
@@ -2724,7 +2888,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 893,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/chanel-beauty-black-friday-2026-migliori-prodotti-scontati",
@@ -2740,7 +2905,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.ad-italia.it/article/news-settimana-arte-moda-design-nuove-aperture-collaborazioni/",
@@ -2756,7 +2922,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/diamante-rosa-bvlgari",
@@ -2772,7 +2939,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/mocha-melt-castano-caldo-luminoso-colore-capelli-inverno",
@@ -2788,7 +2956,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/progetti-e-iniziative/christmas-design-2026-a-bergamo-si-accendono-14-installazioni-dautore/",
@@ -2806,7 +2975,8 @@
       "image_retry_after": "2026-11-30T19:48:07.714210+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/laura-milani-direttore-generale-polimoda-intervista",
@@ -2822,7 +2992,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/interviste/antonio-addamiano-vent-anni-di-dep-art-galleria-nata-quasi-per-caso-intervista",
@@ -2838,7 +3009,8 @@
       "language": "it",
       "image_width": 1560,
       "image_height": 801,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9xSmZxTUxWUjRUMFBZbG9tWENOZmJ0c21zQnpqaG8xMG8yMkY0WmxqcEV3d1hSNlhqRjR2czczM3pRQVM1b3ktclRNcDNWY1dNMXgwTDZJcWdyUlVTWEhEeE5CZ0dXZFRvMnNz?oc=5",
@@ -2856,7 +3028,8 @@
       "image_retry_after": "2026-11-30T19:48:07.714210+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/sneakers-salomon-black-friday-2026",
@@ -2872,7 +3045,8 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/arte-contemporanea/austria-joana-vasconcelos-porta-colori-di-lisbona-nel-mondo-cristallo-di-swarovski",
@@ -2888,7 +3062,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/mostre/magaly-arocha-rivas-storie-di-popoli-e-di-ecosistemi-minacciati/",
@@ -2904,7 +3079,8 @@
       "language": "it",
       "image_width": 4219,
       "image_height": 5625,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/27/continua-il-record-di-urban-outfitters-nel-q3-vendite-a-167-mld-89-502196/",
@@ -2920,7 +3096,8 @@
       "language": "it",
       "image_width": 2240,
       "image_height": 1140,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/27/il-tessile-dartista-della-collezione-canclini-in-mostra-al-museo-bagatti-valsecchi-502325/",
@@ -2936,7 +3113,8 @@
       "language": "it",
       "image_width": 1500,
       "image_height": 1000,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/rotte-dell-arte-nel-cinquecento-ancona-indaga-legami-culturali-dell-adriatico",
@@ -2952,7 +3130,8 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.exibart.com/architettura/il-fai-inaugura-il-padiglione-brion-un-nuovo-centro-culturale-per-il-memoriale-di-scarpa/",
@@ -2968,7 +3147,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 735,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     }
   ]
 }
