@@ -12,7 +12,7 @@ USER_AGENT = "ATELIER-Magazine/2.0 (+https://github.com/manuelamodeo26-dev/ateli
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-3.8-flash").strip()
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 API_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 MAX_SOURCE_CHARS = 12000
@@ -110,6 +110,50 @@ def _word_count(value):
     return len(re.findall(r"\b[\wÀ-ÖØ-öø-ÿ’'-]+\b", value, flags=re.UNICODE))
 
 
+def _fit_editorial_paragraphs(paragraphs, max_words=390):
+    """Shorten overlong model output only at sentence boundaries, preserving all paragraphs and the bold central sentence."""
+    split_sentences = [
+        [part.strip() for part in re.split(r"(?<=\*\*)\s+|(?<=[.!?])\s+", paragraph) if part.strip()]
+        for paragraph in paragraphs
+    ]
+    if not split_sentences or any(not sentences for sentences in split_sentences):
+        return paragraphs
+    selected = [[] for _ in split_sentences]
+    # Keep each paragraph's opening sentence; in paragraph three also keep
+    # every sentence up to and including the uniquely marked central sentence.
+    for index, sentences in enumerate(split_sentences):
+        required_end = 0
+        if index == 2:
+            marked = [i for i, sentence in enumerate(sentences) if "**" in sentence]
+            if len(marked) != 1:
+                return paragraphs
+            required_end = marked[0]
+        selected[index] = sentences[:required_end + 1]
+    count = _word_count("\n\n".join(" ".join(parts) for parts in selected))
+    if count > max_words:
+        return paragraphs
+    # Add further complete sentences in reading order until the article is
+    # within range, without cutting sentences or dropping a paragraph.
+    positions = [len(parts) for parts in selected]
+    while True:
+        progressed = False
+        for index, sentences in enumerate(split_sentences):
+            pos = positions[index]
+            if pos >= len(sentences):
+                continue
+            candidate = sentences[pos]
+            trial = [parts[:] for parts in selected]
+            trial[index].append(candidate)
+            next_count = _word_count("\n\n".join(" ".join(parts) for parts in trial))
+            if next_count <= max_words:
+                selected[index].append(candidate)
+                positions[index] += 1
+                count = next_count
+                progressed = True
+        if not progressed or count >= 300:
+            break
+    return [" ".join(parts).strip() for parts in selected]
+
 def is_valid_editorial_summary(summary, level):
     """Enforce paragraph, length and central-highlight requirements."""
     if level not in ("standard", "approfondimento") or not isinstance(summary, str):
@@ -149,7 +193,7 @@ def generate_editorial_summary(article, source_text):
         "non è presente, omettilo. Distingui chiaramente fatti e interpretazioni. Non aggiungere "
         "commenti generici per raggiungere la lunghezza.\n\n"
         "Scrivi un articolo editoriale completo ma scorrevole, pensato per un pubblico giovane. "
-        "Per ogni contenuto usa obbligatoriamente 300-400 parole in 4-5 paragrafi. Non allungare artificialmente il testo e non ripetere "
+        "Per ogni contenuto usa obbligatoriamente 320-350 parole in 4-5 paragrafi. Non allungare artificialmente il testo e non ripetere "
         "concetti. Usa un italiano naturale, contemporaneo e preciso, senza gergo inutile e senza "
         "tono scolastico o pubblicitario. Apri spiegando chiaramente che cosa è successo e perché "
         "è interessante; sviluppa i fatti, il contesto e i dettagli concreti; spiega le possibili "
@@ -186,6 +230,8 @@ def generate_editorial_summary(article, source_text):
             return "", ""
         paragraphs = [re.sub(r"\s+", " ", str(p)).strip() for p in paragraphs]
         paragraphs = [p for p in paragraphs if p]
+        if len(paragraphs) in (4, 5):
+            paragraphs = _fit_editorial_paragraphs(paragraphs)
         summary = "\n\n".join(paragraphs)
         words = _word_count(summary)
         min_paragraphs, max_paragraphs = 4, 5

@@ -1,6 +1,6 @@
 {
-  "editorial_rebuild_version": "2026-12-01-atelier-editorial-v3",
-  "editorial_api_retry_after": "2026-12-01T11:34:20.998712+00:00",
+  "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
+  "editorial_api_retry_after": "",
   "archive_status": "active",
   "updated_at": "2026-11-30T23:34:22.123906+00:00",
   "feeds_ok": 7,
@@ -68,7 +68,7 @@
       "image_verified": true,
       "language": "it",
       "editorial_attempted_at": "2026-11-30T23:34:20.998712+00:00",
-      "editorial_status": "generation_deferred",
+      "editorial_status": "pending",
       "editorial_retry_after": "2026-12-01T11:34:20.998712+00:00",
       "image_width": 1280,
       "image_height": 720,
@@ -88,7 +88,8 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 731,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/focus/luca-rossi-voti-60-artisti-contemporanei-guida-michelin-o-2027",
@@ -104,7 +105,8 @@
       "language": "it",
       "image_width": 1700,
       "image_height": 873,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.vogue.it/article/correspondences-mostra-patti-smith-soundwalk-collective-triennale",
@@ -330,7 +332,8 @@
       "image_retry_after": "2026-12-01T11:34:14.824164+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_status": "pending"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/nasa-lancia-nello-spazio-una-luce-d-artista-di-tony-oursler",

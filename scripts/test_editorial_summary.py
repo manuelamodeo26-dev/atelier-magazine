@@ -53,6 +53,18 @@ class EditorialSummaryTests(unittest.TestCase):
             "source": "Fonte di prova",
         }
 
+    def test_overlong_output_is_trimmed_at_sentence_boundaries(self):
+        paragraphs = []
+        for i in range(4):
+            sentences = [" ".join(["parola"] * 35) + "." for _ in range(3)]
+            if i == 2:
+                sentences[1] = "**Questa è la frase centrale che riassume il dato principale.**"
+            paragraphs.append(" ".join(sentences))
+        fitted = editorial_summary._fit_editorial_paragraphs(paragraphs)
+        summary = "\n\n".join(fitted)
+        self.assertTrue(300 <= editorial_summary._word_count(summary) <= 400)
+        self.assertTrue(editorial_summary.is_valid_editorial_summary(summary, "standard"))
+
     def test_summary_format_validator_accepts_only_complete_editorial_summaries(self):
         valid_parts = [" ".join(["moda"] * 80) for _ in range(4)]
         valid_parts[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 70)

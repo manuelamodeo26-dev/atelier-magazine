@@ -32,7 +32,7 @@ MAX_PER_FEED = 18
 MAX_ARTICLES = 180
 MAX_AGE_DAYS = 120
 MAX_SUMMARIES_PER_RUN = 12  # Keep each editorial backfill batch bounded; continue on the next scheduled run.
-EDITORIAL_REBUILD_VERSION = "2026-12-01-atelier-editorial-v3"
+EDITORIAL_REBUILD_VERSION = "2026-12-01-atelier-editorial-v4"
 MAX_IMAGE_BACKFILLS_PER_RUN = 18
 IMAGE_BACKFILL_RETRY_HOURS = 12
 EDITORIAL_QUOTA_RETRY_HOURS = 24
@@ -649,6 +649,7 @@ def main():
     except (OSError, ValueError, TypeError):
         prior_payload = {}
     if prior_payload.get("editorial_rebuild_version") != EDITORIAL_REBUILD_VERSION:
+        prior_payload["editorial_api_retry_after"] = ""
         reset_count = 0
         for article in previous.values():
             if article.get("editorial_summary"):
