@@ -1,8 +1,8 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_api_retry_after": "",
+  "editorial_api_retry_after": "2026-12-01T11:37:46.675099+00:00",
   "archive_status": "active",
-  "updated_at": "2026-11-30T23:34:22.123906+00:00",
+  "updated_at": "2026-11-30T23:37:46.680274+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -3085,7 +3085,9 @@
       "image_width": 1560,
       "image_height": 801,
       "image_format": "jpeg",
-      "editorial_status": "pending"
+      "editorial_status": "generation_deferred",
+      "editorial_attempted_at": "2026-11-30T23:37:46.675099+00:00",
+      "editorial_retry_after": "2026-12-01T11:37:46.675099+00:00"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9xSmZxTUxWUjRUMFBZbG9tWENOZmJ0c21zQnpqaG8xMG8yMkY0WmxqcEV3d1hSNlhqRjR2czczM3pRQVM1b3ktclRNcDNWY1dNMXgwTDZJcWdyUlVTWEhEeE5CZ0dXZFRvMnNz?oc=5",
@@ -3104,7 +3106,9 @@
       "image_width": 0,
       "image_height": 0,
       "image_format": "",
-      "editorial_status": "pending"
+      "editorial_status": "source_unavailable",
+      "editorial_attempted_at": "2026-11-30T23:37:40.984288+00:00",
+      "editorial_retry_after": "2026-12-01T11:37:40.984288+00:00"
     },
     {
       "id": "https://www.vogue.it/article/sneakers-salomon-black-friday-2026",
@@ -3121,7 +3125,10 @@
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp",
-      "editorial_status": "pending"
+      "editorial_status": "ready",
+      "editorial_summary": "Le Salomon sono diventate un must durante il Black Friday 2026, grazie alla loro popolarità tra stilisti e modelle. L’attenzione si concentra sul modello trail, che ha guadagnato notorietà per la sua versatilità: si adatta sia a look casual che a outfit più strutturati. Il motivo principale è la capacità di trasformare un outfit semplice, come jeans e maglione, in qualcosa di più dinamico grazie alla presenza delle sneakers. L’uso delle Salomon è stato evidenziato da Jonathan Anderson, che le ha inserite nel suo look post‑sfilata, completando un outfit composto da denim dritto, maglione girocollo essenziale e T‑shirt bianca.\n\nIl Black Friday 2026 ha rappresentato un’occasione imperdibile per acquistare le Salomon a prezzi vantaggiosi. Le offerte sono state presentate come una selezione curata da Vogue Italia, che ha evidenziato le migliori opzioni disponibili su Amazon e altri rivenditori. La promozione ha incluso una vasta gamma di modelli, con particolare attenzione alle versioni impermeabili e a suola tassellata, ideali per chi cerca una scarpa resistente e funzionale. L’attenzione è stata rivolta anche alle versioni in colori neutri, come grigio e nero, che si adattano facilmente a diversi outfit.\n\n**Le Salomon sono diventate un elemento di stile indispensabile per chi vuole distinguersi in modo discreto.**\n\nLa conclusione è che le Salomon hanno dimostrato di essere un elemento di stile versatile e funzionale, adatto a chi cerca un look pratico ma allo stesso tempo alla moda. La loro popolarità è stata alimentata dalla loro capacità di adattarsi a diverse situazioni, dal trekking alla vita quotidiana. Le Salomon sono state presentate come un elemento di stile versatile, adatto a chi cerca un look pratico ma allo stesso tempo alla moda. Il loro design tecnico, con suola tassellata, rinforzi sulla tomaia e allacciatura rapida, le rende ideali per chi cerca una scarpa resistente e funzionale.",
+      "editorial_level": "standard",
+      "editorial_word_count": 302
     },
     {
       "id": "https://www.finestresullarte.info/arte-contemporanea/austria-joana-vasconcelos-porta-colori-di-lisbona-nel-mondo-cristallo-di-swarovski",
@@ -3138,7 +3145,10 @@
       "image_width": 1200,
       "image_height": 616,
       "image_format": "jpeg",
-      "editorial_status": "pending"
+      "editorial_status": "ready",
+      "editorial_summary": "A Wattens, in Austria, ha aperto Dreamscape, la nuova Chamber of Wonder commissionata da Swarovski Kristallwelten e realizzata dall’artista portoghese Joana Vasconcelos. L’installazione, inaugurata il 26 novembre, si presenta come un percorso immersivo dove centinaia di migliaia di cristalli Swarovski si intrecciano con tessuti, ricami e lavorazioni all’uncinetto. Nella penombra iniziale emergono gradualmente forme organiche e superfici scultoree che catturano la luce, trasformandola in gocce luminose. Vasconcelos ha trasportato a Wattens i colori tipici di Lisbona – rosa tenue, bianco e azzurro chiaro – ispirati alle prime ore del mattino, creando una palette cromatica che ricorda la luce della capitale portoghese.\n\nDreamscape mette in scena un dialogo evidente tra artigianato tradizionale e tecnologia avanzata. I tessuti e i ricami, realizzati a mano, costituiscono la struttura materica dell’opera, evidenziando il tempo e la cura necessari alla loro realizzazione. Su queste superfici si inseriscono i cristalli Swarovski, simbolo di precisione tecnologica e di una luce capace di modellare lo spazio. L’intento dichiarato di Vasconcelos è dimostrare che la tradizione artigianale e l’innovazione non sono opposti, ma possono coesistere per generare un’esperienza visiva unica.\n\n**Dreamscape funge anche da luogo di raccoglimento, dove la presenza del visitatore influisce sottilmente sulla luce riflessa dai cristalli.** L’artista ha descritto l’opera come uno spazio etereo in cui i tessuti avvolgono, i cristalli rispondono alla luce e ogni individuo, semplicemente con la propria presenza, contribuisce a trasformare leggermente l’ambiente. La componente olfattiva, poco comune nelle installazioni d’arte contemporanea, amplia la percezione sensoriale, invitando a una contemplazione più profonda delle possibilità espressive della materia.\n\nPer il settore della moda e del design, Dreamscape rappresenta un modello di collaborazione tra brand di lusso e creativi indipendenti, dimostrando come l’uso di materiali tradizionali possa essere potenziato da tecnologie di precisione. L’adozione di una palette ispirata a Lisbona suggerisce nuove possibilità di storytelling cromatico per collezioni future, mentre l’integrazione di elementi sensoriali – luce, tatto e olfatto – apre scenari per esperienze di brand più immersive. Inoltre, la visibilità offerta da un progetto di questa portata può incentivare altri marchi a sperimentare con installazioni site‑specific, valorizzando l’artigianato locale e la sostenibilità dei processi manuali. In conclusione, Dreamscape non è solo una mostra di cristalli, ma un invito a ripensare il rapporto tra tradizione e innovazione, offrendo spunti concreti per una nuova estetica sensoriale nel panorama contemporaneo.",
+      "editorial_level": "standard",
+      "editorial_word_count": 381
     },
     {
       "id": "https://www.exibart.com/mostre/magaly-arocha-rivas-storie-di-popoli-e-di-ecosistemi-minacciati/",
@@ -3155,7 +3165,10 @@
       "image_width": 4219,
       "image_height": 5625,
       "image_format": "jpeg",
-      "editorial_status": "pending"
+      "editorial_status": "ready",
+      "editorial_summary": "Nel 2026 la mostra *Storie Indigene* di Magaly Arocha Rivas si apre al Maschio Angioino di Napoli, un palazzo che da secoli è stato simbolo di potere e storia mediterranea. L’artista venezuelana, ex diplomatica, ha scelto questo luogo per introdurre una frattura visiva: i suoi ritratti figurativi non puntano all’iperrealismo né all’esotismo, ma cercano una prossimità etica con le popolazioni indigene dell’Amazzonia. Ammirare i suoi volti significa guardare nel baratro di una cronaca climatica e sociale urgente, perché la sua opera vuole essere un ponte tra Occidente e una realtà spesso dimenticata.\n\nNel bacino amazzonico vivono circa 3 milioni di persone indigene, suddivise in quasi 390 popoli e nazionalità, e tra 110 e 130 popoli in isolamento volontario. La sopravvivenza di questi gruppi è strettamente legata all’integrità della foresta, che però è minacciata da deforestazione, incendi, estrazione mineraria illegale, espansione agricola e malattie introdotte. I territori indigeni registrano il contributo più basso alle emissioni, ma restano esposti a rischi ambientali e sociali.\n\n**I dipinti di Magaly Arocha Rivas introducono presenze silenziose ma resilienti: uomini, donne e bambini che abitano e custodiscono un ecosistema oggi spinto verso un punto di non ritorno.** La curatrice Alisia Viola osserva che i personaggi sono spesso legati all’acqua o raffigurati in ambienti acquatici, simbolo di vita e di pericolo. L’acqua è vitale per le popolazioni che si nutrono di pesca e si spostano con imbarcazioni rudimentali, ma è anche contaminata da estrazioni di mercurio, mettendo a rischio la sopravvivenza degli esseri viventi che dipendono da essa.\n\nLa mostra, visitabile fino al 28 novembre 2026, invita il pubblico a confrontarsi con la realtà di popoli e ecosistemi minacciati. Arocha Rivas, con la sua pittura figurativa, non vuole sostituire l’azione politica, ma vuole creare un dialogo visivo che renda tangibile la crisi climatica e sociale. La sua opera, radicata in una storia familiare e in un percorso artistico iniziato a Bologna, dimostra come l’arte possa fungere da ponte tra culture diverse, dando spazio a storie che altrimenti verrebbero dimenticate o comprimere dai flussi informativi globali.",
+      "editorial_level": "standard",
+      "editorial_word_count": 338
     }
   ]
 }
