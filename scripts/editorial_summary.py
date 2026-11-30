@@ -215,7 +215,7 @@ def generate_editorial_summary(article, source_text):
         "non è presente, omettilo. Distingui chiaramente fatti e interpretazioni. Non aggiungere "
         "commenti generici per raggiungere la lunghezza.\n\n"
         "Scrivi un articolo editoriale completo ma scorrevole, pensato per un pubblico giovane. "
-        "Per ogni contenuto usa obbligatoriamente 320-350 parole in 4-5 paragrafi. Non allungare artificialmente il testo e non ripetere "
+        "Per ogni contenuto usa obbligatoriamente 320-350 parole in esattamente 4 paragrafi. Non allungare artificialmente il testo e non ripetere "
         "concetti. Usa un italiano naturale, contemporaneo e preciso, senza gergo inutile e senza "
         "tono scolastico o pubblicitario. Apri spiegando chiaramente che cosa è successo e perché "
         "è interessante; sviluppa i fatti, il contesto e i dettagli concreti; spiega le possibili "
