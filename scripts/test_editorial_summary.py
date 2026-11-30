@@ -53,6 +53,24 @@ class EditorialSummaryTests(unittest.TestCase):
             "source": "Fonte di prova",
         }
 
+    def test_three_paragraph_output_is_split_after_the_central_sentence(self):
+        paragraphs = [
+            " ".join(["prima"] * 100) + ".",
+            " ".join(["seconda"] * 100) + ".",
+            "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["chiusura"] * 110) + ".",
+        ]
+        normalized = editorial_summary._normalize_paragraph_count(paragraphs)
+        self.assertEqual(len(normalized), 4)
+        summary = "\n\n".join(editorial_summary._fit_editorial_paragraphs(normalized))
+        self.assertTrue(editorial_summary.is_valid_editorial_summary(summary, "standard"))
+
+    def test_six_paragraph_output_is_merged_without_moving_the_highlight(self):
+        paragraphs = [" ".join(["moda"] * 55) + "." for _ in range(6)]
+        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 45) + "."
+        normalized = editorial_summary._normalize_paragraph_count(paragraphs)
+        self.assertEqual(len(normalized), 5)
+        self.assertTrue(editorial_summary.is_valid_editorial_summary("\n\n".join(normalized), "standard"))
+
     def test_overlong_output_is_trimmed_at_sentence_boundaries(self):
         paragraphs = []
         for i in range(4):

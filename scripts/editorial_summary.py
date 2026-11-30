@@ -110,6 +110,28 @@ def _word_count(value):
     return len(re.findall(r"\b[\wÀ-ÖØ-öø-ÿ’'-]+\b", value, flags=re.UNICODE))
 
 
+def _normalize_paragraph_count(paragraphs):
+    """Normalize model paragraph count without moving the highlighted sentence out of paragraph three."""
+    if 4 <= len(paragraphs) <= 5:
+        return paragraphs
+    if len(paragraphs) == 3:
+        marked = [i for i, paragraph in enumerate(paragraphs) if "**" in paragraph]
+        if marked != [2]:
+            return paragraphs
+        sentences = [part.strip() for part in re.split(r"(?<=\*\*)\s+|(?<=[.!?])\s+", paragraphs[2]) if part.strip()]
+        central = [i for i, sentence in enumerate(sentences) if "**" in sentence]
+        if len(central) != 1 or central[0] >= len(sentences) - 1:
+            return paragraphs
+        split_at = central[0] + 1
+        return paragraphs[:2] + [" ".join(sentences[:split_at]), " ".join(sentences[split_at:])]
+    while len(paragraphs) > 5:
+        # Merge adjacent paragraphs only after the central third paragraph.
+        if len(paragraphs) <= 5:
+            break
+        merge_at = 3
+        paragraphs = paragraphs[:merge_at] + [paragraphs[merge_at] + " " + paragraphs[merge_at + 1]] + paragraphs[merge_at + 2:]
+    return paragraphs
+
 def _fit_editorial_paragraphs(paragraphs, max_words=390):
     """Shorten overlong model output only at sentence boundaries, preserving all paragraphs and the bold central sentence."""
     split_sentences = [
@@ -203,7 +225,7 @@ def generate_editorial_summary(article, source_text):
         "o frasi riempitive. Se la fonte è troppo povera, restituisci paragraphs come array vuoto. "
         "Non aggiungere fatti non presenti nel materiale.\n\n"
         "Rispondi esclusivamente in JSON valido con le chiavi 'level' (standard o approfondimento) "
-        "e 'paragraphs' (array di 4 o 5 paragrafi).\n\n"
+        "e 'paragraphs' (array di esattamente 4 paragrafi).\n\n"
         "TITOLO: " + title + "\n"
         "FONTE: " + str(article.get("source") or "") + "\n"
         "MATERIALE DISPONIBILE:\n" + combined
@@ -230,6 +252,7 @@ def generate_editorial_summary(article, source_text):
             return "", ""
         paragraphs = [re.sub(r"\s+", " ", str(p)).strip() for p in paragraphs]
         paragraphs = [p for p in paragraphs if p]
+        paragraphs = _normalize_paragraph_count(paragraphs)
         if len(paragraphs) in (4, 5):
             paragraphs = _fit_editorial_paragraphs(paragraphs)
         summary = "\n\n".join(paragraphs)
