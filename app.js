@@ -45,13 +45,31 @@
     const date=new Date(value);
     return Number.isNaN(date.getTime())?'DATA NON DISPONIBILE':date.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
   }
+  function isPublishableArticle(article){
+    if(!article||article.editorial_status!=='ready'||!['standard','approfondimento'].includes(article.editorial_level))return false;
+    const summary=String(article.editorial_summary||'').trim();
+    const words=(summary.match(/[\\p{L}\\p{N}_’'-]+/gu)||[]).length;
+    if(words<300||words>400||article.editorial_word_count!==words)return false;
+    const paragraphs=summary.split(/\\n\\s*\\n/).map(part=>part.trim()).filter(Boolean);
+    if(paragraphs.length<4||paragraphs.length>5)return false;
+    const paragraphWords=paragraphs.map(part=>(part.match(/[\\p{L}\\p{N}_’'-]+/gu)||[]).length);
+    if(paragraphWords.some(count=>count<10||count>160))return false;
+    if(paragraphs.some(part=>/^(?:#{1,6}\\s|[-*]\\s|\\d+[.)]\\s)/.test(part)))return false;
+    const marked=[];
+    paragraphs.forEach((part,index)=>{
+      for(const match of part.matchAll(/\\*\\*([^*]+)\\*\\*/g))marked.push({index,sentence:match[1].trim()});
+    });
+    if(marked.length!==1||marked[0].index!==2)return false;
+    const sentence=marked[0].sentence;
+    return sentence.length>=15&&sentence.length<=220&&/[.!?]$/.test(sentence);
+  }
   function card(article,index){
     const imageInfo=imageFor(article), image=imageInfo.url;
     const category=categoryOf(article.category);
     const visual=image
       ?'<div class="article-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(article.title||'Immagine editoriale ATELIER')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.article-image\').classList.add(\'image-unavailable\');this.remove()"><span class="image-verified '+(imageInfo.verified?'':'image-illustrative')+'">'+(imageInfo.verified?'IMMAGINE VERIFICATA TECNICAMENTE':imageInfo.sourceImage?'IMMAGINE DELLA FONTE · NON VERIFICATA':'IMMAGINE ILLUSTRATIVA')+'</span></div>'
       :'<div class="story-placeholder '+(index%3===0?'placeholder-red':index%3===1?'placeholder-cream':'placeholder-black')+'"><span>'+escapeHTML(categoryLabel(category).toLocaleUpperCase('it'))+'<br>ATELIER</span><b>A/'+String(index+1).padStart(2,'0')+'</b></div>';
-    const preview=String(article.excerpt||article.editorial_summary||'').trim();
+    const preview=String(article.editorial_summary||'').trim();
     const teaser=preview?(preview.length>155?preview.slice(0,152).trimEnd()+'…':preview):'La fonte non mette a disposizione un estratto editoriale.';
     const articleId=article.id||article.url||String(index);
     return '<article class="story-card'+(index===0?' feature-card':'')+'"><a class="story-card-link" href="./article.html?id='+encodeURIComponent(articleId)+'" aria-label="Apri la notizia: '+escapeHTML(article.title||'Senza titolo')+'">'+visual+'<div class="story-meta">'+escapeHTML(categoryLabel(category))+' · '+formatDate(article.date)+' · '+escapeHTML(article.source||'Fonte non indicata')+'</div><h3>'+escapeHTML(article.title||'Senza titolo')+'</h3><p class="story-card-summary"><span>IN BREVE</span>'+escapeHTML(teaser)+'</p></a><div class="story-card-actions"><button type="button" class="like-article" data-like-article="'+escapeHTML(articleId)+'" aria-label="Mi piace" aria-pressed="false"><span class="like-heart" aria-hidden="true">♥</span> <span data-like-count="'+escapeHTML(articleId)+'">0</span></button><button type="button" class="save-article" data-save-article="'+escapeHTML(articleId)+'" aria-label="Salva articolo nei preferiti" aria-pressed="false"><svg class="save-bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg> SALVA</button></div></article>';
@@ -150,7 +168,7 @@
         return;
       }
       setMaintenanceMode(false);
-      articles=data.articles.filter(a=>a&&typeof a.title==='string'&&a.title.trim()).map(a=>({...a,category:categoryOf(a.category)}));
+      articles=data.articles.filter(a=>a&&typeof a.title==='string'&&a.title.trim()&&isPublishableArticle(a)).map(a=>({...a,category:categoryOf(a.category)}));
       loadFailed=false;
     }catch(error){
       console.warn('ATELIER: impossibile caricare le notizie.',error);
