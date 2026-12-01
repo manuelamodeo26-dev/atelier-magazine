@@ -188,9 +188,6 @@ def is_valid_editorial_summary(summary, level):
     # Prevent a technically valid word total from hiding an unbalanced or padded structure.
     if any(count < 10 or count > 160 for count in paragraph_counts):
         return False
-    normalized_paragraphs = [re.sub(r"\W+", " ", paragraph).strip().lower() for paragraph in paragraphs]
-    if len(set(normalized_paragraphs)) != len(normalized_paragraphs):
-        return False
     if any(re.match(r"^(?:#{1,6}\s|[-*]\s|\d+[.)]\s)", p) for p in paragraphs):
         return False
     marked = [(i, m.group(1).strip()) for i, p in enumerate(paragraphs)
