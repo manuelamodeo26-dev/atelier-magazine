@@ -26,14 +26,14 @@ const date=v=>{const d=new Date(v);return v&&!Number.isNaN(d.getTime())?d.toLoca
 function isPublishableArticle(article){
 if(!article||article.editorial_status!=='ready'||!['standard','approfondimento'].includes(article.editorial_level))return false;
 const summary=String(article.editorial_summary||'').trim();
-const words=(summary.match(/[\\p{L}\\p{N}_’'-]+/gu)||[]).length;
+const words=(summary.match(/[\p{L}\p{N}_’'-]+/gu)||[]).length;
 if(words<300||words>400||article.editorial_word_count!==words)return false;
-const paragraphs=summary.split(/\\n\\s*\\n/).map(part=>part.trim()).filter(Boolean);
+const paragraphs=summary.split(/\n\s*\n/).map(part=>part.trim()).filter(Boolean);
 if(paragraphs.length<4||paragraphs.length>5)return false;
-if(paragraphs.some(part=>(part.match(/[\\p{L}\\p{N}_’'-]+/gu)||[]).length<10||(part.match(/[\\p{L}\\p{N}_’'-]+/gu)||[]).length>160))return false;
-if(paragraphs.some(part=>/^(?:#{1,6}\\s|[-*]\\s|\\d+[.)]\\s)/.test(part)))return false;
+if(paragraphs.some(part=>(part.match(/[\p{L}\p{N}_’'-]+/gu)||[]).length<10||(part.match(/[\p{L}\p{N}_’'-]+/gu)||[]).length>160))return false;
+if(paragraphs.some(part=>/^(?:#{1,6}\s|[-*]\s|\d+[.)]\s)/.test(part)))return false;
 const marked=[];
-paragraphs.forEach((part,index)=>{for(const match of part.matchAll(/\\*\\*([^*]+)\\*\\*/g))marked.push({index,sentence:match[1].trim()});});
+paragraphs.forEach((part,index)=>{for(const match of part.matchAll(/\*\*([^*]+)\*\*/g))marked.push({index,sentence:match[1].trim()});});
 if(marked.length!==1||marked[0].index!==2)return false;
 return marked[0].sentence.length>=15&&marked[0].sentence.length<=220&&/[.!?]$/.test(marked[0].sentence);
 }
