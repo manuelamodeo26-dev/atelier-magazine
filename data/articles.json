@@ -10,5 +10,23 @@
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
     "verified_count": 0
   },
-  "articles": []
+  "articles": [
+    {
+      "id": "https://www.kering.com/en/news/martine-rose-appointed-creative-director-of-balenciaga/",
+      "title": "Martine Rose è la nuova direttrice creativa di Balenciaga",
+      "url": "https://www.kering.com/en/news/martine-rose-appointed-creative-director-of-balenciaga/",
+      "date": "2026-11-06T00:00:00Z",
+      "category": "Fashion",
+      "source": "Kering / Vogue",
+      "author": "",
+      "language": "it",
+      "excerpt": "Kering ha nominato Martine Rose direttrice creativa di Balenciaga. La designer entrerà in carica il 16 novembre 2026, con sede a Parigi. È la prima donna a guidare la direzione creativa della maison nei suoi 109 anni di storia.",
+      "editorial_summary": "Balenciaga ha scelto Martine Rose come nuova direttrice creativa. La nomina è stata annunciata da Kering il 6 novembre 2026: la designer londinese entrerà ufficialmente nel ruolo il 16 novembre e lavorerà da Parigi. Rose succede a Pierpaolo Piccioli, la cui uscita dalla maison era stata comunicata il giorno precedente. Per la casa fondata da Cristóbal Balenciaga, si tratta di un passaggio significativo anche sul piano della propria storia: Rose sarà la prima donna a guidarne la direzione creativa nei 109 anni del marchio. Il suo incarico riguarderà l’intera maison.\n\nIl rapporto tra la designer e Balenciaga non comincia con questa nomina. Tra il 2015 e il 2018 Rose ha lavorato come consulente per il menswear durante la direzione creativa di Demna, contribuendo al lavoro sulle proporzioni oversize associate a quel periodo. Nel 2007 aveva fondato il proprio marchio, costruendo un linguaggio riconoscibile attraverso riferimenti alle sottoculture britanniche, alla musica, all’identità e ai codici sociali dell’abbigliamento. Il suo percorso si è sviluppato tra collezioni indipendenti, collaborazioni e consulenze per artisti e marchi internazionali. La sua attività è legata alla rilettura di capi quotidiani e archetipi del guardaroba, con attenzione a silhouette e costruzione.\n\n**La nomina porta per la prima volta una direttrice creativa donna alla guida di Balenciaga, dopo 109 anni di storia della maison.** Kering presenta Rose come una figura con una conoscenza diretta dell’identità creativa della casa e una visione personale della cultura contemporanea. Nel comunicato, il gruppo sottolinea il legame della designer con le nuove generazioni e la sua capacità di mettere in discussione le convenzioni della moda. Sono valutazioni espresse dall’azienda nel presentare la scelta, non risultati già attribuibili al nuovo corso. Anche Gianfranco Gianangeli, presidente e amministratore delegato di Balenciaga, ha richiamato la sua visione distintiva e il lavoro sulle silhouette.\n\nLa nomina si inserisce in una fase di cambiamenti nella direzione creativa delle maison appartenenti a Kering. Per Balenciaga, il passaggio apre una nuova fase dopo l’uscita di Piccioli; il lavoro di Rose inizierà ufficialmente il 16 novembre nella sede parigina. La designer ha definito l’incarico un privilegio e ha dichiarato di voler rispettare l’eredità della maison, contribuendo al suo prossimo capitolo. Il comunicato di Kering non anticipa una data per la prima collezione firmata da Rose né descrive nel dettaglio le scelte stilistiche che porterà in passerella. Il dato concreto è il ritorno in una casa che conosce già, questa volta con la responsabilità creativa sull’intero marchio.",
+      "editorial_level": "standard",
+      "editorial_word_count": 400,
+      "editorial_status": "ready",
+      "image": "https://assets-keringcom.keringapps.com/Martine_Rose_600x600_041f4ab2fc.jpg",
+      "image_verified": false
+    }
+  ]
 }
