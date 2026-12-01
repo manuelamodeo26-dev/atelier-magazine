@@ -14,6 +14,10 @@ class ArchiveValidationTests(unittest.TestCase):
             "source": "example.com",
             "language": "it",
             "image_verified": False,
+            "editorial_summary": "Il progetto racconta un passaggio significativo per il settore della moda e del design, mettendo al centro le scelte creative e il contesto in cui prendono forma. La notizia viene letta attraverso le informazioni rese disponibili dalla fonte, senza aggiungere interpretazioni non documentate. Nella ricostruzione trovano spazio i protagonisti, i luoghi e gli elementi concreti che definiscono l'iniziativa. Il testo resta aderente ai fatti riportati e non amplia il quadro oltre le evidenze disponibili.\n\nIl materiale descrive inoltre il percorso che ha portato all'annuncio e chiarisce quali aspetti siano già confermati. I dettagli vengono organizzati in modo da distinguere le informazioni principali dai riferimenti secondari. Quando la fonte non fornisce indicazioni precise, il testo evita di colmare le lacune con ipotesi o valutazioni presentate come fatti. La selezione delle informazioni privilegia ciò che è rilevante e chiaramente attribuibile alla fonte.\n\n**La notizia mette in evidenza una scelta creativa precisa e i suoi elementi verificabili.** Il racconto considera quindi i dati disponibili, le dichiarazioni riportate e le caratteristiche esplicitamente descritte. Ogni passaggio mantiene un legame riconoscibile con il materiale consultato, così che il lettore possa distinguere ciò che è stato annunciato da ciò che non risulta ancora definito. In questo modo il passaggio centrale rimane leggibile e non viene confuso con un'opinione.\n\nIl contesto aiuta a comprendere il rilievo dell'iniziativa senza trasformare il testo in un commento promozionale. La ricostruzione si concentra sulle informazioni utili per seguire il tema e sui dettagli che la fonte documenta direttamente. Non vengono attribuite intenzioni ai soggetti coinvolti e non sono anticipate conseguenze che non siano state comunicate. La formulazione evita enfasi superflue e conserva una distinzione netta tra dati e commento.\n\nRestano centrali i contenuti effettivamente disponibili: nomi, elementi progettuali e circostanze confermate. In assenza di ulteriori dati, la sintesi non formula previsioni e non presenta come definitive informazioni ancora non specificate. Il risultato offre una lettura ordinata della notizia, mantenendo precisione, chiarezza e un tono editoriale misurato. La sintesi si chiude sui fatti documentati, senza aggiungere conclusioni o scenari ipotetici.",
+            "editorial_level": "standard",
+            "editorial_word_count": 335,
+            "editorial_status": "ready",
         }
 
     def payload(self):
@@ -53,7 +57,6 @@ class ArchiveValidationTests(unittest.TestCase):
         }
         errors, warnings = validate_payload(payload)
         self.assertEqual(errors, [])
-        self.assertTrue(any("Sintesi editoriali mancanti: 1/1" in warning for warning in warnings))
         self.assertTrue(any("Immagini non verificate: 1/1" in warning for warning in warnings))
 
     def test_accepts_empty_active_archive_without_feed_metadata(self):
@@ -98,10 +101,21 @@ class ArchiveValidationTests(unittest.TestCase):
         errors, _ = validate_payload(payload)
         self.assertTrue(any("Conteggio immagini verificate" in error for error in errors))
 
-    def test_accepts_archive_with_completeness_warnings(self):
-        errors, warnings = validate_payload(self.payload())
-        self.assertEqual(errors, [])
-        self.assertTrue(any("Sintesi editoriali mancanti: 1/1" in warning for warning in warnings))
+    def test_rejects_archive_with_missing_editorial_summary(self):
+        payload = self.payload()
+        for field in ("editorial_summary", "editorial_level", "editorial_word_count", "editorial_status"):
+            payload["articles"][0].pop(field, None)
+        errors, _ = validate_payload(payload)
+        self.assertTrue(any("sintesi editoriale mancante" in error for error in errors))
+
+    def test_rejects_summary_not_marked_ready(self):
+        payload = self.payload()
+        payload["articles"][0]["editorial_status"] = "generation_deferred"
+        errors, _ = validate_payload(payload)
+        self.assertTrue(any("stato editoriale diverso da ready" in error for error in errors))
+
+    def test_warns_about_unverified_images_for_ready_article(self):
+        _, warnings = validate_payload(self.payload())
         self.assertTrue(any("Immagini non verificate: 1/1" in warning for warning in warnings))
 
     def test_rejects_duplicate_urls(self):
