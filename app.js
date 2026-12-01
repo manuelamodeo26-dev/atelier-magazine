@@ -199,15 +199,76 @@
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Apri menu');
   }));
-  $('#search-open').addEventListener('click',()=>{searchDialog.showModal();searchInput.focus();});
-  searchInput.addEventListener('input',()=>{
-    const q=searchInput.value.trim().toLocaleLowerCase('it');
-    if(!q){searchResults.innerHTML='';return;}
-    const found=articles.filter(a=>[a.title,a.excerpt,a.editorial_summary,a.category,a.source,a.language].join(' ').toLocaleLowerCase('it').includes(q)).slice(0,12);
-    searchResults.innerHTML=found.length?found.map(a=>{
-      const url=safeURL(a.url);
-      return '<div class="search-result"><small>'+escapeHTML(categoryLabel(a.category))+' · '+formatDate(a.date)+'</small><h4>'+escapeHTML(a.title)+'</h4><a class="text-link" href="./article.html?id='+encodeURIComponent(a.id||a.url||'')+'">APRI ARTICOLO ↗</a></div>';
-    }).join(''):'<p>Nessun risultato trovato.</p>';
+  const normalizeSearchText=value=>String(value??'')
+    .normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')
+    .toLocaleLowerCase('it')
+    .replace(/[’']/g,' ')
+    .replace(/[^\\p{L}\\p{N}]+/gu,' ')
+    .trim();
+  const searchIndex=article=>{
+    const title=normalizeSearchText(article.title);
+    const category=normalizeSearchText(categoryLabel(article.category));
+    const source=normalizeSearchText(article.source);
+    const excerpt=normalizeSearchText(article.excerpt);
+    const summary=normalizeSearchText(article.editorial_summary);
+    const language=normalizeSearchText(article.language);
+    const date=normalizeSearchText([article.date,formatDate(article.date)].join(' '));
+    return {title,category,source,excerpt,summary,language,date,all:[title,category,source,excerpt,summary,language,date].join(' ')};
+  };
+  function searchArticles(query){
+    const normalized=normalizeSearchText(query);
+    if(!normalized)return [];
+    const terms=[...new Set(normalized.split(/\\s+/).filter(term=>term.length>1))];
+    if(!terms.length)return [];
+    return articles.map((article,index)=>{
+      const fields=searchIndex(article);
+      const matched=terms.filter(term=>fields.all.includes(term));
+      if(matched.length!==terms.length)return null;
+      let score=0;
+      for(const term of terms){
+        if(fields.title===term)score+=16;
+        else if(fields.title.startsWith(term))score+=10;
+        else if(fields.title.includes(term))score+=8;
+        if(fields.category.includes(term))score+=5;
+        if(fields.source.includes(term))score+=4;
+        if(fields.excerpt.includes(term))score+=3;
+        if(fields.summary.includes(term))score+=2;
+        if(fields.date.includes(term))score+=1;
+      }
+      return {article,index,score,date:new Date(article.date||0).getTime()||0};
+    }).filter(Boolean).sort((a,b)=>b.score-a.score||b.date-a.date||a.index-b.index);
+  }
+  function renderSearchResults(){
+    const query=searchInput.value.trim();
+    if(!query){
+      searchResults.innerHTML='<p class="search-hint">Cerca per titolo, designer, brand, categoria, fonte o argomento.</p>';
+      return;
+    }
+    const found=searchArticles(query);
+    if(!found.length){
+      searchResults.innerHTML='<p class="search-empty">Nessun risultato per <strong>“'+escapeHTML(query)+'”</strong>. Prova con un termine più generico o controlla la scrittura.</p>';
+      return;
+    }
+    const visible=found.slice(0,20);
+    searchResults.innerHTML='<p class="search-count">'+found.length+' '+(found.length===1?'risultato':'risultati')+(found.length>20?' · primi 20 mostrati':'')+'</p>'+visible.map(({article})=>{
+      const id=article.id||article.url||'';
+      const preview=String(article.excerpt||article.editorial_summary||'').replace(/\\s+/g,' ').trim();
+      const teaser=preview?(preview.length>180?preview.slice(0,177).trimEnd()+'…':preview):'Apri la notizia per leggere il contenuto.';
+      return '<a class="search-result" href="./article.html?id='+encodeURIComponent(id)+'"><small>'+escapeHTML(categoryLabel(article.category))+' · '+formatDate(article.date)+' · '+escapeHTML(article.source||'Fonte non indicata')+'</small><h4>'+escapeHTML(article.title)+'</h4><p>'+escapeHTML(teaser)+'</p><span class="search-result-cta">APRI ARTICOLO ↗</span></a>';
+    }).join('');
+  }
+  $('#search-open').addEventListener('click',()=>{
+    if(!searchDialog.open)searchDialog.showModal();
+    renderSearchResults();
+    requestAnimationFrame(()=>searchInput.focus());
+  });
+  searchInput.addEventListener('input',renderSearchResults);
+  searchDialog.addEventListener('click',event=>{
+    if(event.target===searchDialog)searchDialog.close();
+  });
+  searchDialog.addEventListener('close',()=>{
+    searchInput.value='';
+    searchResults.innerHTML='';
   });
   const today=$('#today-label');
   if(today)today.textContent=new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'}).toUpperCase()+' · ITALIA';
