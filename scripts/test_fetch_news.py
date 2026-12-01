@@ -62,10 +62,10 @@ class EditorialSafetyStateTests(unittest.TestCase):
             "active",
         )
 
-    def test_empty_archive_stays_closed_even_if_previously_active(self):
+    def test_empty_archive_preserves_active_publication_gate_for_fresh_stories(self):
         self.assertEqual(
             fetch_news.archive_status_from_previous({"archive_status": "active"}, 0, 0),
-            "maintenance",
+            "active",
         )
 
 

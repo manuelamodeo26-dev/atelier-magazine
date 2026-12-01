@@ -83,6 +83,26 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertTrue(300 <= editorial_summary._word_count(summary) <= 400)
         self.assertTrue(editorial_summary.is_valid_editorial_summary(summary, "standard"))
 
+    def test_generator_rejects_three_paragraph_output_instead_of_rewriting_it(self):
+        paragraphs = [" ".join(["moda"] * 100) for _ in range(3)]
+        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 90)
+        response_body = json.dumps({
+            "choices": [{
+                "message": {"content": json.dumps({"level": "standard", "paragraphs": paragraphs})}
+            }]
+        }).encode("utf-8")
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = response_body
+        with (
+            patch.object(editorial_summary, "API_KEY", "unit-test-key"),
+            patch.object(editorial_summary, "MODEL", "openai/gpt-oss-120b"),
+            patch.object(editorial_summary, "urlopen", return_value=response),
+        ):
+            result = editorial_summary.generate_editorial_summary(
+                self._article(), "Testo della fonte " * 100
+            )
+        self.assertEqual(result, ("", ""))
+
     def test_summary_format_validator_accepts_only_complete_editorial_summaries(self):
         valid_parts = [" ".join(["moda"] * 80) for _ in range(4)]
         valid_parts[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 70)

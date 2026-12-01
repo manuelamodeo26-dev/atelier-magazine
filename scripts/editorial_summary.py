@@ -215,17 +215,17 @@ def generate_editorial_summary(article, source_text):
         "non è presente, omettilo. Distingui chiaramente fatti e interpretazioni. Non aggiungere "
         "commenti generici per raggiungere la lunghezza.\n\n"
         "Scrivi un articolo editoriale completo ma scorrevole, pensato per un pubblico giovane. "
-        "Per ogni contenuto usa obbligatoriamente 320-350 parole in esattamente 4 paragrafi. Non allungare artificialmente il testo e non ripetere "
-        "concetti. Usa un italiano naturale, contemporaneo e preciso, senza gergo inutile e senza "
-        "tono scolastico o pubblicitario. Apri spiegando chiaramente che cosa è successo e perché "
-        "è interessante; sviluppa i fatti, il contesto e i dettagli concreti; spiega le possibili "
-        "ricadute sul settore solo se supportate dalla fonte. Nel terzo paragrafo inserisci UNA "
-        "sola frase autonoma e informativa racchiusa tra **due coppie di asterischi**; non usare "
-        "grassetto altrove. Chiudi con una conclusione utile. Non usare titoli, elenchi, sottotitoli "
-        "o frasi riempitive. Se la fonte è troppo povera, restituisci paragraphs come array vuoto. "
-        "Non aggiungere fatti non presenti nel materiale.\n\n"
-        "Rispondi esclusivamente in JSON valido con le chiavi 'level' (standard o approfondimento) "
-        "e 'paragraphs' (array di esattamente 4 paragrafi).\n\n"
+        "Per ogni contenuto scrivi obbligatoriamente da 300 a 400 parole effettive e organizza il testo in 4 o 5 paragrafi. "
+        "Non trasformare una fonte breve in un articolo lungo inventando contesto, interpretazioni o riempitivi: se il materiale verificabile non consente di raggiungere lo standard, restituisci paragraphs come array vuoto. "
+        "Usa un italiano naturale, contemporaneo, preciso e scorrevole, con un taglio editoriale vicino alle migliori riviste digitali di moda e cultura: autorevole ma accessibile, mai scolastico, promozionale o artificiosamente giovanilistico. "
+        "Apri con un fatto concreto e identifica subito protagonista, novità e contesto, senza formule vaghe. Sviluppa soltanto informazioni presenti nella fonte: persone, luoghi, date, numeri, prodotti, decisioni, dichiarazioni e dettagli verificabili. "
+        "Non attribuire intenzioni, cause, impatti, tendenze o conseguenze se la fonte non li documenta esplicitamente; separa con chiarezza i fatti dalle valutazioni e non presentare ipotesi come certezze. "
+        "Nel TERZO paragrafo inserisci una sola frase autonoma, completa e informativa, racchiusa tra **due coppie di asterischi**; il grassetto deve riguardare l'intera frase, che deve avere senso anche letta da sola. Non usare grassetto in nessun altro punto. "
+        "Concludi con l'ultimo elemento rilevante documentato dalla fonte, senza morale, previsione o commento generico. Non usare titoli, sottotitoli, elenchi, didascalie, formule introduttive, ripetizioni o frasi riempitive. "
+        "Ogni paragrafo deve aggiungere informazioni diverse e mantenere una progressione logica. Non copiare la formulazione della fonte: rielabora in modo originale senza alterarne il significato. "
+        "Se la fonte è incompleta, inaccessibile, troppo breve o contraddittoria, non completare i vuoti con conoscenze esterne: restituisci paragraphs come array vuoto.\n\n"
+        "Rispondi esclusivamente in JSON valido con le chiavi 'level' (standard o approfondimento) e 'paragraphs' (array di 4 o 5 paragrafi). "
+        "Usa 'approfondimento' solo quando la fonte contiene una quantità e varietà di dettagli sufficienti per un'analisi più articolata; altrimenti usa 'standard'.\n\n"
         "TITOLO: " + title + "\n"
         "FONTE: " + str(article.get("source") or "") + "\n"
         "MATERIALE DISPONIBILE:\n" + combined
@@ -252,9 +252,7 @@ def generate_editorial_summary(article, source_text):
             return "", ""
         paragraphs = [re.sub(r"\s+", " ", str(p)).strip() for p in paragraphs]
         paragraphs = [p for p in paragraphs if p]
-        paragraphs = _normalize_paragraph_count(paragraphs)
-        if len(paragraphs) in (4, 5):
-            paragraphs = _fit_editorial_paragraphs(paragraphs)
+        # Reject malformed structure instead of silently merging, splitting or truncating model output.
         summary = "\n\n".join(paragraphs)
         words = _word_count(summary)
         min_paragraphs, max_paragraphs = 4, 5
