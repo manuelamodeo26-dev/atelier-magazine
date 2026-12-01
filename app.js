@@ -200,10 +200,10 @@
     nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Apri menu');
   }));
   const normalizeSearchText=value=>String(value??'')
-    .normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLocaleLowerCase('it')
     .replace(/[’']/g,' ')
-    .replace(/[^\\p{L}\\p{N}]+/gu,' ')
+    .replace(/[^\p{L}\p{N}]+/gu,' ')
     .trim();
   const searchIndex=article=>{
     const title=normalizeSearchText(article.title);
@@ -218,7 +218,7 @@
   function searchArticles(query){
     const normalized=normalizeSearchText(query);
     if(!normalized)return [];
-    const terms=[...new Set(normalized.split(/\\s+/).filter(term=>term.length>1))];
+    const terms=[...new Set(normalized.split(/\s+/).filter(term=>term.length>1))];
     if(!terms.length)return [];
     return articles.map((article,index)=>{
       const fields=searchIndex(article);
@@ -252,7 +252,7 @@
     const visible=found.slice(0,20);
     searchResults.innerHTML='<p class="search-count">'+found.length+' '+(found.length===1?'risultato':'risultati')+(found.length>20?' · primi 20 mostrati':'')+'</p>'+visible.map(({article})=>{
       const id=article.id||article.url||'';
-      const preview=String(article.excerpt||article.editorial_summary||'').replace(/\\s+/g,' ').trim();
+      const preview=String(article.excerpt||article.editorial_summary||'').replace(/\s+/g,' ').trim();
       const teaser=preview?(preview.length>180?preview.slice(0,177).trimEnd()+'…':preview):'Apri la notizia per leggere il contenuto.';
       return '<a class="search-result" href="./article.html?id='+encodeURIComponent(id)+'"><small>'+escapeHTML(categoryLabel(article.category))+' · '+formatDate(article.date)+' · '+escapeHTML(article.source||'Fonte non indicata')+'</small><h4>'+escapeHTML(article.title)+'</h4><p>'+escapeHTML(teaser)+'</p><span class="search-result-cta">APRI ARTICOLO ↗</span></a>';
     }).join('');
