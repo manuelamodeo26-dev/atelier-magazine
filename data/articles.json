@@ -2,7 +2,7 @@
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
   "editorial_api_retry_after": "2026-12-02T09:23:39.280058+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-02T00:00:00+00:00",
+  "updated_at": "2026-12-01T23:34:50.195167+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -52,66 +52,15 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 81
+    "verified_count": 90
   },
   "articles": [
-    {
-      "id": "https://www.wallpaper.com/architecture/pier-luigi-nervi-torino-esposizioni-reopens-italy",
-      "title": "Torino Esposizioni rinasce: la Sala B di Nervi diventa la nuova Biblioteca Centrale",
-      "url": "https://www.wallpaper.com/architecture/pier-luigi-nervi-torino-esposizioni-reopens-italy",
-      "date": "2026-12-01T00:00:00Z",
-      "category": "Architecture",
-      "source": "Wallpaper*",
-      "author": "Ellie Stathaki",
-      "language": "it",
-      "excerpt": "L’11 dicembre la Sala B di Torino Esposizioni riaprirà come Biblioteca Centrale di Torino, dopo un percorso di ricerca e restauro durato dieci anni.",
-      "editorial_summary": "Torino Esposizioni si prepara a riaprire con una funzione diversa da quella per cui era stato costruito. L’11 dicembre 2026 la Sala B del complesso progettato da Pier Luigi Nervi diventerà la nuova Biblioteca Centrale della città. L’intervento restituisce alla vita pubblica uno degli spazi più riconoscibili dell’architettura moderna torinese, trasformando un edificio nato per ospitare grandi manifestazioni in un luogo dedicato ai libri e alla conoscenza.\n\nIl complesso espositivo fu realizzato a partire dal 1948, per sostituire un edificio precedente danneggiato durante la guerra. La Sala B, con la sua ampia copertura a cupola, costituisce il nucleo principale dell’intervento di Nervi, affiancato nel tempo da aggiunte di dimensioni più contenute firmate anche da altri progettisti. Per decenni Torino Esposizioni ha ospitato il Salone dell’Automobile e altre manifestazioni fieristiche. Dopo il trasferimento degli eventi al Lingotto negli anni Ottanta, l’edificio è rimasto in gran parte inutilizzato. Nel 2006 era stato temporaneamente riadattato come arena per le gare di hockey su ghiaccio dei Giochi Olimpici Invernali di Torino.\n\n**La riapertura della Sala B è il risultato di un percorso di ricerca e restauro durato dieci anni, sviluppato da un gruppo guidato da ICIS insieme a Rafael Moneo, Isolarchitetti, Onleco, MCM Ingegneria e Quirico.** Il lavoro è stato condotto in collaborazione con la Fondazione Pier Luigi Nervi, le istituzioni torinesi, l’Università di Torino e specialisti coinvolti nello studio dell’edificio. Secondo quanto riportato, il gruppo ha seguito un protocollo dedicato alla conservazione e alla trasformazione del complesso, con l’obiettivo di adeguarlo alla nuova funzione senza perdere il valore del progetto originale.\n\nLa Sala B sarà quindi destinata a ospitare libri e attività legate alla conoscenza, mantenendo al centro la grande struttura di copertura che caratterizza lo spazio. La Fondazione Pier Luigi Nervi ha descritto il progetto come un esempio della possibilità di adattare l’architettura moderna alla vita contemporanea senza snaturarne l’identità. Il principio dichiarato è quello di conservare la logica costruttiva dell’opera e, allo stesso tempo, renderla utile a una nuova funzione pubblica.\n\nIl percorso di recupero sarà documentato anche in un volume dedicato, pubblicato da Dario Cimorelli Editore nel gennaio 2027. Il libro raccoglierà lo sviluppo del progetto e le conoscenze acquisite durante il lavoro. La Fondazione Pier Luigi Nervi, nata nel 2008, promuove attraverso ricerca, formazione e attività culturali la conoscenza e la conservazione dell’opera dell’architetto e ingegnere.",
-      "image": "https://cdn.mos.cms.futurecdn.net/Fp2ysWUwdSVfKqeGCX7cs7.jpg",
-      "image_verified": false,
-      "editorial_status": "ready",
-      "editorial_level": "standard",
-      "editorial_word_count": 387
-    },
-    {
-      "id": "https://www.wallpaper.com/travel/hotels/herzog-and-de-meuron-to-reimagine-a-historic-alpine-hotel-above-gstaad",
-      "title": "Herzog & de Meuron ripensano il Grand Hotel Sonnenhof sulle Alpi svizzere",
-      "url": "https://www.wallpaper.com/travel/hotels/herzog-and-de-meuron-to-reimagine-a-historic-alpine-hotel-above-gstaad",
-      "date": "2026-11-30T00:00:00Z",
-      "category": "Architecture",
-      "source": "Wallpaper*",
-      "author": "Charlotte Gunn",
-      "language": "it",
-      "excerpt": "Un edificio del 1914 sopra la valle di Saanen sarà trasformato in un hotel di 31 camere, con apertura prevista per dicembre 2027.",
-      "editorial_summary": "Un edificio costruito nel 1914 sopra la valle di Saanen, nelle Alpi svizzere, sarà trasformato nel Grand Hotel Sonnenhof. Il progetto porta la firma di Herzog & de Meuron per il concept architettonico e coinvolge lo studio parigino Festen per gli interni, insieme all’impresa locale Chaletbau Matti. L’apertura è prevista per dicembre 2027: la struttura comprenderà 31 camere, suite e residenze, con l’obiettivo di riattivare un edificio storico attraverso un nuovo programma alberghiero.\n\nIl complesso si trova su un pendio che domina la valle di Saanen, nei pressi di Gstaad. L’intervento conserva l’impronta delle due ali dell’edificio e ne riorganizza l’aspetto esterno attraverso una copertura continua. Le facciate saranno rivestite in legno, mentre la linea del tetto richiama quella dei tradizionali chalet della regione. Il progetto combina questo riferimento locale con un linguaggio contemporaneo, utilizzando legno del territorio e pietra alpina come materiali principali. Herzog & de Meuron si occupano anche del progetto della spa.\n\n**La trasformazione mette in relazione architettura contemporanea, memoria dell’edificio e materiali recuperati dal patrimonio alpino.** Per gli interni, Festen ha preso come riferimento l’atmosfera informale di uno chalet familiare. Il progetto prevede ambienti caratterizzati da legno, lavorazioni di falegnameria, soffitti dipinti e arredi vintage. Tessuti morbidi e tappeti con motivi marcati sono pensati per accompagnare le superfici lignee e dare agli spazi un carattere residenziale. I materiali sono stati scelti anche considerando il modo in cui potranno cambiare e sviluppare una patina con il passare del tempo.\n\nUn ruolo specifico è affidato al legno di recupero. Chaletbau Matti, azienda familiare fondata nel 1941, ha selezionato travi e tavole provenienti da fattorie alpine, fienili ed edifici storici. Alcuni elementi hanno un’età stimata tra i 200 e i 300 anni. Il legname sarà preparato nei laboratori dell’impresa e affiancato a materiali nuovi: larice per gli esterni e abete ingegnerizzato e frassino per la struttura.\n\nLa struttura includerà una suite attico di 521 metri quadrati, una spa con sei piscine progettata da Herzog & de Meuron, due ristoranti, un bar e una cantina. Molte camere avranno balconi o terrazze affacciati sulla valle. Per la realizzazione sono coinvolte oltre cinquanta imprese, in prevalenza regionali. L’approvvigionamento energetico comprenderà tegole solari e un sistema di riscaldamento alimentato da cippato proveniente dalle foreste locali. Il Grand Hotel Sonnenhof aprirà nella stagione invernale 2027/28 e accoglierà ospiti anche durante i mesi estivi; dall’apertura entrerà in The Leading Hotels of the World.",
-      "image": "https://cdn.mos.cms.futurecdn.net/UxifPG2ybefRAUarBegEUD.jpg",
-      "image_verified": false,
-      "editorial_status": "ready",
-      "editorial_level": "standard",
-      "editorial_word_count": 396
-    },
-    {
-      "id": "https://www.wallpaper.com/tech/da1-instant-camera-review",
-      "title": "DA1 Camera: la fotocamera istantanea che stampa e non archivia",
-      "url": "https://www.wallpaper.com/tech/da1-instant-camera-review",
-      "date": "2026-12-01T00:00:00Z",
-      "category": "Technology",
-      "source": "Wallpaper*",
-      "author": "Jonathan Bell",
-      "language": "it",
-      "excerpt": "La DA1 combina un sensore e una stampante termica per produrre fotografie in bianco e nero senza schermo, memoria digitale o connessione cloud.",
-      "editorial_summary": "La DA1 Camera è una fotocamera istantanea che elimina lo schermo e la connessione con smartphone e servizi cloud. Il dispositivo produce fotografie in bianco e nero attraverso una piccola stampante termica integrata. L’idea è riportare l’immagine a un gesto diretto: scattare e ottenere subito una stampa fisica, senza passare da una galleria digitale, da un’applicazione o da una fase di selezione successiva. Il progetto si colloca così in una direzione essenziale, in cui il risultato dello scatto coincide con l’unica copia disponibile.\n\nLa fotocamera è stata progettata da TwoGather studios, con sede a Los Angeles, insieme all’agenzia Above Stockholm. Il corpo ha una forma quadrata e tascabile ed è realizzato con una struttura in plastica semplice. Le finiture indicate sono due: Neon Orange, con dettagli viola a contrasto, e Clear, una versione trasparente. All’interno si trovano un’unità sensore e una stampante termica simile a quelle utilizzate nei dispositivi portatili per gli scontrini. La stampa avviene su rotoli di carta privi di bisfenolo A, con un costo indicativo di circa quattro centesimi per immagine.\n\n**La caratteristica più radicale della DA1 è l’assenza di memoria digitale: non dispone di schermo, scheda di memoria, applicazione o collegamento cloud.** La fotografia viene restituita su carta e quella stampa rappresenta l’unica registrazione del momento. Il dispositivo non offre quindi la possibilità di archiviare il file, modificarlo o ripetere lo scatto osservando un’anteprima. La scelta progettuale sposta l’attenzione dal controllo successivo dell’immagine all’esperienza dello scatto e alla sua restituzione immediata.\n\nL’utilizzo è affidato a un solo pulsante di scatto. Dopo aver fotografato, la stampa esce dalla fotocamera in pochi secondi. Nella confezione sono inclusi pennarelli colorati per intervenire sulla stampa, tre rotoli di carta, una clip da cintura, un mirino e un cinturino da polso. Tra gli accessori aggiuntivi sono indicati un contenitore per conservare i rotoli di ricambio, nuove ricariche di carta e una tracolla da collo. La stampa resta monocromatica: il colore può essere aggiunto manualmente con i pennarelli forniti.\n\nLa DA1 è già stata distribuita negli Stati Uniti nei mesi precedenti alla pubblicazione dell’articolo e, al momento del racconto di Wallpaper*, si prepara ad arrivare sul mercato europeo. La versione Neon è indicata a 98 dollari sul sito del produttore. La proposta si distingue dalle fotocamere istantanee più tradizionali per l’assenza di un archivio digitale e per l’utilizzo della stampa termica.",
-      "image": "https://cdn.mos.cms.futurecdn.net/meErvEHVuiFvcxE4WF7oEG.jpg",
-      "image_verified": false,
-      "editorial_status": "ready",
-      "editorial_level": "standard",
-      "editorial_word_count": 389
-    },
     {
       "id": "https://www.vogue.it/article/regali-di-natale-per-lei-tante-idee",
       "title": "Regali di Natale per lei 2026: fidanzata, sorella, amica o mamma, nonna selezionati",
       "excerpt": "La guida di Vogue Italia ai migliori regali di Natale per lei 2026 tra moda, beauty e lifestyle: tante idee speciali perfette per stupire la donna che ami",
       "author": "Selene Oliva",
-      "category": "Design",
+      "category": "Lifestyle",
       "source": "vogue.it",
       "date": "2026-12-01T20:24:40+00:00",
       "url": "https://www.vogue.it/article/regali-di-natale-per-lei-tante-idee",
@@ -468,7 +417,12 @@
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB5OU1CMWZkWlNsVWlQV2l0MmdDTUNLaXhGMEVwcy01MUdOdVg1V2FEV2Q0UElFZGtFeFN3UXhjYVBTMFRqNFFqSENNcmVwQjV5SERTSi1ScDBPV3NyUzJ2N0FfVGVfN3pHR0o2RWJCMjR6WkNGSUpkSg?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOUJWX0E3OGVVamVtVlJuY3JnelUtZlpXODFOWHNzcG5yLUlqbjZIcTVlbHY4UTEyRHFfdFNHYXJMTFFZbFRDYlU1WDlKQ1BOWnZFbjI2aDNadTRyRzI5V0VNOG9QR3I2LW5oeFNIU2VVejhISW8xM3E1TDMtSUxadHN0SGJSQ0k?oc=5",
@@ -481,7 +435,12 @@
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOUJWX0E3OGVVamVtVlJuY3JnelUtZlpXODFOWHNzcG5yLUlqbjZIcTVlbHY4UTEyRHFfdFNHYXJMTFFZbFRDYlU1WDlKQ1BOWnZFbjI2aDNadTRyRzI5V0VNOG9QR3I2LW5oeFNIU2VVejhISW8xM3E1TDMtSUxadHN0SGJSQ0k?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.exibart.com/musei/atene-passato-e-presente-in-dialogo-il-vecchio-museo-dellacropoli-riapre-al-contemporaneo/",
@@ -542,7 +501,12 @@
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWjZ5aF9JTVg0Q3BrN2U2ZVBzb2ZRdzY5UmhQYTFwZFAyNWluMEozNE9JVzBBdmJzZ1dZTldldFBnUHZ2aW9OY0FHamlwYzZGUVlHTjc4NmlPTk1lYmQ0M0NaZ1Azb2ZpMlVlSmN5dTgwNWJncmxSLVdSY1ZTcVZHRi1PQ094SmRfdmhR?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.vogue.it/vogue-talents/article/made-in-italy-who-is-on-next-2021-profili-dei-12-finalisti",
@@ -665,12 +629,12 @@
       "source": "pambianconews.com",
       "date": "2026-12-01T12:12:32+00:00",
       "url": "https://www.pambianconews.com/2026/12/01/il-bello-della-moda-di-cnmi-focus-sui-distretti-tessili-e-appelli-al-governo-502603/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/capasa.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 2430,
+      "image_height": 1150,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.vogue.it/article/gruppo-prada-cambia-nome-e-diventa-1913-group",
@@ -761,12 +725,12 @@
       "source": "pambianconews.com",
       "date": "2026-12-01T11:15:47+00:00",
       "url": "https://www.pambianconews.com/2026/12/01/san-leucio-il-progetto-heritage-di-menniti-ne-rilancia-la-tradizione-serica-502513/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/HERitage_SanLeucio_1.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1500,
+      "image_height": 1000,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.vogue.it/article/awar-odhiang-modella-dell-anno-fashion-awards-2026",
@@ -795,7 +759,12 @@
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9pT216LTRDUjIzVVJudWwweDNPMkVlTUpQdUxzcmtnaEx5NUI5cy14SXNiZzM3MFNuZFZIc3BleWc1N2J0TnJHclZSMHlEVjRIN0lVcXJlNzBsb29zb1E?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.exibart.com/mostre/eugenio-giliberti-e-daniela-di-maro-il-pensiero-delle-cose-una-doppia-mostra-a-napoli/",
@@ -923,7 +892,9 @@
       "language": "it",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00"
     },
     {
       "id": "https://www.exibart.com/libri-ed-editoria/brasile-follia-e-liberta-francesco-bertocco-sulle-tracce-di-franco-basaglia/",
@@ -1030,12 +1001,52 @@
       "source": "ad-italia.it",
       "date": "2026-12-01T05:00:00+00:00",
       "url": "https://www.ad-italia.it/article/house-of-dior-milano-negozio-peter-marino-christian-dior/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://media-assets.ad-italia.it/photos/6b040c2475d0696b3ac55afa/16:9/w_1280,c_limit/_HOUSE%20OF%20DIOR%20MILAN%20%C2%A9%20JONATHAN%20TAYLOR%20-%20CLOUD%209%20%20(18).jpeg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.wallpaper.com/architecture/pier-luigi-nervi-torino-esposizioni-reopens-italy",
+      "title": "Torino Esposizioni rinasce: la Sala B di Nervi diventa la nuova Biblioteca Centrale",
+      "url": "https://www.wallpaper.com/architecture/pier-luigi-nervi-torino-esposizioni-reopens-italy",
+      "date": "2026-12-01T00:00:00Z",
+      "category": "Architecture",
+      "source": "Wallpaper*",
+      "author": "Ellie Stathaki",
+      "language": "it",
+      "excerpt": "Pier Luigi Nervi's Torino Esposizioni Hall B has reopened following extensive restoration, bringing an Italian modernist masterpiece back to life – as Turin's Central Library",
+      "editorial_summary": "Torino Esposizioni si prepara a riaprire con una funzione diversa da quella per cui era stato costruito. L’11 dicembre 2026 la Sala B del complesso progettato da Pier Luigi Nervi diventerà la nuova Biblioteca Centrale della città. L’intervento restituisce alla vita pubblica uno degli spazi più riconoscibili dell’architettura moderna torinese, trasformando un edificio nato per ospitare grandi manifestazioni in un luogo dedicato ai libri e alla conoscenza.\n\nIl complesso espositivo fu realizzato a partire dal 1948, per sostituire un edificio precedente danneggiato durante la guerra. La Sala B, con la sua ampia copertura a cupola, costituisce il nucleo principale dell’intervento di Nervi, affiancato nel tempo da aggiunte di dimensioni più contenute firmate anche da altri progettisti. Per decenni Torino Esposizioni ha ospitato il Salone dell’Automobile e altre manifestazioni fieristiche. Dopo il trasferimento degli eventi al Lingotto negli anni Ottanta, l’edificio è rimasto in gran parte inutilizzato. Nel 2006 era stato temporaneamente riadattato come arena per le gare di hockey su ghiaccio dei Giochi Olimpici Invernali di Torino.\n\n**La riapertura della Sala B è il risultato di un percorso di ricerca e restauro durato dieci anni, sviluppato da un gruppo guidato da ICIS insieme a Rafael Moneo, Isolarchitetti, Onleco, MCM Ingegneria e Quirico.** Il lavoro è stato condotto in collaborazione con la Fondazione Pier Luigi Nervi, le istituzioni torinesi, l’Università di Torino e specialisti coinvolti nello studio dell’edificio. Secondo quanto riportato, il gruppo ha seguito un protocollo dedicato alla conservazione e alla trasformazione del complesso, con l’obiettivo di adeguarlo alla nuova funzione senza perdere il valore del progetto originale.\n\nLa Sala B sarà quindi destinata a ospitare libri e attività legate alla conoscenza, mantenendo al centro la grande struttura di copertura che caratterizza lo spazio. La Fondazione Pier Luigi Nervi ha descritto il progetto come un esempio della possibilità di adattare l’architettura moderna alla vita contemporanea senza snaturarne l’identità. Il principio dichiarato è quello di conservare la logica costruttiva dell’opera e, allo stesso tempo, renderla utile a una nuova funzione pubblica.\n\nIl percorso di recupero sarà documentato anche in un volume dedicato, pubblicato da Dario Cimorelli Editore nel gennaio 2027. Il libro raccoglierà lo sviluppo del progetto e le conoscenze acquisite durante il lavoro. La Fondazione Pier Luigi Nervi, nata nel 2008, promuove attraverso ricerca, formazione e attività culturali la conoscenza e la conservazione dell’opera dell’architetto e ingegnere.",
+      "image": "https://cdn.mos.cms.futurecdn.net/Fp2ysWUwdSVfKqeGCX7cs7-2560-80.jpg",
+      "image_verified": true,
+      "editorial_status": "ready",
+      "editorial_level": "standard",
+      "editorial_word_count": 387,
+      "image_width": 2560,
+      "image_height": 1920,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.wallpaper.com/tech/da1-instant-camera-review",
+      "title": "DA1 Camera: la fotocamera istantanea che stampa e non archivia",
+      "url": "https://www.wallpaper.com/tech/da1-instant-camera-review",
+      "date": "2026-12-01T00:00:00Z",
+      "category": "Technology",
+      "source": "Wallpaper*",
+      "author": "Jonathan Bell",
+      "language": "it",
+      "excerpt": "What if you could pair the immediacy and ephemerality of a Polaroid with a low-cost, highly analogue approach? The DA1 Camera prints out black-and-white images in an instant",
+      "editorial_summary": "La DA1 Camera è una fotocamera istantanea che elimina lo schermo e la connessione con smartphone e servizi cloud. Il dispositivo produce fotografie in bianco e nero attraverso una piccola stampante termica integrata. L’idea è riportare l’immagine a un gesto diretto: scattare e ottenere subito una stampa fisica, senza passare da una galleria digitale, da un’applicazione o da una fase di selezione successiva. Il progetto si colloca così in una direzione essenziale, in cui il risultato dello scatto coincide con l’unica copia disponibile.\n\nLa fotocamera è stata progettata da TwoGather studios, con sede a Los Angeles, insieme all’agenzia Above Stockholm. Il corpo ha una forma quadrata e tascabile ed è realizzato con una struttura in plastica semplice. Le finiture indicate sono due: Neon Orange, con dettagli viola a contrasto, e Clear, una versione trasparente. All’interno si trovano un’unità sensore e una stampante termica simile a quelle utilizzate nei dispositivi portatili per gli scontrini. La stampa avviene su rotoli di carta privi di bisfenolo A, con un costo indicativo di circa quattro centesimi per immagine.\n\n**La caratteristica più radicale della DA1 è l’assenza di memoria digitale: non dispone di schermo, scheda di memoria, applicazione o collegamento cloud.** La fotografia viene restituita su carta e quella stampa rappresenta l’unica registrazione del momento. Il dispositivo non offre quindi la possibilità di archiviare il file, modificarlo o ripetere lo scatto osservando un’anteprima. La scelta progettuale sposta l’attenzione dal controllo successivo dell’immagine all’esperienza dello scatto e alla sua restituzione immediata.\n\nL’utilizzo è affidato a un solo pulsante di scatto. Dopo aver fotografato, la stampa esce dalla fotocamera in pochi secondi. Nella confezione sono inclusi pennarelli colorati per intervenire sulla stampa, tre rotoli di carta, una clip da cintura, un mirino e un cinturino da polso. Tra gli accessori aggiuntivi sono indicati un contenitore per conservare i rotoli di ricambio, nuove ricariche di carta e una tracolla da collo. La stampa resta monocromatica: il colore può essere aggiunto manualmente con i pennarelli forniti.\n\nLa DA1 è già stata distribuita negli Stati Uniti nei mesi precedenti alla pubblicazione dell’articolo e, al momento del racconto di Wallpaper*, si prepara ad arrivare sul mercato europeo. La versione Neon è indicata a 98 dollari sul sito del produttore. La proposta si distingue dalle fotocamere istantanee più tradizionali per l’assenza di un archivio digitale e per l’utilizzo della stampa termica.",
+      "image": "https://cdn.mos.cms.futurecdn.net/hiXYFbjuYbpiycYTzretqP-2500-80.jpg",
+      "image_verified": true,
+      "editorial_status": "ready",
+      "editorial_level": "standard",
+      "editorial_word_count": 389,
+      "image_width": 2500,
+      "image_height": 1800,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/la-memoria-del-mare-e-il-tempo-della-natura-a-parigi-la-mostra-di-quattro-artisti-giapponesi/",
@@ -1064,7 +1075,12 @@
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNbGpTNm1rSjdqYlRoRW5CVnFsSFFVbE9GQ3Q0UzRjb3BvcWFkRkJwSzhZTVdqWnYtNFFLMkxIQm1TUFVoRWFybzNQbDRUVkdRMmViRTMzZmZoRzVPNWtWaHVvTGpPelY1VmlDUg?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.finestresullarte.info/focus/luca-rossi-voti-60-artisti-contemporanei-guida-michelin-o-2027",
@@ -1091,12 +1107,12 @@
       "source": "pambianconews.com",
       "date": "2026-11-30T17:52:56+00:00",
       "url": "https://www.pambianconews.com/2026/11/30/kolor-sceglie-zara-per-il-debutto-nel-mondo-kidswear-502495/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/11/zara_1.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1692,
+      "image_height": 744,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/arnault-cambia-la-guida-di-vuitton-bertrand-nuovo-ceo-beccari-si-concentra-su-lvmh-fashion-group-502468/",
@@ -1189,7 +1205,12 @@
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15a0FWdGd6YTNwdEZYaTAxLUFZTE92cDllclpha2VSYS1MY0N5ZzV3X1EtR3JWckdyWEJpam1sN1otY3hteXpzM3ZiOUZYaXhkN3c?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.finestresullarte.info/mostre/palazzo-corsini-roma-mostra-la-regina-della-cultura-cristina-di-svezia-a-roma",
@@ -1328,12 +1349,12 @@
       "source": "pambianconews.com",
       "date": "2026-11-30T09:53:20+00:00",
       "url": "https://www.pambianconews.com/2026/11/30/miniconf-presenta-blumy-il-suo-primo-fashion-brand-per-pre-teen-502349/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/11/blumy_.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 2144,
+      "image_height": 944,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.pambianconews.com/2026/11/30/chanel-arriva-a-roma-sulle-note-di-viola-valentino-502377/",
@@ -1376,12 +1397,12 @@
       "source": "pambianconews.com",
       "date": "2026-11-30T08:00:03+00:00",
       "url": "https://www.pambianconews.com/2026/11/30/rilancio-per-atlantic-stars-il-nuovo-azionista-punta-sullo-sviluppo-internazionale-500987/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/11/PAMBIANCO-img-1.jpeg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1402,
+      "image_height": 1122,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.ad-italia.it/article/zendaya-e-tom-holland-avrebbero-comprato-una-casa-da-108-milioni-di-dollari/",
@@ -1448,6 +1469,26 @@
       "image_format": "webp"
     },
     {
+      "id": "https://www.wallpaper.com/travel/hotels/herzog-and-de-meuron-to-reimagine-a-historic-alpine-hotel-above-gstaad",
+      "title": "Herzog & de Meuron ripensano il Grand Hotel Sonnenhof sulle Alpi svizzere",
+      "url": "https://www.wallpaper.com/travel/hotels/herzog-and-de-meuron-to-reimagine-a-historic-alpine-hotel-above-gstaad",
+      "date": "2026-11-30T00:00:00Z",
+      "category": "Lifestyle",
+      "source": "Wallpaper*",
+      "author": "Charlotte Gunn",
+      "language": "it",
+      "excerpt": "A historic building overlooking the Saanen valley is being reimagined as Grand Hotel Sonnenhof, a 31-room retreat opening in December 2027",
+      "editorial_summary": "Un edificio costruito nel 1914 sopra la valle di Saanen, nelle Alpi svizzere, sarà trasformato nel Grand Hotel Sonnenhof. Il progetto porta la firma di Herzog & de Meuron per il concept architettonico e coinvolge lo studio parigino Festen per gli interni, insieme all’impresa locale Chaletbau Matti. L’apertura è prevista per dicembre 2027: la struttura comprenderà 31 camere, suite e residenze, con l’obiettivo di riattivare un edificio storico attraverso un nuovo programma alberghiero.\n\nIl complesso si trova su un pendio che domina la valle di Saanen, nei pressi di Gstaad. L’intervento conserva l’impronta delle due ali dell’edificio e ne riorganizza l’aspetto esterno attraverso una copertura continua. Le facciate saranno rivestite in legno, mentre la linea del tetto richiama quella dei tradizionali chalet della regione. Il progetto combina questo riferimento locale con un linguaggio contemporaneo, utilizzando legno del territorio e pietra alpina come materiali principali. Herzog & de Meuron si occupano anche del progetto della spa.\n\n**La trasformazione mette in relazione architettura contemporanea, memoria dell’edificio e materiali recuperati dal patrimonio alpino.** Per gli interni, Festen ha preso come riferimento l’atmosfera informale di uno chalet familiare. Il progetto prevede ambienti caratterizzati da legno, lavorazioni di falegnameria, soffitti dipinti e arredi vintage. Tessuti morbidi e tappeti con motivi marcati sono pensati per accompagnare le superfici lignee e dare agli spazi un carattere residenziale. I materiali sono stati scelti anche considerando il modo in cui potranno cambiare e sviluppare una patina con il passare del tempo.\n\nUn ruolo specifico è affidato al legno di recupero. Chaletbau Matti, azienda familiare fondata nel 1941, ha selezionato travi e tavole provenienti da fattorie alpine, fienili ed edifici storici. Alcuni elementi hanno un’età stimata tra i 200 e i 300 anni. Il legname sarà preparato nei laboratori dell’impresa e affiancato a materiali nuovi: larice per gli esterni e abete ingegnerizzato e frassino per la struttura.\n\nLa struttura includerà una suite attico di 521 metri quadrati, una spa con sei piscine progettata da Herzog & de Meuron, due ristoranti, un bar e una cantina. Molte camere avranno balconi o terrazze affacciati sulla valle. Per la realizzazione sono coinvolte oltre cinquanta imprese, in prevalenza regionali. L’approvvigionamento energetico comprenderà tegole solari e un sistema di riscaldamento alimentato da cippato proveniente dalle foreste locali. Il Grand Hotel Sonnenhof aprirà nella stagione invernale 2027/28 e accoglierà ospiti anche durante i mesi estivi; dall’apertura entrerà in The Leading Hotels of the World.",
+      "image": "https://cdn.mos.cms.futurecdn.net/UxifPG2ybefRAUarBegEUD-2560-80.jpg",
+      "image_verified": true,
+      "editorial_status": "ready",
+      "editorial_level": "standard",
+      "editorial_word_count": 396,
+      "image_width": 2560,
+      "image_height": 1440,
+      "image_format": "jpeg"
+    },
+    {
       "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fazJuVVprTHVydjBmckpFT1VnOVlvVWtBUGZseWhlOENnTHQ2cnNlMVI2SEQxUWd3NVJOMmdwQ01ZcXg2b2JKMUY3SGVUU0RVbVdfTlhwRkVhaTc1cm9RNQ?oc=5",
       "title": "L'archivio vivo di Vince Aletti - Outpump",
       "excerpt": "L'archivio vivo di Vince Aletti Outpump",
@@ -1458,7 +1499,12 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fazJuVVprTHVydjBmckpFT1VnOVlvVWtBUGZseWhlOENnTHQ2cnNlMVI2SEQxUWd3NVJOMmdwQ01ZcXg2b2JKMUY3SGVUU0RVbVdfTlhwRkVhaTc1cm9RNQ?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.ad-italia.it/article/saint-germain-des-pres-un-appartamento-in-stile-haussmann-di-130-m2-ripensato-come-una-casa-di-campagna/",
@@ -1551,7 +1597,12 @@
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1vMU1JYkhwT3JSNHRERXBIOWtVWVFCWkV2UkhuQ3ZFVUF1anRWek51VlNjbTlqV2J2MjRzbTdsTDlyTkVmUWd4ZGVZSWlSbjR2a1JjSlFTMVBWc1c2ZFpzbGwwVWpBSnVYZE4wblRZeVB2SDZjekV6eEZn?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-01T23:34:47.449485+00:00",
+      "image_retry_after": "2026-12-02T11:34:47.449485+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.ad-italia.it/article/ad100-info/",
@@ -1743,6 +1794,19 @@
       "image_format": "jpeg"
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaV84d0xUOWVCSXVna09UVzJiYl9nbkk5MDgyYl9vTUdkU2RJRjFZdE1LRm52T3ZYTDJsX3RuM2FaZ0U0bnZ4VHotTHE0MVVUV3F2N3RTQ3pFVXdqR19qdmt4bmxpT05oWUhNQ1N3OXhDa3g3QnNCdHZfLTZkdHh3TmZBYw?oc=5",
+      "title": "Milliony Arlekina ospiterà la prima personale di Pablo Jomaron - Outpump",
+      "excerpt": "Milliony Arlekina ospiterà la prima personale di Pablo Jomaron Outpump",
+      "author": "",
+      "category": "Streetwear",
+      "source": "outpump.com",
+      "date": "2026-11-11T08:00:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaV84d0xUOWVCSXVna09UVzJiYl9nbkk5MDgyYl9vTUdkU2RJRjFZdE1LRm52T3ZYTDJsX3RuM2FaZ0U0bnZ4VHotTHE0MVVUV3F2N3RTQ3pFVXdqR19qdmt4bmxpT05oWUhNQ1N3OXhDa3g3QnNCdHZfLTZkdHh3TmZBYw?oc=5",
+      "image": "",
+      "image_verified": false,
+      "language": "it"
+    },
+    {
       "id": "https://www.sneakersmagazine.it/2026/11/09/sneakers-magazine-issue-122-2026-2-2/",
       "title": "SNEAKERS MAGAZINE ISSUE 124 (2026)",
       "excerpt": "window.option_df_54262 = {\"outline\":[],\"autoEnableOutline\":\"false\",\"autoEnableThumbnail\":\"false\",\"overwritePDFOutline\":\"false\",\"direction\":\"1\",\"pageSize\":\"0\",\"source\":\"https:\\/\\/www.sneakersmagazine.it\\/wp-content\\/uploads\\/2026\\/11\\/SneakersMagazine_124_04_bassa_singole.pdf\",\"wpOptions\":\"true\"}; if(window.DFLIP && window.DFLIP.parseBooks){window.DFLIP.parseBooks();} Sneakers Magazine 124 – settembre 2026 mette al centro il rapporto tra innovazione, heritage e cultura sneaker, con uno sguardo che attraversa collaborazioni, nuove collezioni, tecnologia e modelli d’archivio. Il filo conduttore di questo numero è racchiuso nell’idea “Sneakers first” : le scarpe tornano al centro del discorso, come punto di partenza per costruire uno stile e raccontare l’evoluzione dei brand. Si parte dalla sezione Review , con quattro collaborazioni che esplorano linguaggi e sensibilità differenti. Beams x Vans Skool Era rielabora due silhouette storiche del marchio californiano, fondendo il profilo delle Era con quello delle Old Skool e aggiungendo una suola Vibram. Hidden.NY x Asics Gel-Kinetic 2.0 porta invece su una sneaker futuristica l’approccio curatoriale della piattaforma newyorkese, diventata un riferimento per la cultura visiva contemporanea. Con Noah x Converse Louie Lopez 2 Pro , la cultura skate incontra una visione più consapevole e responsabile della moda, mentre Kith x New Balance 2011 celebra quindici anni di collaborazione tra Ronnie Fieg e il marchio americano, presentando una silhouette inedita sviluppata attraverso un lungo lavoro di ricerca e progettazione. La Cover Story è dedicata a EA7 Overtime Generation , un progetto che mette in dialogo la storia del brand con il presente, attraverso una nuova evoluzione di due dei suoi modelli più rappresentativi: Pride e Black & White . Le prime vengono reinterpretate con linee più contemporanee, materiali ricercati e una costruzione pensata per comfort e flessibilità. Le seconde riprendono l’iconico DNA retro-running di EA7, aggiornandolo con una tomaia destrutturata, intersuola in Phylon e dettagli tecnici che accompagnano il passaggio dallo sport alla quotidianità. La sezione Focus prosegue con Ecco Receptor XP , n",
@@ -1759,6 +1823,19 @@
       "image_format": "png"
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBLMjhscDlXNy1iaGhEOVo1b2tpck92WTQzTTYwVHlQRFM1dnV0eHBRMHE3SHh4cXI2LWJPOURqT2pXelhTQ242TjNreEc5cUx2QlNGYVJTYlltRmxkQzFQQ0t2SVY?oc=5",
+      "title": "Recapiti - Outpump",
+      "excerpt": "Recapiti Outpump",
+      "author": "",
+      "category": "Streetwear",
+      "source": "outpump.com",
+      "date": "2026-11-06T05:05:51+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBLMjhscDlXNy1iaGhEOVo1b2tpck92WTQzTTYwVHlQRFM1dnV0eHBRMHE3SHh4cXI2LWJPOURqT2pXelhTQ242TjNreEc5cUx2QlNGYVJTYlltRmxkQzFQQ0t2SVY?oc=5",
+      "image": "",
+      "image_verified": false,
+      "language": "it"
+    },
+    {
       "id": "https://www.kering.com/en/news/martine-rose-appointed-creative-director-of-balenciaga/",
       "title": "Martine Rose è la nuova direttrice creativa di Balenciaga",
       "url": "https://www.kering.com/en/news/martine-rose-appointed-creative-director-of-balenciaga/",
@@ -1768,7 +1845,7 @@
       "author": "",
       "language": "it",
       "excerpt": "Kering ha nominato Martine Rose direttrice creativa di Balenciaga. La designer entrerà in carica il 16 novembre 2026, con sede a Parigi. È la prima donna a guidare la direzione creativa della maison nei suoi 109 anni di storia.",
-      "editorial_status": "ready",
+      "editorial_status": "pending",
       "image": "https://assets-keringcom.keringapps.com/Martine_Rose_600x600_041f4ab2fc.jpg",
       "image_verified": false
     },
