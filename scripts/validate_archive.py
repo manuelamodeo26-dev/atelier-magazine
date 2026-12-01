@@ -89,9 +89,7 @@ def validate_payload(payload):
         editorial_status = article.get("editorial_status", "pending")
         if editorial_status not in ("pending", "ready", "source_unavailable", "generation_deferred"):
             errors.append(label + "stato editoriale non riconosciuto.")
-        if not isinstance(summary, str) or not summary.strip():
-            errors.append(label + "sintesi editoriale mancante: articolo non pubblicabile.")
-        else:
+        if summary:
             if not is_valid_editorial_summary(summary, article.get("editorial_level")):
                 errors.append(label + "sintesi editoriale fuori standard.")
             if editorial_status != "ready":
@@ -99,6 +97,8 @@ def validate_payload(payload):
             stored_count = article.get("editorial_word_count")
             if type(stored_count) is not int or stored_count != _word_count(summary):
                 errors.append(label + "conteggio parole mancante o non coerente.")
+        elif article.get("editorial_level") or article.get("editorial_word_count") is not None:
+            errors.append(label + "metadati editoriali presenti senza sintesi.");
         if article.get("image_verified") is True:
             image = urlparse(str(article.get("image", "")))
             if image.scheme != "https" or not image.netloc:
@@ -111,10 +111,19 @@ def validate_payload(payload):
             if article.get("image_format") not in ("jpeg", "png", "webp"):
                 errors.append(label + "formato immagine verificata non supportato.")
     if articles:
+        missing_summaries = sum(
+            1 for article in articles
+            if not isinstance(article, dict)
+            or not isinstance(article.get("editorial_summary"), str)
+            or not article["editorial_summary"].strip()
+            or article.get("editorial_status") != "ready"
+        )
         unverified_images = sum(
             1 for article in articles
             if not isinstance(article, dict) or article.get("image_verified") is not True
         )
+        if missing_summaries:
+            warnings.append("Articoli in archivio non pubblicabili finché la sintesi non supera i controlli: {}/{}.".format(missing_summaries, len(articles)))
         if unverified_images:
             warnings.append("Immagini non verificate: {}/{}.".format(unverified_images, len(articles)))
     return errors, warnings
