@@ -56,6 +56,16 @@ class ArchiveValidationTests(unittest.TestCase):
         self.assertTrue(any("Sintesi editoriali mancanti: 1/1" in warning for warning in warnings))
         self.assertTrue(any("Immagini non verificate: 1/1" in warning for warning in warnings))
 
+    def test_accepts_empty_active_archive_without_feed_metadata(self):
+        payload = {
+            "archive_status": "active", "feeds_ok": 0, "feeds_total": 0,
+            "feed_status": [], "image_verification": {"method": "test", "verified_count": 0},
+            "articles": [],
+        }
+        errors, warnings = validate_payload(payload)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("Archivio editoriale vuoto" in warning for warning in warnings))
+
     def test_accepts_empty_archive_for_clean_public_launch(self):
         payload = {"archive_status": "active", "feeds_ok": 7, "feeds_total": 7, "feed_status": [
             {"source": "one.example", "ok": True, "articles": 1},
