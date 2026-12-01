@@ -56,13 +56,15 @@ class SitemapTests(unittest.TestCase):
 
     def test_deduplicates_article_ids_and_skips_empty_or_unapproved_ids(self):
         duplicate = ready_article("same")
+        empty = ready_article("")
+        empty["url"] = ""
         xml = build_sitemap({
             "updated_at": "2026-11-16",
             "articles": [
                 duplicate,
                 ready_article("same", "2026-11-14"),
                 {"id": "pending", "editorial_status": "generation_deferred"},
-                ready_article(""),
+                empty,
                 {},
             ],
         })
