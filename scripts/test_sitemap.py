@@ -32,9 +32,12 @@ class SitemapTests(unittest.TestCase):
         first = ready_article("https://example.com/story?a=1&b=2")
         second = ready_article("fashion story/uno", "2026-11-14")
         pending = {"id": "pending-story", "editorial_status": "generation_deferred"}
+        invalid = ready_article("invalid-story")
+        invalid["editorial_summary"] = "Testo troppo breve."
+        invalid["editorial_word_count"] = 3
         xml = build_sitemap({
             "updated_at": "2026-11-16T19:07:49Z",
-            "articles": [first, second, pending],
+            "articles": [first, second, pending, invalid],
         })
         root = ET.fromstring(xml)
         locs = [node.text for node in root.findall("sm:url/sm:loc", NS)]
@@ -49,6 +52,7 @@ class SitemapTests(unittest.TestCase):
         )
         self.assertIn(BASE_URL + "article.html?id=fashion%20story%2Funo", locs)
         self.assertNotIn(BASE_URL + "article.html?id=pending-story", locs)
+        self.assertNotIn(BASE_URL + "article.html?id=invalid-story", locs)
 
     def test_deduplicates_article_ids_and_skips_empty_or_unapproved_ids(self):
         duplicate = ready_article("same")
