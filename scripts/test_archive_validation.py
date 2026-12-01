@@ -1,11 +1,12 @@
 import unittest
 
+from editorial_summary import _word_count
 from validate_archive import validate_payload
 
 
 class ArchiveValidationTests(unittest.TestCase):
     def article(self):
-        return {
+        article = {
             "id": "https://example.com/story",
             "title": "Una notizia di moda",
             "url": "https://example.com/story",
@@ -19,6 +20,8 @@ class ArchiveValidationTests(unittest.TestCase):
             "editorial_word_count": 335,
             "editorial_status": "ready",
         }
+        article["editorial_word_count"] = _word_count(article["editorial_summary"])
+        return article
 
     def payload(self):
         return {"feeds_ok": 7, "feeds_total": 7, "articles": [self.article()]}
