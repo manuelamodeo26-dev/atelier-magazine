@@ -101,12 +101,14 @@ class ArchiveValidationTests(unittest.TestCase):
         errors, _ = validate_payload(payload)
         self.assertTrue(any("Conteggio immagini verificate" in error for error in errors))
 
-    def test_rejects_archive_with_missing_editorial_summary(self):
+    def test_keeps_unready_items_in_archive_but_reports_them_as_not_publishable(self):
         payload = self.payload()
-        for field in ("editorial_summary", "editorial_level", "editorial_word_count", "editorial_status"):
+        for field in ("editorial_summary", "editorial_level", "editorial_word_count"):
             payload["articles"][0].pop(field, None)
-        errors, _ = validate_payload(payload)
-        self.assertTrue(any("sintesi editoriale mancante" in error for error in errors))
+        payload["articles"][0]["editorial_status"] = "generation_deferred"
+        errors, warnings = validate_payload(payload)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("Articoli in archivio non pubblicabili" in warning for warning in warnings))
 
     def test_rejects_summary_not_marked_ready(self):
         payload = self.payload()
