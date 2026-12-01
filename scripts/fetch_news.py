@@ -85,6 +85,17 @@ def select_summary_candidates(new_candidates, older_candidates, limit):
     return selected + remaining[:limit - len(selected)]
 
 
+def editorial_source_material(article, fetched_text):
+    """Use a sufficiently substantial publisher RSS description only when the page text is unavailable."""
+    page_text = str(fetched_text or "").strip()
+    if len(page_text) >= editorial_summary.MIN_SOURCE_CHARS:
+        return page_text, "article_page"
+    feed_description = str(article.get("excerpt") or "").strip()
+    if len(feed_description) >= editorial_summary.MIN_SOURCE_CHARS:
+        return feed_description, "publisher_feed_description"
+    return page_text, "insufficient"
+
+
 def summary_retry_due(article, now=None):
     retry_after = article.get("editorial_retry_after")
     if not retry_after:
@@ -594,6 +605,13 @@ def load_previous():
             if not is_relevant(item):
                 continue
             item["category"] = infer_category(item.get("title"), item.get("excerpt"), source_category(item))
+            if item.get("editorial_status") == "ready" and not str(item.get("editorial_summary") or "").strip():
+                print("Stato editoriale incoerente: testo mancante, articolo rimesso in coda — {}.".format(
+                    str(item.get("title") or "")[:90]
+                ))
+                item["editorial_status"] = "pending"
+                item.pop("editorial_level", None)
+                item.pop("editorial_word_count", None)
             if item.get("editorial_summary") and not is_valid_editorial_summary(
                 item.get("editorial_summary"), item.get("editorial_level")
             ):
@@ -795,7 +813,12 @@ def main():
         candidates = select_summary_candidates(new_candidates, older_candidates, MAX_SUMMARIES_PER_RUN)
         print("Sintesi AI in coda: {} (massimo {} per esecuzione).".format(len(candidates), MAX_SUMMARIES_PER_RUN))
         for article in candidates:
-            source_text = fetch_article_text(article.get("url", ""))
+            fetched_text = fetch_article_text(article.get("url", ""))
+            source_text, source_kind = editorial_source_material(article, fetched_text)
+            if source_kind == "publisher_feed_description":
+                print("Pagina non disponibile in forma completa: uso la descrizione estesa della fonte RSS — {}.".format(
+                    str(article.get("title") or "")[:90]
+                ))
             summary, level = generate_editorial_summary(article, source_text)
             if summary:
                 article["editorial_summary"] = summary
