@@ -99,7 +99,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary, "urlopen", return_value=response),
         ):
             result = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(result, ("", ""))
 
@@ -131,7 +131,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary, "urlopen", return_value=response) as mocked,
         ):
             summary, level = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(level, "standard")
         self.assertEqual(editorial_summary._word_count(summary), 320)
@@ -155,7 +155,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary.time, "sleep") as sleep,
         ):
             summary, level = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(level, "standard")
         self.assertEqual(editorial_summary._word_count(summary), 320)
@@ -176,7 +176,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary.time, "sleep") as sleep,
         ):
             summary, level = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(level, "standard")
         self.assertEqual(editorial_summary._word_count(summary), 320)
@@ -193,7 +193,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary, "urlopen", return_value=response),
         ):
             summary, level = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(level, "approfondimento")
         self.assertEqual(editorial_summary._word_count(summary), 320)
@@ -217,7 +217,7 @@ class EditorialSummaryTests(unittest.TestCase):
             ]) as mocked,
         ):
             summary, level = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(level, "standard")
         self.assertEqual(editorial_summary._word_count(summary), 360)
@@ -237,7 +237,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary.time, "sleep") as sleep,
         ):
             summary, level = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(level, "standard")
         self.assertEqual(editorial_summary._word_count(summary), 360)
@@ -255,7 +255,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary.time, "sleep"),
         ):
             first = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
             second = editorial_summary.generate_editorial_summary(
                 self._article(), "Altro testo della fonte " * 100
@@ -284,7 +284,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary, "urlopen", side_effect=[quota_error(), quota_error(), not_found]) as mocked,
         ):
             first = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
             second = editorial_summary.generate_editorial_summary(
                 self._article(), "Altro testo della fonte " * 100
@@ -306,7 +306,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary, "urlopen", side_effect=[not_found]) as mocked,
         ):
             first = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
             second = editorial_summary.generate_editorial_summary(
                 self._article(), "Altro testo della fonte " * 100
@@ -336,7 +336,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary.time, "sleep"),
         ):
             result = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(result, ("", ""))
         self.assertFalse(editorial_summary.QUOTA_EXHAUSTED_FOR_RUN)
@@ -350,7 +350,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary, "urlopen", return_value=response) as mocked,
         ):
             summary, level = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
         self.assertEqual(level, "standard")
         self.assertEqual(mocked.call_count, 1)
@@ -377,7 +377,7 @@ class EditorialSummaryTests(unittest.TestCase):
             patch.object(editorial_summary, "urlopen", side_effect=errors) as mocked,
         ):
             first = editorial_summary.generate_editorial_summary(
-                self._article(), "Testo della fonte " * 100
+                self._article(), "Testo della fonte " * 110
             )
             second = editorial_summary.generate_editorial_summary(
                 self._article(), "Altro testo della fonte " * 100
