@@ -25,7 +25,7 @@ def validate_payload(payload):
         errors.append("Archivio oltre il limite di 180 articoli.")
     total, ok = payload.get("feeds_total"), payload.get("feeds_ok")
     # A manually curated archive can be published without RSS feeds; automated feed collection is optional when editorial content is already present.
-    minimum_total = 0 if maintenance or not articles else 1
+    minimum_total = 0  # RSS is optional for both empty and manually curated archives.
     if (not isinstance(total, int) or not isinstance(ok, int)
             or total < minimum_total or not 0 <= ok <= total):
         errors.append("Metadati dei feed non validi.")
