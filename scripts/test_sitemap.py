@@ -8,7 +8,7 @@ NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 SENTENCE = "La notizia descrive elementi verificabili del progetto e del contesto editoriale senza introdurre dettagli non presenti nella fonte."
 PARAGRAPH = " ".join((SENTENCE, SENTENCE, SENTENCE, "La ricostruzione mantiene un tono misurato."))
 MARKED_PARAGRAPH = " ".join(("**" + SENTENCE + "**", SENTENCE, SENTENCE, "La ricostruzione mantiene un tono misurato."))
-VALID_SUMMARY = "\\n\\n".join((PARAGRAPH, PARAGRAPH, MARKED_PARAGRAPH, PARAGRAPH, PARAGRAPH))
+VALID_SUMMARY = "\n\n".join((PARAGRAPH, PARAGRAPH, MARKED_PARAGRAPH, PARAGRAPH, PARAGRAPH))
 
 
 def ready_article(article_id, date="2026-11-15T10:00:00Z"):
