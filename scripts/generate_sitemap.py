@@ -9,6 +9,8 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
+from editorial_summary import is_valid_editorial_summary, _word_count
+
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_PATH = ROOT / "data" / "articles.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
@@ -21,6 +23,19 @@ def valid_date(value: object) -> str:
     return match.group(1) if match else ""
 
 
+def is_publishable_article(article: dict) -> bool:
+    """Only expose articles that pass every deterministic editorial requirement."""
+    summary = article.get("editorial_summary")
+    if article.get("editorial_status") != "ready":
+        return False
+    if not isinstance(summary, str) or not is_valid_editorial_summary(
+        summary, article.get("editorial_level")
+    ):
+        return False
+    stored_count = article.get("editorial_word_count")
+    return type(stored_count) is int and stored_count == _word_count(summary)
+
+
 def build_sitemap(archive: dict) -> str:
     """Return deterministic XML containing public pages and every article URL."""
     fallback_date = valid_date(archive.get("updated_at"))
@@ -30,7 +45,7 @@ def build_sitemap(archive: dict) -> str:
     seen: set[str] = set()
 
     for article in archive.get("articles", []):
-        if not isinstance(article, dict):
+        if not isinstance(article, dict) or not is_publishable_article(article):
             continue
         article_id = str(article.get("id") or article.get("url") or "").strip()
         if not article_id or article_id in seen:
