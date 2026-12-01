@@ -722,3 +722,17 @@ input,textarea,select,button{max-width:100%}
   text-shadow:none;
   filter:drop-shadow(0 2px 12px rgba(0,0,0,.2));
 }
+
+
+/* Ricerca editoriale: risultati cliccabili, leggibili e accessibili */
+.search-dialog #search-results{margin-top:18px;max-height:52vh;overflow-y:auto;overscroll-behavior:contain}
+.search-dialog .search-result{display:block;padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.search-dialog .search-result:hover h4,.search-dialog .search-result:focus-visible h4{color:var(--red)}
+.search-dialog .search-result:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.search-dialog .search-result small{display:block;font:10px/1.6 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.search-dialog .search-result h4{margin:6px 0;font:700 19px/1.15 var(--display);letter-spacing:-.025em}
+.search-dialog .search-result p{margin:0 0 9px;color:var(--muted);font-size:13px;line-height:1.55}
+.search-dialog .search-result-cta{font:600 10px var(--mono);letter-spacing:.07em;color:var(--red)}
+.search-dialog .search-count,.search-dialog .search-hint,.search-dialog .search-empty{margin:14px 0;color:var(--muted);font-size:13px;line-height:1.6}
+.search-dialog .search-count{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:600px){.search-dialog{padding:26px 18px}.search-dialog label{font-size:25px}.search-dialog #search-results{max-height:58vh}}
