@@ -206,7 +206,15 @@ def generate_editorial_summary(article, source_text):
     quota_exhausted_during_attempts = False
     excerpt = str(article.get("excerpt") or "").strip()
     title = str(article.get("title") or "").strip()
-    combined = "\n\n".join(part for part in (title, excerpt, source_text.strip()) if part)
+    source_material = source_text.strip()
+    # Do not repeat the same publisher-provided description when it is also
+    # used as the fallback source material.
+    parts = [title]
+    if excerpt and excerpt not in source_material:
+        parts.append(excerpt)
+    if source_material:
+        parts.append(source_material)
+    combined = "\n\n".join(part for part in parts if part)
     combined = combined[:MAX_SOURCE_CHARS]
     if len(source_text.strip()) < MIN_SOURCE_CHARS or len(combined) < 1200:
         return "", ""
