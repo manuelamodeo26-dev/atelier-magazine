@@ -2,7 +2,7 @@
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
   "editorial_api_retry_after": "2026-12-01T11:37:46.675099+00:00",
   "archive_status": "active",
-  "updated_at": "2026-11-30T23:37:46.680274+00:00",
+  "updated_at": "2026-12-01T01:59:18.102958+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -52,7 +52,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 165
+    "verified_count": 166
   },
   "articles": [
     {
@@ -706,8 +706,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-11-30T13:33:16.805720+00:00",
-      "image_retry_after": "2026-12-01T01:33:16.805720+00:00",
+      "image_attempted_at": "2026-12-01T01:59:16.922622+00:00",
+      "image_retry_after": "2026-12-01T13:59:16.922622+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": "",
@@ -810,8 +810,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-11-30T13:33:16.805720+00:00",
-      "image_retry_after": "2026-12-01T01:33:16.805720+00:00",
+      "image_attempted_at": "2026-12-01T01:59:16.922622+00:00",
+      "image_retry_after": "2026-12-01T13:59:16.922622+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": "",
@@ -826,14 +826,12 @@
       "source": "pambianconews.com",
       "date": "2026-11-30T09:53:20+00:00",
       "url": "https://www.pambianconews.com/2026/11/30/miniconf-presenta-blumy-il-suo-primo-fashion-brand-per-pre-teen-502349/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/11/blumy_.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_attempted_at": "2026-11-30T13:33:16.805720+00:00",
-      "image_retry_after": "2026-12-01T01:33:16.805720+00:00",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": "",
+      "image_width": 2144,
+      "image_height": 944,
+      "image_format": "jpeg",
       "editorial_status": "pending"
     },
     {
