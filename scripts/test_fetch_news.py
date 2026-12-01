@@ -7,6 +7,29 @@ import fetch_news
 
 
 class EditorialSafetyStateTests(unittest.TestCase):
+    def test_long_publisher_feed_description_is_used_when_page_text_is_too_short(self):
+        description = "Informazioni documentate dalla fonte. " * 60
+        material, kind = fetch_news.editorial_source_material(
+            {"excerpt": description}, "Testo pagina insufficiente"
+        )
+        self.assertEqual(material, description.strip())
+        self.assertEqual(kind, "publisher_feed_description")
+
+    def test_page_text_takes_precedence_over_feed_description(self):
+        page = "Testo completo della pagina originale. " * 80
+        material, kind = fetch_news.editorial_source_material(
+            {"excerpt": "Estratto breve"}, page
+        )
+        self.assertEqual(material, page.strip())
+        self.assertEqual(kind, "article_page")
+
+    def test_short_page_and_short_feed_description_are_not_promoted(self):
+        material, kind = fetch_news.editorial_source_material(
+            {"excerpt": "Estratto breve"}, "Pagina troppo breve"
+        )
+        self.assertEqual(material, "Pagina troppo breve")
+        self.assertEqual(kind, "insufficient")
+
     def test_global_ai_cooldown_blocks_all_providers_until_expiry(self):
         now = datetime(2026, 11, 14, 12, 56, tzinfo=timezone.utc)
         self.assertFalse(fetch_news.editorial_ai_ready(
