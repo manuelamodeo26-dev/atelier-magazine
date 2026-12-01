@@ -16,7 +16,7 @@ GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-3.8-flash").strip()
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 API_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 MAX_SOURCE_CHARS = 12000
-MIN_SOURCE_CHARS = 1000
+MIN_SOURCE_CHARS = 1800
 QUOTA_EXHAUSTED_FOR_RUN = False
 AI_PROVIDER_UNAVAILABLE_FOR_RUN = False
 AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
@@ -184,6 +184,13 @@ def is_valid_editorial_summary(summary, level):
     words = _word_count(summary)
     if not (4 <= len(paragraphs) <= 5 and 300 <= words <= 400):
         return False
+    paragraph_counts = [_word_count(paragraph) for paragraph in paragraphs]
+    # Prevent a technically valid word total from hiding an unbalanced or padded structure.
+    if any(count < 45 or count > 130 for count in paragraph_counts):
+        return False
+    normalized_paragraphs = [re.sub(r"\W+", " ", paragraph).strip().lower() for paragraph in paragraphs]
+    if len(set(normalized_paragraphs)) != len(normalized_paragraphs):
+        return False
     if any(re.match(r"^(?:#{1,6}\s|[-*]\s|\d+[.)]\s)", p) for p in paragraphs):
         return False
     marked = [(i, m.group(1).strip()) for i, p in enumerate(paragraphs)
@@ -219,6 +226,7 @@ def generate_editorial_summary(article, source_text):
         "Non trasformare una fonte breve in un articolo lungo inventando contesto, interpretazioni o riempitivi: se il materiale verificabile non consente di raggiungere lo standard, restituisci paragraphs come array vuoto. "
         "Usa un italiano naturale, contemporaneo, preciso e scorrevole, con un taglio editoriale vicino alle migliori riviste digitali di moda e cultura: autorevole ma accessibile, mai scolastico, promozionale o artificiosamente giovanilistico. "
         "Apri con un fatto concreto e identifica subito protagonista, novità e contesto, senza formule vaghe. Sviluppa soltanto informazioni presenti nella fonte: persone, luoghi, date, numeri, prodotti, decisioni, dichiarazioni e dettagli verificabili. "
+        "Prima di scrivere, individua mentalmente le singole informazioni verificabili nella fonte e controlla che ogni affermazione fattuale dell'articolo sia sostenuta da un passaggio preciso del materiale disponibile. Non usare conoscenze pregresse del modello, memoria, supposizioni o informazioni reperite altrove per colmare lacune. " 
         "Non attribuire intenzioni, cause, impatti, tendenze o conseguenze se la fonte non li documenta esplicitamente; separa con chiarezza i fatti dalle valutazioni e non presentare ipotesi come certezze. "
         "Nel TERZO paragrafo inserisci una sola frase autonoma, completa e informativa, racchiusa tra **due coppie di asterischi**; il grassetto deve riguardare l'intera frase, che deve avere senso anche letta da sola. Non usare grassetto in nessun altro punto. "
         "Concludi con l'ultimo elemento rilevante documentato dalla fonte, senza morale, previsione o commento generico. Non usare titoli, sottotitoli, elenchi, didascalie, formule introduttive, ripetizioni o frasi riempitive. "
