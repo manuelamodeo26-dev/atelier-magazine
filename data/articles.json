@@ -2,7 +2,7 @@
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
   "editorial_api_retry_after": "2026-12-02T09:23:39.280058+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-01T23:34:50.195167+00:00",
+  "updated_at": "2026-12-02T02:24:14.689151+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -671,7 +671,7 @@
     {
       "id": "https://www.vogue.it/article/british-fashion-awards-2026-designer",
       "title": "British Fashion Awards 2026: chi sono i designer vincitori della nuova edizione?",
-      "excerpt": "Da Matthieau Blazy a Louise Trotter, passando per Simone Rocha, ecco tutti i designer premiati ieri era alla Royal Albert Hall",
+      "excerpt": "Da Conner Ives a Gabriel Moses, ecco i nuovi volti della moda avvistati (e premiati) al Royal Albert Hall nella notte più importante della moda britannica, e un consiglio per il futuro di tutti i giovani talenti",
       "author": "Sennait Ghebreab",
       "category": "Fashion",
       "source": "vogue.it",
@@ -1679,7 +1679,12 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5KUjFQUC1xOERGOVJKMHJVRGFBcmtBQUNGc0hSRVBFdl9RRkJPUmpaNm9qQm5rQ1U4NG4yS2ZCOTBFMzU0UXg2YnBsaUYxRDEzSUw1SDZzWnktM3gteWotVjlnWTIyYTRX?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-02T02:24:12.284622+00:00",
+      "image_retry_after": "2026-12-02T14:24:12.284622+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.sneakersmagazine.it/2026/11/26/expo-riva-schuh-e-gardabags-raccontano-le-nuove-tendenze-per-sneakers-e-accessori/",
@@ -1743,7 +1748,9 @@
       "language": "it",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "image_attempted_at": "2026-12-02T02:24:12.284622+00:00",
+      "image_retry_after": "2026-12-02T14:24:12.284622+00:00"
     },
     {
       "id": "https://www.sneakersmagazine.it/2026/11/24/nike-caitlin-1-ice-cold-un-nuovo-look-invernale-per-la-scarpa-di-caitlin-clark/",
@@ -1804,7 +1811,12 @@
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaV84d0xUOWVCSXVna09UVzJiYl9nbkk5MDgyYl9vTUdkU2RJRjFZdE1LRm52T3ZYTDJsX3RuM2FaZ0U0bnZ4VHotTHE0MVVUV3F2N3RTQ3pFVXdqR19qdmt4bmxpT05oWUhNQ1N3OXhDa3g3QnNCdHZfLTZkdHh3TmZBYw?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-02T02:24:12.284622+00:00",
+      "image_retry_after": "2026-12-02T14:24:12.284622+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.sneakersmagazine.it/2026/11/09/sneakers-magazine-issue-122-2026-2-2/",
@@ -1833,7 +1845,12 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBLMjhscDlXNy1iaGhEOVo1b2tpck92WTQzTTYwVHlQRFM1dnV0eHBRMHE3SHh4cXI2LWJPOURqT2pXelhTQ242TjNreEc5cUx2QlNGYVJTYlltRmxkQzFQQ0t2SVY?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-02T02:24:12.284622+00:00",
+      "image_retry_after": "2026-12-02T14:24:12.284622+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.kering.com/en/news/martine-rose-appointed-creative-director-of-balenciaga/",
@@ -1846,8 +1863,13 @@
       "language": "it",
       "excerpt": "Kering ha nominato Martine Rose direttrice creativa di Balenciaga. La designer entrerà in carica il 16 novembre 2026, con sede a Parigi. È la prima donna a guidare la direzione creativa della maison nei suoi 109 anni di storia.",
       "editorial_status": "pending",
-      "image": "https://assets-keringcom.keringapps.com/Martine_Rose_600x600_041f4ab2fc.jpg",
-      "image_verified": false
+      "image": "",
+      "image_verified": false,
+      "image_attempted_at": "2026-12-02T02:24:12.284622+00:00",
+      "image_retry_after": "2026-12-02T14:24:12.284622+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PbG40c0dpYzRlUVk1OVBRak5xNThKeGd5bUdQbnItTC1NTUNiYXpPMW8yMnRWZTRPOFlrNzAyenA4czdTc2FrbVVMRmtWejdrV2lXTGg0eWVKNzQ?oc=5",
@@ -1860,7 +1882,12 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PbG40c0dpYzRlUVk1OVBRak5xNThKeGd5bUdQbnItTC1NTUNiYXpPMW8yMnRWZTRPOFlrNzAyenA4czdTc2FrbVVMRmtWejdrV2lXTGg0eWVKNzQ?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-02T02:24:12.284622+00:00",
+      "image_retry_after": "2026-12-02T14:24:12.284622+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     }
   ]
 }
