@@ -1,8 +1,8 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_api_retry_after": "2026-12-05T01:32:32.737634+00:00",
+  "editorial_api_retry_after": "2026-12-05T13:42:31.102072+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-04T19:20:01.318836+00:00",
+  "updated_at": "2026-12-05T01:42:32.248983+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -52,9 +52,124 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 168
+    "verified_count": 169
   },
   "articles": [
+    {
+      "id": "https://www.vogue.it/article/momento-della-giornata-in-cui-siamo-piu-felici-mattina-presto",
+      "title": "Il momento della giornata in cui siamo più felici è la mattina presto, secondo la scienza",
+      "excerpt": "Chi si sveglia presto vede tutto più bello: il motivo scientifico per cui il momento della giornata in cui siamo più felici è la mattina presto",
+      "author": "Veronica Cristino",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-04T21:51:52+00:00",
+      "url": "https://www.vogue.it/article/momento-della-giornata-in-cui-siamo-piu-felici-mattina-presto",
+      "image": "https://compass-media.vogue.it/photos/6b13365bf0f761e787895ec1/16:9/w_1280,c_limit/GettyImages-2253119039.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_attempted_at": "2026-12-05T01:39:09.748542+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:39:09.748542+00:00",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.vogue.it/article/come-svegliarsi-presto-la-mattina-e-avere-piu-tempo",
+      "title": "Come svegliarsi presto la mattina e avere più tempo per sé (in 7 mosse)",
+      "excerpt": "Alzarsi presto la mattina regala del prezioso tempo extra da dedicare a se stessi. Ecco come imparare a farlo senza traumi. In pochi, semplici step",
+      "author": "Twiggy Jalloh, Audrey Noble",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-04T20:46:12+00:00",
+      "url": "https://www.vogue.it/article/come-svegliarsi-presto-la-mattina-e-avere-piu-tempo",
+      "image": "https://compass-media.vogue.it/photos/697b4cd5bd816140fb7ed9c7/16:9/w_1280,c_limit/M8DLOLO_EC001.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.vogue.it/article/cosa-fare-appena-svegli-la-mattina-per-avere-piu-energia-e-grinta",
+      "title": "Cosa fare appena svegli la mattina per iniziare bene la giornata",
+      "excerpt": "Un breve lasso di tempo da dedicare a cose e pensieri che non creino sovraccarico mentale e sopraffazione. Per non sentirsi esausti già a poche ore dal risveglio",
+      "author": "Alice Rosati",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-04T20:25:51+00:00",
+      "url": "https://www.vogue.it/article/cosa-fare-appena-svegli-la-mattina-per-avere-piu-energia-e-grinta",
+      "image": "https://compass-media.vogue.it/photos/6b131d2c1c45d1748395245a/16:9/w_1280,c_limit/GettyImages-1464498937.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.vogue.it/article/sfilata-dior-pre-fall-2027-dublino",
+      "title": "La sfilata Dior Pre Fall 2027 è un omaggio all'artigianato irlandese tra ricami floreali, Bar Jacket inaspettate e un nuovo toile de Jouy",
+      "excerpt": "Per la collezione Dior Pre Fall 2027 Jonathan Anderson porta Dior a Dublino e ne racconta la sua artigianalità",
+      "author": "Laura Tortora",
+      "category": "Art & Culture",
+      "source": "vogue.it",
+      "date": "2026-12-04T20:01:14+00:00",
+      "url": "https://www.vogue.it/article/sfilata-dior-pre-fall-2027-dublino",
+      "image": "https://compass-media.vogue.it/photos/6b1318597c7af7cdcc9a8bd5/16:9/w_1280,c_limit/GettyImages-2307599110.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.exibart.com/beni-culturali/un-museo-puo-conservare-un-videogioco-senza-farlo-giocare/",
+      "title": "Un museo può conservare un videogioco senza farlo giocare?",
+      "excerpt": "Una scatola, un manuale, un joystick consumato: sono oggetti che un museo sa inventariare. Il problema comincia quando qualcuno domanda di accendere il gioco. Si rischia di danneggiare una macchina rara? Un computer moderno restituisce la stessa esperienza? E se il programma funziona ma il servizio online per cui era stato progettato è scomparso? La mostra PLAYERS. Giochi, videogiochi, cultura e società , in corso all’M9 di Venezia Mestre fino al 14 febbraio 2027, offre un punto di partenza concreto. Secondo la presentazione del museo , il percorso attraversa #PLAY, #WATCH e #CREATE: cabinati, console e postazioni interattive invitano a usare ciò che altrove si guarderebbe soltanto. Il pubblico non incontra solo oggetti di una storia tecnica ma anche gesti e forme di socialità. Resta una domanda, meno spettacolare della prima partita: come si conserverà quell’esperienza quando gli apparecchi non funzioneranno più? Exhibition view, PLAYERS Giochi, Videogiochi, Cultura e Società, Museo M9 L’esperienza diretta, però, presenta un piccolo paradosso museale. La console che un visitatore può usare è anche quella che si consuma: pulsanti, cavi e schermi hanno una durata, mentre il museo dovrebbe ragionare in decenni. Il valore culturale di una postazione giocabile è evidente, il suo mantenimento richiede persone, ricambi e una documentazione capace di sopravvivere all’apparecchio. È qui che la curiosità del visitatore incontra il lavoro del conservatore. Una galassia, due tipi di reperto Su exibart, la storia dell’asta dei materiali di scena di Star Wars ricordava il valore di un modellino di X-wing realmente impiegato durante le riprese. La sua provenienza contribuisce al suo valore storico. Ma un’astronave digitale presenta una difficoltà diversa: il suo significato emerge quando qualcuno la pilota. Nel videogioco Star Wars: X-Wing del 1993 , il pilota deve distribuire energia fra motori, scudi e armi mentre protegge navi alleate e risponde alle minacce. In un’immagine fissa dell’abitacolo vediamo gli strumenti; durante una missione capiamo perché sono lì. Accelerare per raggiungere un bersaglio può significare rinunciare, per qualche istante, alla protezione degli sc",
+      "author": "Søren Kamper",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-04T20:00:54+00:00",
+      "url": "https://www.exibart.com/beni-culturali/un-museo-puo-conservare-un-videogioco-senza-farlo-giocare/",
+      "image": "https://www.exibart.com/repository/media/2026/12/Players_6-1024x683.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 683,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/viaggi/a-venezia-c-e-un-luogo-che-mostra-4000-anni-storia-umanita-collecto-museo-fondazione-ligabue",
+      "title": "A Venezia c'è un luogo che mostra 4.000 anni di storia dell'umanità: Collecto, il museo della famiglia Ligabue",
+      "excerpt": "A Venezia, Palazzo Erizzo Ligabue apre stabilmente al pubblico Collecto, un percorso nella collezione della Fondazione Giancarlo Ligabue. Reperti, sculture, dipinti e testimonianze di culture lontane dialogano intorno ai grandi temi dell’esistenza umana. L’articolo di Marta Santacatterina.",
+      "author": "Marta Santacatterina",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-04T19:01:12+00:00",
+      "url": "https://www.finestresullarte.info/viaggi/a-venezia-c-e-un-luogo-che-mostra-4000-anni-storia-umanita-collecto-museo-fondazione-ligabue",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/3779/collecto-8-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1800,
+      "image_height": 924,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/musei/musee-d-orsay-inaugura-nuove-sale-dedicate-alle-arti-decorative",
+      "title": "Il Musée d'Orsay inaugura le nuove sale delle arti decorative: quasi 150 opere in mostra",
+      "excerpt": "Dal 5 dicembre 2026 il Musée d’Orsay di Parigi inaugura le nuove sale dedicate alle arti decorative francesi tra il 1850 e il 1890. Quasi 150 opere, tra mobili, ceramiche, vetri e preziosi oggetti d’arte, raccontano una stagione di grande rinnovamento creativo e tecnologico.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-04T18:09:37+00:00",
+      "url": "https://www.finestresullarte.info/musei/musee-d-orsay-inaugura-nuove-sale-dedicate-alle-arti-decorative",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/musee-d-orsay-nuove-sale-arti-decorative-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1200,
+      "image_height": 900,
+      "image_format": "jpeg"
+    },
     {
       "id": "https://www.finestresullarte.info/arte-contemporanea/art-basel-awards-2026-svelati-i-vincitori",
       "title": "Art Basel Awards 2026, svelati i vincitori del Gold Award: da Julie Mehretu a Howardena Pindell",
@@ -372,7 +487,12 @@
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5CeTBKOVBpaDBLWUhtU3NOT1BjaDJoMzM3cEVGWkRxbFBKdDhlLUtxMzNrSGVCWUpQbUlQVlRHYldaYWlTcDl6ejE2ODZ2UWs4NnAtTXMwa3gyTUE2WUxzYjVONkVaV3ZIWDlOQlNRX09ldw?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.vogue.it/article/sara-curtis-oro-mondiale-50-dorso-pechino-2026",
@@ -549,8 +669,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-04T13:32:27.381661+00:00",
-      "image_retry_after": "2026-12-05T01:32:27.381661+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -711,8 +831,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-04T13:32:27.381661+00:00",
-      "image_retry_after": "2026-12-05T01:32:27.381661+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -921,8 +1041,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-04T07:38:22.729483+00:00",
-      "image_retry_after": "2026-12-04T19:38:22.729483+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1166,8 +1286,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-03T20:08:26.036009+00:00",
-      "image_retry_after": "2026-12-04T08:08:26.036009+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1395,8 +1515,8 @@
       "image_width": 0,
       "image_height": 0,
       "image_format": "",
-      "image_attempted_at": "2026-12-04T02:30:29.367516+00:00",
-      "image_retry_after": "2026-12-04T14:30:29.367516+00:00"
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcHo2T2NpRWFyOG1wYzF0cVBMa2xLVUZmXzl6eS05QXpCTzBpeTllQkdObzhlMHFJRERSb0dJZ1hEUElvWmNxYWNFbkg0bEx6Tl9OSk9HOWg3enh1SzZlMU53VXVHUk44bF9lTndWNzlSY0cwXzJBRHpfcGFvRk5YdEtDZzlpR3hzenRQdERYRzZBSXExYVE?oc=5",
@@ -1410,8 +1530,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-04T02:30:29.367516+00:00",
-      "image_retry_after": "2026-12-04T14:30:29.367516+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1620,8 +1740,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-04T02:30:29.367516+00:00",
-      "image_retry_after": "2026-12-04T14:30:29.367516+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1878,8 +1998,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-04T02:30:29.367516+00:00",
-      "image_retry_after": "2026-12-04T14:30:29.367516+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2443,8 +2563,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-04T02:30:29.367516+00:00",
-      "image_retry_after": "2026-12-04T14:30:29.367516+00:00",
+      "image_attempted_at": "2026-12-05T01:38:22.414080+00:00",
+      "image_retry_after": "2026-12-05T13:38:22.414080+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2594,7 +2714,10 @@
       "language": "it",
       "image_width": 5512,
       "image_height": 4410,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-05T01:41:03.968425+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:41:03.968425+00:00"
     },
     {
       "id": "https://www.ad-italia.it/article/studioutte-appartamento-milano-caccia-dominioni-ristrutturazione/",
@@ -2610,7 +2733,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-05T01:41:26.851938+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:41:26.851938+00:00"
     },
     {
       "id": "https://www.ad-italia.it/article/ad100-2027-nomi-nuovi-lista/",
@@ -2626,7 +2752,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-05T01:41:55.439567+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:41:55.439567+00:00"
     },
     {
       "id": "https://www.ad-italia.it/article/ad100-2027-copertine-ad-italia/",
@@ -2642,7 +2771,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-05T01:42:20.095980+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:42:20.095980+00:00"
     },
     {
       "id": "https://www.ad-italia.it/article/ad100-2027-lista-nomi-italiani-progetti-mondo-designer-architetti/",
@@ -2658,7 +2790,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-05T01:42:31.102072+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:42:31.102072+00:00"
     },
     {
       "id": "https://www.ad-italia.it/article/torre-velasca-milano-nuove-residenze-matteo-thun/",
@@ -2786,7 +2921,11 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_summary": "Il 12 dicembre 2026 il Museo d’arte Mendrisio apre al pubblico la mostra “Costruire la collezione. Nuove opere del Museo d’arte Mendrisio 2006‑2026”, che resterà esposta fino al 14 febbraio 2027. Curata dalla direttrice Barbara Paltenghi Malacrida, l’esposizione presenta per la prima volta una selezione di opere entrate nel patrimonio della Città di Mendrisio negli ultimi vent’anni, un periodo in cui la collezione ha superato i cinquemila lavori. La mostra offre uno sguardo interno su un aspetto spesso trascurato del lavoro museale: la formazione e l’ampliamento delle collezioni pubbliche, mostrando come ogni acquisizione, donazione o scelta di acquisto, modifichi gli equilibri esistenti e dia nuove possibilità di interpretazione del passato.\n\nIl percorso espositivo non segue una cronologia né un’organizzazione tematica predefinita; al contrario, la curatrice ha deciso di mettere in relazione le opere in base a richiami formali, cromatici e tematici. L’allestimento si articola in sette nuclei, in cui forme, colori e soggetti apparentemente distanti si rivelano in legami inattesi. Tra figurazione e astrazione, paesaggio e ritratto, natura e architettura, geometria e libertà del segno convivono, creando una rete di rimandi che attraversa epoche, luoghi e linguaggi artistici. L’accostamento di una scultura con una figura dipinta, o di un lavoro astratto con la tavolozza di una composizione figurativa, permette al visitatore di scoprire nuovi significati e di riconoscere le relazioni tra opere realizzate in periodi differenti.\n\n**La mostra mette in luce l’importanza delle donazioni, trasformando un oggetto legato alla memoria individuale in un patrimonio pubblico accessibile alla collettività.**\n\nTra le opere esposte figurano artisti di rilievo come Selim Abdullah, Giorgio Belloni, Enrico Castellani, Giorgio Morandi, e molti altri, per un totale di circa venti artisti. Ogni pezzo racconta una storia di generosità o di scelta curatale, contribuendo a definire il patrimonio che il museo intende trasmettere alle generazioni future. Il catalogo, di circa cento pagine, conterrà le riproduzioni di tutte le opere presentate e un saggio della curatrice, offrendo un approfondimento teorico e visivo della mostra.",
+      "editorial_level": "standard",
+      "editorial_word_count": 327,
+      "editorial_status": "ready"
     },
     {
       "id": "https://www.finestresullarte.info/archeologia/messico-citta-maya-di-calakmul-conquista-primo-posto-tra-migliori-siti-archeologici-del-mondo",
@@ -2802,7 +2941,10 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-05T01:40:32.258891+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:40:32.258891+00:00"
     },
     {
       "id": "https://www.vogue.it/article/unghie-natalizie-manicure-natale-semplici-originali-idee",
@@ -2818,7 +2960,10 @@
       "language": "it",
       "image_width": 806,
       "image_height": 1118,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-05T01:39:52.108176+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-05T13:39:52.108176+00:00"
     },
     {
       "id": "https://www.exibart.com/mercato/a-miami-arrivano-i-pezzi-da-novanta-un-willem-de-kooning-da-32-milioni-tra-gli-stand-di-art-basel/",
@@ -2834,7 +2979,11 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 1156,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_summary": "A Miami Beach, durante la settimana di Art Basel 2026, la galleria Lévy Gorvy Dayan presenta una tela di Willem de Kooning intitolata *Untitled IV*, realizzata nel 1978. L’opera, di dimensioni considerevoli, è messa in vendita con un prezzo richiesto di 32 milioni di dollari. Il dipinto fa parte di una fase cruciale della carriera di de Kooning, in cui l’artista, lavorando dalla sua casa e studio a Long Island, sviluppò una pittura più libera, caratterizzata da campiture cromatiche fluide, sovrapposizioni e gesti ampi. Questi lavori, prodotti tra il 1975 e il 1978, rappresentano la parte più ricercata del suo catalogo, con quattro delle dieci vendite più alte dell’artista che risalgono a quel periodo.\n\nL’oggetto proviene dall’eredità di Willem de Kooning: fu venduto dalla figlia Lisa de Kooning prima di passare alla collezione dell’attuale proprietario europeo. Nel 2015 l’opera fu acquistata da Dominique Lévy, allora alla guida della sua galleria, a un prezzo che, secondo Brett Gorvy, partner di Lévy Gorvy Dayan, non era molto distante dalla richiesta attuale. Da allora la tela è rimasta nella collezione privata europea e la sua ultima apparizione pubblica risale al 2017, quando fu esposta in una mostra a New York che metteva in dialogo le opere di de Kooning con quelle di Zao Wou‑Ki.\n\n**L’arte di de Kooning, con la sua pittura fisica e istintiva, continua a dominare il mercato delle grandi opere, con la sua produzione degli anni ’70 che attira collezionisti disposti a pagare cifre record.**\n\nLévy Gorvy Dayan, oltre a *Untitled IV*, propone al suo stand a Art Basel Miami Beach una selezione di lavori di Jeff Koons, Keith Haring, Pierre Soulages, Yves Klein e Frank Stella, con l’obiettivo di intercettare il collezionismo internazionale di fascia alta. Il messaggio è chiaro: in una settimana in cui Miami diventa il centro nevralgico del mercato dell’arte, ogni galleria cerca di offrire qualcosa che le altre non possono replicare.\n\nLa presenza di *Untitled IV* tra i trophy lots di Art Basel Miami Beach 2026 sottolinea l’importanza di opere con firma storica, data ricercata e provenienza di rilievo, elementi che, combinati, creano un valore di mercato elevato e attirano l’attenzione di collezionisti abituati a partecipare a aste milionarie e a collezioni di alto livello.",
+      "editorial_level": "standard",
+      "editorial_word_count": 371,
+      "editorial_status": "ready"
     },
     {
       "id": "https://www.vogue.it/article/bere-il-caffe-appena-svegli-fa-male-quando-berlo",
@@ -2850,121 +2999,11 @@
       "language": "it",
       "image_width": 5166,
       "image_height": 7745,
-      "image_format": "webp"
-    },
-    {
-      "id": "https://www.vogue.it/article/come-migliorare-la-postura-consigli-ballerina-classica-per-trasmettere-sicurezza",
-      "title": "Come migliorare la postura: 6 consigli di una ballerina classica",
-      "excerpt": "Non serve avere una postura rigida e impeccabile per trasmettere sicurezza. Bastano una maggiore consapevolezza del corpo e alcuni piccoli accorgimenti ispirati alla danza e al Pilates",
-      "author": "Vogue Italia",
-      "category": "Business",
-      "source": "vogue.it",
-      "date": "2026-12-02T11:32:48+00:00",
-      "url": "https://www.vogue.it/article/come-migliorare-la-postura-consigli-ballerina-classica-per-trasmettere-sicurezza",
-      "image": "https://compass-media.vogue.it/photos/6b0ff8919d051c69e31a0b87/master/pass/GettyImages-2261399652.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 4500,
-      "image_height": 3000,
-      "image_format": "webp"
-    },
-    {
-      "id": "https://www.sneakersmagazine.it/2026/12/02/senza-catene-il-libro-che-vi-consigliamo/",
-      "title": "“Senza catene”: il libro che vi consigliamo",
-      "excerpt": "Con Senza catene vi proponiamo una storia di libertà interiore, resistenza e speranza. Dalla vita di Chico Forti tra sport estremi e avventura ai ventisette anni trascorsi in carcere, il libro racconta una lunga battaglia per non arrendersi e tornare a respirare da uomo libero. Puoi togliere a un uomo la libertà, gli affetti, il sole e l’orizzonte. Puoi strappargli i venti dell’oceano e rinchiuderlo per ventisette lunghissimi anni dietro le sbarre. Ma c’è una cosa che nessuna cella può imprigionare: la sua anima. Prima che il buio delle carceri americane inghiottisse la sua vita, Chico Forti viveva a mille all’ora: campione di windsurf, pioniere degli sport estremi, fotografo, produttore TV e imprenditore tra Italia e Miami. Poi l’arresto in Florida, un’accusa insensata che lo ha condannato all’ergastolo, proprio negli anni in cui indagava sulla morte di Gianni Versace. Comincia così la sua sfida più estrema: sopravvivere senza permettere all’odio di vincere, trasformando ogni giorno di prigionia in un atto di resistenza e di libertà interiore. Senza catene è il grido silenzioso di un uomo che, quando tutto sembra perduto, sceglie di non arrendersi. È la storia di ventisette anni strappati alla vita, attraversati senza lasciare che il buio spegnesse la luce dentro di lui. A tenerla accesa, l’amore per i figli, la forza dei ricordi, il richiamo della natura, il legame con l’Italia e una speranza mai morta: tornare, un giorno, a respirare da uomo libero. Non è soltanto il diario di una vita rubata. È un viaggio nell’abisso e ritorno, una testimonianza di coraggio, resistenza e speranza. Un inno alla libertà interiore e alla forza indomabile dell’anima. Perché puoi chiudere un uomo dietro mille sbarre, spegnere l’orizzonte davanti ai suoi occhi e portargli via gli anni. Ma non puoi imprigionare chi, dentro di sé, non ha mai smesso di essere libero. L'articolo “Senza catene”: il libro che vi consigliamo proviene da Sneakers Magazine .",
-      "author": "admin",
-      "category": "Art & Culture",
-      "source": "sneakersmagazine.it",
-      "date": "2026-12-02T11:24:35+00:00",
-      "url": "https://www.sneakersmagazine.it/2026/12/02/senza-catene-il-libro-che-vi-consigliamo/",
-      "image": "https://www.sneakersmagazine.it/wp-content/uploads/2026/12/FORTI-1.1-819x1024.png",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 819,
-      "image_height": 1024,
-      "image_format": "png"
-    },
-    {
-      "id": "https://www.vogue.it/article/marie-antoinette-sofia-coppola-mostra-versailles",
-      "title": "Marie Antoinette, la mostra a Versailles che celebra i 20 anni del film di Sofia Coppola e svela i segreti della sua storia",
-      "excerpt": "Marie Antoinette mostra Versailles come la protagonista indiscussa del film di Sofia Coppola e una esposizione al castello celebra i suoi 20 anni",
-      "author": "Luisa Beorchia",
-      "category": "Art & Culture",
-      "source": "vogue.it",
-      "date": "2026-12-02T11:16:00+00:00",
-      "url": "https://www.vogue.it/article/marie-antoinette-sofia-coppola-mostra-versailles",
-      "image": "https://compass-media.vogue.it/photos/6b0ffc1259647b5cc7a7d6a5/master/pass/05033%20BL17B_24_V1_D%20SITE%20PRESSE%20-%20dimensioni%20grandi.jpeg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1280,
-      "image_height": 1028,
-      "image_format": "webp"
-    },
-    {
-      "id": "https://www.pambianconews.com/2026/12/02/export-del-babywear-a-166-nei-7-mesi-dellanno-grande-ritorno-della-russia-784-502718/",
-      "title": "Export del babywear a -16,6% nei 7 mesi dell’anno. Grande ritorno della Russia (+78,4%)",
-      "excerpt": "Tra gennaio e luglio 2026 le esportazioni italiane di abbigliamento per neonati scendono a 76,3 milioni di euro, con un arretramento del 16,6% rispetto allo stesso periodo dell’anno precedente. Lo rileva l’Ufficio Studi Economici e Statistici di Confindustria Moda , che per l’analisi dei flussi per Paese ha considerato le sole voci doganali isolabili per il segmento neonato. Entrambe le grandi aree di sbocco chiudono in negativo: il mercato comunitario perde l’11,3%, mentre le destinazioni extra-UE cedono il 20,5 per cento. Gli acquirenti extra-UE restano comunque i più rilevanti, con il 54,1% dell’export complessivo, contro il 45,9% assorbito dai Paesi dell’Unione. I dati sono stati diffusi durante la conferenza stampa dedicata a Pitti Bimbo 104, in calendario il 20 e 21 gennaio 2027 presso la Fortezza da Basso di Firenze. Nel quadro dei singoli mercati, la Francia sale al primo posto grazie a una crescita dell’8,6%, con vendite per 7,8 milioni di euro e il 10,2% del totale. Segue la Spagna, che a 7 milioni e una quota del 9,2% lascia però sul terreno il 5,6 per cento. Terzi gli Emirati Arabi Uniti, scesi a 6,9 milioni (9,1% del totale) dopo una flessione del 24,6%, davanti agli Stati Uniti, che perdono il 19,4% e si fermano a 6,2 milioni. In controtendenza la Russia, che segna un balzo del 78,4% fino a 5,6 milioni di euro e al 7,3% dell’export complessivo: un risultato che richiama il peso storico del mercato russo, per anni primo sbocco del childrenswear italiano. Tra gli altri Paesi, il Regno Unito arretra del 27,2% a 4 milioni di euro, mentre Germania e Polonia chiudono in calo rispettivamente del 13% e dell’8,8 per cento. La Cina registra la discesa più netta, pari al 34,1%, e si attesta a 2,7 milioni. Il Portogallo cede il 12,3%, la Grecia il 5% (restando a 1,8 milioni), mentre la Romania avanza del 57,7% e sfiora i 2,0 milioni di euro. Sul fronte delle importazioni di abbigliamento bebè, gli acquisti dall’estero scendono del 15,7% a 178,1 milioni di euro. La Spagna consolida il ruolo di primo fornitore: le sue consegne crescono del 7,2% fino a 50,1 milioni e la quota sull’import totale sale al 28,1%. Alle sue spalle la Cina, seconda con 28,1 milioni nono",
-      "author": "Marco Caruccio",
-      "category": "Business",
-      "source": "pambianconews.com",
-      "date": "2026-12-02T11:05:06+00:00",
-      "url": "https://www.pambianconews.com/2026/12/02/export-del-babywear-a-166-nei-7-mesi-dellanno-grande-ritorno-della-russia-784-502718/",
-      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/01_B104_adv_NEWS_eng.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "jpeg"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5mQ3ZoWVVpdEJEa29FZ19SMjNxdEZmR29KMWFfd3hRU3laNXhaVUJJMngxa1JHRGNLWVlmSDFR?oc=5",
-      "title": "BAPE® Winter 2026 - Timeless Culture - Outpump",
-      "excerpt": "BAPE® Winter 2026 - Timeless Culture Outpump",
-      "author": "",
-      "category": "Streetwear",
-      "source": "outpump.com",
-      "date": "2026-12-02T11:02:11+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5mQ3ZoWVVpdEJEa29FZ19SMjNxdEZmR29KMWFfd3hRU3laNXhaVUJJMngxa1JHRGNLWVlmSDFR?oc=5",
-      "image": "",
-      "image_verified": false,
-      "language": "it",
-      "image_attempted_at": "2026-12-04T02:30:29.367516+00:00",
-      "image_retry_after": "2026-12-04T14:30:29.367516+00:00",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
-    },
-    {
-      "id": "https://www.exibart.com/arte-contemporanea/la-fondazione-morra-greco-di-napoli-celebra-20-anni-con-una-grande-mostra/",
-      "title": "La Fondazione Morra Greco di Napoli celebra 20 anni con una grande mostra",
-      "excerpt": "Dal 2006, due decadi di ricerca, produzione artistica e sperimentazione, costruite attraverso una rete internazionale di relazioni e un costante confronto con il tessuto culturale e sociale di Napoli. La Fondazione Morra Greco celebra il suo ventesimo anniversario con un programma di appuntamenti, incontri e progetti che avrà come epicentro la mostra Largo Proprio d’Avellino , a cura di Gigiotto Del Vecchio , in programma dal 10 dicembre 2026 negli spazi di Palazzo Caracciolo d’Avellino. Un progetto espositivo che coinvolgerà tutti e quattro i piani dell’edificio, ripercorrendo la storia dell’istituzione attraverso le opere, gli artisti e i nuclei di ricerca che ne hanno accompagnato l’attività, senza tuttavia assumere la forma di una retrospettiva cronologica. Daniel Pflumm, Untitled (Panasonic), 2004, scatola luminosa, 29 × 180 × 15,5 cm. Courtesy l’Artista e Collezione Fondazione Morra Greco Dalla collezione privata alla nascita della Fondazione Morra Greco Nata nel 2003 per volontà del dentista e collezionista napoletano Maurizio Morra Greco , la Fondazione si è sviluppata a partire da un nucleo collezionistico costituitosi negli anni Novanta, che oggi comprende oltre mille opere di circa duecento artisti contemporanei. L’avvio della programmazione espositiva risale al 2006, con una mostra dell’artista tedesco Gregor Schneider , cui ha fatto seguito un intenso programma di mostre, residenze, performance e produzioni, sviluppato anche attraverso il coinvolgimento di curatori esterni e la collaborazione con istituzioni culturali italiane e internazionali. Cerith Wyn Evans Untitled (Marian Anderson), 2003, ritaglio dal libro “Portraits of Greatness” di Yousuf Karsh, 40 x 30 cm. Courtesy l’Artista e Collezione Fondazione Morra Greco Dal 2008, con l’ingresso della Regione Campania nel Consiglio di Amministrazione, la Fondazione ha assunto una particolare configurazione giuridica di diritto misto, pubblico-privato. A partire dal 2015, grazie ai finanziamenti ottenuti attraverso la Regione Campania nell’ambito del POIn Attrattori Culturali, Naturali e Turismo (FESR 2007-2013), la sua sede è stata interessata da un articolato intervento di ristrutturazione e restaur",
-      "author": "Redazione",
-      "category": "Art & Culture",
-      "source": "exibart.com",
-      "date": "2026-12-02T11:00:56+00:00",
-      "url": "https://www.exibart.com/arte-contemporanea/la-fondazione-morra-greco-di-napoli-celebra-20-anni-con-una-grande-mostra/",
-      "image": "https://www.exibart.com/repository/media/2026/12/CMG_DAPL_02.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 2787,
-      "image_height": 3600,
-      "image_format": "jpeg"
-    },
-    {
-      "id": "https://www.pambianconews.com/2026/12/02/per-kering-i-gioielli-valgono-oro-lobiettivo-e-raddoppiare-il-business-al-2030-e-margini-a-doppia-cifra-502731/",
-      "title": "Per Kering i gioielli valgono oro: l’obiettivo è raddoppiare il business al 2030. E margini a doppia cifra",
-      "excerpt": "Kering mette il gioiello al centro della strategia. Nel primo Jewelry Day, in corso oggi a Parigi, il gruppo ha confermato l’ambizione di raddoppiare entro il 2030 il business dei gioielli, che nel 2025 valeva circa 1,2 miliardi di euro, l’8% dei ricavi del conglomerato. Il contributo della categoria al fatturato dovrebbe crescere di circa cinque punti. Per Kering Jewelry, il segmento che riunisce Boucheron , Pomellato , DoDo e Qeelin , il target è un margine operativo ricorrente a doppia cifra nel medio termine, contro il 3,4% del 2025. “Le nostre maison sono forti da sole. Insieme, e con il supporto di una piattaforma integrata, hanno la scala per andare molto più lontano”, ha commentato in una nota Jean-Marc Duplaix , COO di Kering e CEO di Kering Jewelry. “Oggi mostriamo come, maison per maison, intendiamo raddoppiare il business entro il 2030 e raggiungere un margine a doppia cifra nel medio termine”. La presentazione arriva in una fase di rimpasto sul fronte fashion. La riorganizzazione della sfera creativa avviata dal CEO Luca de Meo ha toccato in poche settimane Saint Laurent , con l’addio di Anthony Vaccarello dopo dieci anni, e Alexander McQueen , con l’uscita di Seán McGirr dopo tre anni. Poi è stata la volta di Balenciaga , dove Pierpaolo Piccioli , alla guida da luglio 2025, ha lasciato il posto a Martin Rose , in carica dallo scorso 16 novembre. Proprio oggi Virginia Burlina , già head of design di Maison Margiela , ha preso ufficialmente il timone di McQueen. Con una lente sui conti, il gioiello va nella direzione opposta rispetto alla moda. Come riportava il gruppo a fine ottobre, il terzo trimestre si è chiuso con ricavi stabili a 3,345 miliardi di euro, stabili a tassi correnti (-1% a tassi costanti) e con Gucci in calo del 4% (-6% a tassi costanti), sotto le attese degli analisti. Il segmento Kering Jewelry ha invece registrato ricavi per 239 milioni, in crescita del 12% (+11% comparabile), grazie in particolare a Boucheron e Pomellato. Nei primi mesi del 2026 la crescita comparabile del segmento è stata del 17%, trainata dalle linee icona e dall’andamento positivo nella maggior parte delle aree. Entrando nelle trame della strategia, il piano ",
-      "author": "Camilla Antonioni",
-      "category": "Business",
-      "source": "pambianconews.com",
-      "date": "2026-12-02T10:47:38+00:00",
-      "url": "https://www.pambianconews.com/2026/12/02/per-kering-i-gioielli-valgono-oro-lobiettivo-e-raddoppiare-il-business-al-2030-e-margini-a-doppia-cifra-502731/",
-      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/to6kEo5kl2Si.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 2400,
-      "image_height": 1350,
-      "image_format": "jpeg"
+      "image_format": "webp",
+      "editorial_summary": "Il cortisolo mattutino, noto come Cortisol Awakening Response (CAR), raggiunge il suo picco naturale entro i primi 30‑45 minuti dal risveglio, secondo studi pubblicati su Frontiers in Neuroscience. In questo intervallo l’ormone, più che segnale di stress, fornisce concentrazione, attenzione e energia fisiologica. Il consumo di caffeina nello stesso momento interferisce con questo meccanismo: la ricerca su Psychosomatic Medicine evidenzia che l’assunzione di caffeina durante il CAR altera la risposta ormonale, favorendo una rapida assuefazione e un “crash” di energia intorno alle 11:00. Il corpo, infatti, riduce la produzione di energia naturale e sviluppa una tolleranza alla caffeina, mentre l’adenosina, la molecola della stanchezza, ritorna a livello elevato con un effetto rebound, lasciando la sensazione di affaticamento a metà mattina.\n\nPer evitare questi effetti, la raccomandazione principale è posticipare la prima tazzina di caffè di almeno 90 minuti dal risveglio, o anche due ore, così da permettere al cortisolo di svolgere il suo ruolo senza interferenze. In questo lasso di tempo il corpo è anche disidratato, perciò è consigliato bere un bicchiere d’acqua a temperatura ambiente arricchito con elettroliti e sale marino, una pratica supportata da studi che mostrano come l’idratazione mattutina riequilibri i minerali persi durante la notte. Dopo l’idratazione, una colazione ricca di proteine favorisce un assorbimento più graduale della caffeina, mantenendo la sazietà più a lungo e contribuendo a stabilizzare i livelli di energia durante la giornata.\n\n**Aspettare un'ora e mezza prima di assumere la prima dose di caffeina consente al corpo di sfruttare al meglio il picco di cortisolo e riduce il rischio di un calo energetico a metà mattina.**\n\nI benefici di questa piccola modifica si manifestano già dopo quattro‑cinque giorni: gli intervistati riportano una maggiore concentrazione, una riduzione della nebbia mentale e un’energia più stabile per l’intera giornata. Inoltre, la sensazione di ansia diminuisce, probabilmente perché il corpo non è più costretto a compensare l’effetto rebound dell’adenosina. La combinazione di idratazione elettrolitica, colazione proteica e caffè posticipato sembra quindi favorire un equilibrio ormonale più naturale, migliorando la performance cognitiva senza la necessità di aumentare la dose di caffeina.\n\nIn sintesi, la pratica suggerita da Vogue Italia è di attendere almeno 90 minuti prima di gustare il primo caffè, accompagnandolo con acqua ed elettroliti e una colazione proteica, per ottimizzare l’attivazione fisiologica del mattino e ridurre il rischio di stanchezza a metà giornata.",
+      "editorial_level": "standard",
+      "editorial_word_count": 391,
+      "editorial_status": "ready"
     }
   ]
 }
