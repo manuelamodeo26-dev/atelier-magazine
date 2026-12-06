@@ -2,7 +2,7 @@
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
   "editorial_api_retry_after": "2026-12-06T13:27:07.942856+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-06T01:27:09.446965+00:00",
+  "updated_at": "2026-12-06T07:25:45.222779+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -55,6 +55,38 @@
     "verified_count": 168
   },
   "articles": [
+    {
+      "id": "https://www.ad-italia.it/article/soffitto-basso-come-usare-il-colore-per-far-sembrare-gli-ambienti-piu-ampi-esperti-consigli/",
+      "title": "Soffitto basso? Gli esperti vi spiegano come usare il colore per far sembrare gli ambienti subito più alti e ariosi",
+      "excerpt": "Un soffitto bianco fa sembrare la stanza più alta? Non necessariamente. Tre professionisti del colore vi dicono quali accorgimenti e tonalità di colore sono invece più efficaci.",
+      "author": "Lilian Ingenkamp",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-06T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/soffitto-basso-come-usare-il-colore-per-far-sembrare-gli-ambienti-piu-ampi-esperti-consigli/",
+      "image": "https://media-assets.ad-italia.it/photos/6b07163e73761acd339c0bab/16:9/w_1280,c_limit/TonyLiu_269MEM_27DF&EEG-2.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.ad-italia.it/article/piante-da-esterno-resistenti-freddo-gelo-inverno/",
+      "title": "15 piante invernali da esterno resistenti al gelo",
+      "excerpt": "Nulla le turba: non la neve, nè la pioggia o la tempesta. Ecco le piante da esterno resistenti al freddo da tenere sul terrazzo anche nei mesi invernali.",
+      "author": "Gala Mora",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-06T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/piante-da-esterno-resistenti-freddo-gelo-inverno/",
+      "image": "https://media-assets.ad-italia.it/photos/6b0ddd24a638a911828a4e50/16:9/w_1280,c_limit/GettyImages-1070675376.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
     {
       "id": "https://www.finestresullarte.info/arte-antica/genova-ricongiunto-prezioso-polittico-fiammingo-smembrato-dopo-requisizioni-napoleoniche",
       "title": "A Genova viene ricongiunto un prezioso polittico fiammingo smembrato dopo le requisizioni napoleoniche",
@@ -201,8 +233,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1010,8 +1042,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1191,8 +1223,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1353,8 +1385,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1563,8 +1595,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1808,8 +1840,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2037,8 +2069,8 @@
       "image_width": 0,
       "image_height": 0,
       "image_format": "",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00"
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcHo2T2NpRWFyOG1wYzF0cVBMa2xLVUZmXzl6eS05QXpCTzBpeTllQkdObzhlMHFJRERSb0dJZ1hEUElvWmNxYWNFbkg0bEx6Tl9OSk9HOWg3enh1SzZlMU53VXVHUk44bF9lTndWNzlSY0cwXzJBRHpfcGFvRk5YdEtDZzlpR3hzenRQdERYRzZBSXExYVE?oc=5",
@@ -2052,8 +2084,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2262,8 +2294,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2520,8 +2552,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T19:05:06.270812+00:00",
-      "image_retry_after": "2026-12-06T07:05:06.270812+00:00",
+      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
+      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2980,45 +3012,6 @@
       "editorial_attempted_at": "2026-12-05T19:07:22.567918+00:00",
       "editorial_status": "generation_deferred",
       "editorial_retry_after": "2026-12-06T07:07:22.567918+00:00"
-    },
-    {
-      "id": "https://www.exibart.com/mostre/amelia-rosselli-al-palazzo-delle-esposizioni-di-roma-variazioni-oniriche/",
-      "title": "Amelia Rosselli al Palazzo delle Esposizioni di Roma: variazioni oniriche",
-      "excerpt": "«Entro della giornata d’Aprile studiavo nuovi preconcetti. / Entro della giornata delle granate studiavo nuovi aspetti / della vita, così come essa mi s’offriva: ragnatela multicolore. / La grazia forse era perduta, ma le melanconie no». Questi versi adamantini, pubblicati nel 1964 in Variazioni belliche , potrebbero definire acutamente la mostra capitolina, organizzata a trent’anni dalla scomparsa di Amelia Rosselli . Attraverso 37 disegni, realizzati tra il 1952 e il 1953, la mostra a Palazzo Esposizioni , curata da Andrea Cortellessa con la collaborazione di Nicoletta Trotta , svela un lato sconosciuto della scrittrice. Oltre a una sensibilità spiccata e una ricerca inesauribile sul ritmo, la musica e la metrica, Amelia Rosselli , profondamente e durevolmente afflitta, si avvicina, nella Roma degli anni Cinquanta, alla psicoanalisi. Amelia Rosselli, Improvvisi. Crediti: Palazzo Esposizioni, Roma Prestati dal Centro Interdisciplinare sulla Tradizione Manoscritta di Autori Moderni e Contemporanei dell’Università degli studi di Pavia, i disegni illustrano il metodo junghiano dell’«immaginazione attiva». Il fondo dell’università pavese, costituito da 100 disegni – di cui un terzo sono esibiti nella mostra – permette di avvicinarsi al pensiero e ai metodi di un discepolo di Carl Gustav Jung : Ernst Bernhard . Su consiglio di Bobi Bazlen , Amelia Rosselli incontra il psicoanalista tedesco e segue sotto la sua guida un’analisi che durerà otto mesi. Il metodo prevedeva di dare artisticamente forma alle sue visioni, scrivendole o disegnandole su carta. Questo «processo di individuazione» viene ricostituito dal Palazzo delle Esposizioni, dove tempere e matite rivelano le apparizioni della poetessa. Corpi frammentari, teste senza visi, facce che sembrano maschere, profili quasi caricaturali, contorni segnati più volte, come per dare consistenza alla fugacità dei sogni. Ma anche tempere che svelano colori vivaci e pennellate contemporaneamente ricercate e automatiche, che sembrano formare logogrammi misteriosi, «ragnatel[e] multicolor[i]». L’approccio biografico, pur essendo relativo e limitante, permette di intuire la sua poetica inquieta e incandescente. Un monumentale",
-      "author": "Juliette Gargne",
-      "category": "Architecture",
-      "source": "exibart.com",
-      "date": "2026-12-02T17:00:35+00:00",
-      "url": "https://www.exibart.com/mostre/amelia-rosselli-al-palazzo-delle-esposizioni-di-roma-variazioni-oniriche/",
-      "image": "https://www.exibart.com/repository/media/2026/11/Amelia-Rosselli-2-1024x682.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1024,
-      "image_height": 682,
-      "image_format": "jpeg",
-      "editorial_summary": "La mostra “Amelia Rosselli, Improvvisi”, inaugurata al Palazzo delle Esposizioni di Roma, presenta 37 disegni realizzati dalla poetessa tra il 1952 e il 1953. Curata da Andrea Cortellessa con la collaborazione di Nicoletta Trotta, l’esposizione si basa su opere prestate dal Centro Interdisciplinare sulla Tradizione Manoscritta dell’Università di Pavia, dove il fondo comprende cento disegni, di cui un terzo è in mostra. I lavori, frutto di otto mesi di analisi con lo psicoanalista tedesco Ernst Bernhard, discepolo di Carl Gustav Jung, illustrano il metodo junghiano dell’«immaginazione attiva», trasformando visioni oniriche in forme pittoriche.\n\nI disegni mostrano corpi frammentari, teste senza visi e profili quasi caricaturali, contorni ripetuti più volte per dare consistenza alla fugacità dei sogni. Accanto a queste forme, le tempere rivelano colori vivaci e pennellate che sembrano logogrammi misteriosi, richiamando le “ragnatele multicolori” citate nei versi di Rosselli pubblicati nel 1964 in Variazioni belliche. L’allestimento è arricchito da un muro biografico con fotografie e libri, che colloca la poetessa nel contesto storico della sua vita, segnata dalla perdita del padre e dello zio nel 1937 e da un esilio culturale tra Francia, Italia, Inghilterra e Stati Uniti.\n\n**Il metodo di Bernhard prevedeva di dare forma artistica alle visioni della poetessa, scrivendole o disegnandole su carta.**\n\nLa sezione biografica ricorda che Amelia Rosselli, nata a Parigi nel 1930, si trasferì a Roma nel 1949, dove lavorò come traduttrice di autori anglofoni come Sylvia Plath ed Emily Dickinson. La sua prima raccolta, Variazioni belliche, fu pubblicata nel 1964 da Garzanti, mentre un anno prima compariva nella rivista Il Menabò in una nota di Pier Paolo Pasolini. La mostra include anche scatti in bianco e nero di Gabriella Drudi del 1956, che mostrano Rosselli in compagnia di Alexander Calder, Afro Basaldella e Toti Scialoja, e registrazioni audio della sua voce che recita poesie con un leggero accento.\n\nTra gli oggetti esposti, oltre ai disegni, vi sono manoscritti, fotografie e materiale audiovisivo che testimoniano l’interesse di Rosselli per la musica, il ritmo e la metrica, radicati nella sua formazione pianistica iniziata nel 1947. L’installazione finale ricorda la sua costante ricerca di un linguaggio che, pur tradotto, rimane intrinsecamente intraducibile, confermando la poetessa come figura di riferimento per la cultura italiana e francese del dopoguerra.",
-      "editorial_level": "standard",
-      "editorial_word_count": 373,
-      "editorial_status": "ready"
-    },
-    {
-      "id": "https://www.exibart.com/mostre/tigri-paesaggi-della-memoria-e-autoritratti-il-mondo-inquieto-di-ligabue-in-mostra-a-brescia/",
-      "title": "Tigri, paesaggi della memoria e autoritratti: il mondo inquieto di Ligabue in mostra a Brescia",
-      "excerpt": "Esistono linee sottili, quasi elettriche, capaci di separare il tormento biografico dalla grazia formale, ed è esattamente lungo questo crinale che si muove la pittura di Antonio Ligabue . A Palazzo Martinengo di Villagana, a Brescia, La Galleria BPER propone fino al 9 gennaio 2027 Antonio Ligabue. Il caos si fa colore , una mostra curata da Francesca Villanti che sceglie la misura intima e raccolta per restituire tutta la potenza destabilizzante di uno dei principali protagonisti del Novecento italiano. Il progetto bresciano si inserisce nel sistema dei Poli Culturali BPER, la rete di sedi attraverso cui la Banca promuove la conoscenza e la fruizione del proprio patrimonio artistico e architettonico puntando su mostre, ricerca, attività educative e programmi di approfondimento. A Palazzo Martinengo, la trama curatoriale è ampia e si pone in dialogo diretto con CAOS χάος. Spazi e poetiche dell’arte informale , l’esposizione ospitata negli spazi modenesi de La Galleria BPER. Se però a Modena il caos viene indagato attraverso le ricerche dell’Informale, ecco che a Brescia la lente si stringe sul singolo artista per esplorare il cortocircuito fecondo tra esperienza esistenziale e pratica pittorica. Ligabue. Il caos si fa colore, courtesy La Galleria BPER «Come ogni anno, La Galleria BPER ha costruito un programma organico che fa della collezione uno strumento per indagare I grandi temi che attraversano la cultura, l’arte e il pensiero e che continuano a interrogare il nostro presente » , spiega Sabrina Bianchi , Responsabile de La Galleria BPER. Antonio Ligabue, dalla ferita alla tela. La pittura come sopravvivenza Per comprendere la portata delle opere in sala bisogna però guardare all’uomo oltre il mito. Nato a Zurigo nel 1899 ed espulso dalla Svizzera nel 1919 verso l’Italia — approdando a Gualtieri, lungo le rive del Po — Ligabue ha vissuto una vita ai margini, attraversata dalla miseria, dall’incomprensione e dai ripetuti ricoveri in ospedale psichiatrico. Privo di qualsiasi formazione accademica e a lungo liquidato dalla critica ufficiale sotto l’etichetta riduttiva di pittore naïf , per lui l’arte non è mai stata un esercizio estetico, ma una questione di so",
-      "author": "Giordana Sapienza",
-      "category": "Art & Culture",
-      "source": "exibart.com",
-      "date": "2026-12-02T16:55:58+00:00",
-      "url": "https://www.exibart.com/mostre/tigri-paesaggi-della-memoria-e-autoritratti-il-mondo-inquieto-di-ligabue-in-mostra-a-brescia/",
-      "image": "https://www.exibart.com/repository/media/2026/12/Installation-view_AntonioLigabue_12-1024x768.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1024,
-      "image_height": 768,
-      "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-05T19:06:45.711995+00:00",
-      "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-06T07:06:45.711995+00:00"
     }
   ]
 }
