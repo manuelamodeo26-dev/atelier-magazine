@@ -1,8 +1,8 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_api_retry_after": "2026-12-05T13:42:31.102072+00:00",
+  "editorial_api_retry_after": "2026-12-06T13:27:07.942856+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-05T19:14:03.612649+00:00",
+  "updated_at": "2026-12-06T01:27:09.446965+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -52,9 +52,28 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 167
+    "verified_count": 168
   },
   "articles": [
+    {
+      "id": "https://www.finestresullarte.info/arte-antica/genova-ricongiunto-prezioso-polittico-fiammingo-smembrato-dopo-requisizioni-napoleoniche",
+      "title": "A Genova viene ricongiunto un prezioso polittico fiammingo smembrato dopo le requisizioni napoleoniche",
+      "excerpt": "A Genova, dopo oltre due secoli, la tavola centrale del Polittico di San Giovanni Evangelista, opera di un maestro anonimo dei Paesi Bassi meridionali, raggiunge i quattro scomparti già conservati a Palazzo Bianco: viene così ricongiunto l’insieme che era stato smembrato all’epoca delle requisizioni napoleoniche. Il 9 dicembre un convegno a Palazzo Tursi.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-05T22:05:16+00:00",
+      "url": "https://www.finestresullarte.info/arte-antica/genova-ricongiunto-prezioso-polittico-fiammingo-smembrato-dopo-requisizioni-napoleoniche",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/maestro-di-san-giovanni-evangelista-polittico-messa-di-san-pietro-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_attempted_at": "2026-12-06T01:26:22.692291+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-06T13:26:22.692291+00:00",
+      "image_width": 1600,
+      "image_height": 821,
+      "image_format": "jpeg"
+    },
     {
       "id": "https://www.exibart.com/mostre/in-una-pasticceria-di-venezia-ce-una-mostra-darte-contemporanea-fatta-di-scontrini/",
       "title": "In una pasticceria di Venezia, c’è una mostra d’arte fatta di scontrini",
@@ -389,14 +408,12 @@
       "source": "exibart.com",
       "date": "2026-12-05T09:00:08+00:00",
       "url": "https://www.exibart.com/progetti-e-iniziative/creativamente-roero-quattro-artisti-per-dare-forma-ai-sogni-dei-borghi/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.exibart.com/repository/media/2026/12/1-4.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_attempted_at": "2026-12-05T13:17:09.092342+00:00",
-      "image_retry_after": "2026-12-06T01:17:09.092342+00:00",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 3000,
+      "image_height": 2000,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.vogue.it/article/come-si-decora-tavola-delle-feste-intervista-tableware-designer",
@@ -554,8 +571,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T07:26:13.172306+00:00",
-      "image_retry_after": "2026-12-05T19:26:13.172306+00:00",
+      "image_attempted_at": "2026-12-06T01:26:00.241468+00:00",
+      "image_retry_after": "2026-12-06T13:26:00.241468+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -895,8 +912,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-05T07:26:13.172306+00:00",
-      "image_retry_after": "2026-12-05T19:26:13.172306+00:00",
+      "image_attempted_at": "2026-12-06T01:26:00.241468+00:00",
+      "image_retry_after": "2026-12-06T13:26:00.241468+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2766,7 +2783,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-06T01:27:07.942856+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-06T13:27:07.942856+00:00"
     },
     {
       "id": "https://www.vogue.it/article/maxi-eyeliner-anni-60-tendenza-trucco-sfilata-chanel-metiers-d-art-2027-roma",
@@ -2782,7 +2802,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-06T01:27:02.057847+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-06T13:27:02.057847+00:00"
     },
     {
       "id": "https://www.vogue.it/article/gigliola-cinquetti-chanel-metiers-d-art-2027-roma-look",
@@ -2798,7 +2821,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-06T01:26:43.107463+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-06T13:26:43.107463+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/magnifico-1492-mostra-palazzo-pitti-collezionismo-lorenzo-de-medici",
@@ -2993,26 +3019,6 @@
       "editorial_attempted_at": "2026-12-05T19:06:45.711995+00:00",
       "editorial_status": "generation_deferred",
       "editorial_retry_after": "2026-12-06T07:06:45.711995+00:00"
-    },
-    {
-      "id": "https://www.vogue.it/article/emma-corrin-premiere-orgoglio-e-pregiudizio-look-naked-chanel",
-      "title": "Emma Corrin alla première di Orgoglio e Pregiudizio trasforma il naked dress in eterea eleganza couture",
-      "excerpt": "Per l'evento Emma Corrin ha indossato un eleborato abito trasparente Chanel custom by Matthieu Blazy",
-      "author": "Laura Tortora",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2026-12-02T16:38:47+00:00",
-      "url": "https://www.vogue.it/article/emma-corrin-premiere-orgoglio-e-pregiudizio-look-naked-chanel",
-      "image": "https://compass-media.vogue.it/photos/6b10489bd3ad77af6179eef4/16:9/w_1280,c_limit/GettyImages-2307216781.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "webp",
-      "editorial_summary": "Emma Corrin ha fatto parlare di sé alla première londinese di *Orgoglio e Pregiudizio*, dove ha indossato un abito Chanel realizzato su misura da Matthieu Blazy. Il capo, composto da chiffon di seta bianco trasparente e crêpe di raso con fiori opachi, è stato impreziosito da paillettes rosa perlescenti e frammenti di cristallo. La lavorazione ha richiesto 248 ore e 10.400 elementi ricamati, conferendo al vestito un aspetto etereo e raffinato. L’outfit dimostra che un “naked dress” può essere elegantissimo, anche quando la lingerie è in mostra, e si inserisce perfettamente nell’estetica Regency reinterpretata dal stylist Harry Lambert.\n\nIl look di Corrin è il risultato di un percorso di stile in continua evoluzione. Partendo da un’estetica bon ton ispirata alla principessa Diana nei primi anni della sua carriera in *The Crown*, l’attrice ha poi abbracciato una moda fluida e giocosa, collaborando con lo stylist Harry Lambert. Nel frattempo, ha sperimentato con la sartoria maschile decostruita, alternando completi con dettagli ironici al minimalismo. L’ultima tappa di questo percorso è la maturità chic e sofisticata che si riflette nell’abito indossato alla première, dimostrando la sua capacità di reinventarsi con successo in ogni progetto.\n\n**Emma Corrin ha trasformato un abito trasparente in un’icona di eleganza couture, dimostrando che la lingerie a vista può essere un elemento di stile raffinato.**\n\nL’evento londinese è stato l’occasione per mostrare il nuovo look di Corrin, che ha scelto di evitare il method dressing letterale tipico dei drammi d’epoca. Invece, ha optato per una reinterpretazione sottile e irriverente dell’estetica Regency, ispirandosi all’abito da sposa di Elizabeth Bennet senza cadere negli eccessi. Questo approccio ha permesso di mantenere l’eleganza senza sacrificare la modernità, confermando la versatilità di Corrin come icona di moda.\n\nLa première di *Orgoglio e Pregiudizio* si è svolta a Londra, dove Emma Corrin ha fatto una dichiarazione di stile con un abito Chanel che ha unito tradizione sartoriale e innovazione. Il risultato è stato un look che ha catturato l’attenzione dei critici e del pubblico, consolidando la reputazione dell’attrice come trendsetter nel panorama della moda contemporanea.",
-      "editorial_level": "standard",
-      "editorial_word_count": 341,
-      "editorial_status": "ready"
     }
   ]
 }
