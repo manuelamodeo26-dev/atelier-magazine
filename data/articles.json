@@ -2,7 +2,7 @@
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
   "editorial_api_retry_after": "2026-12-07T07:08:08.497419+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-06T19:08:10.283574+00:00",
+  "updated_at": "2026-12-07T01:29:11.307244+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
@@ -52,9 +52,27 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 167
+    "verified_count": 166
   },
   "articles": [
+    {
+      "id": "https://www.exibart.com/arte-contemporanea/nasce-a-cesena-uno-spazio-civico-dedicato-agli-artisti-under-30-aperta-la-prima-call/",
+      "title": "Nasce a Cesena uno spazio civico dedicato agli artisti under 30: aperta la prima call",
+      "excerpt": "La ricerca artistica delle nuove generazioni trova casa a Cesena , dove uno storico spazio espositivo cittadino si prepara a cambiare volto per diventare un punto di riferimento per le pratiche emergenti. A partire dal 2027, la Galleria Pescheria avvierà infatti una nuova stagione dedicata interamente agli artisti under 30, con una programmazione espositiva pensata per accogliere linguaggi e sperimentazioni. Il progetto, presentato come il primo Spazio civico in Italia interamente dedicato a questa fascia generazionale, nasce da un percorso di co-progettazione tra il Comune di Cesena e Fondazione LAM per le arti contemporanee, realtà non profit con sede nella città romagnola. Fondo fotografico Fotoclub Cesena 1980 «Come Fondazione LAM è una grande sfida inaugurare questa nuova stagione per la Galleria Pescheria, in partnership con il Comune di Cesena. Crediamo nelle giovani generazioni e nella capacità di artiste e artisti di guardare il mondo con occhi nuovi: nei loro sguardi si riflettono possibilità inedite per il futuro. Sostenere la ricerca emergente significa anche contribuire a creare le condizioni perché nuove idee, linguaggi e pratiche artistiche possano svilupparsi, trovare ascolto e confrontarsi con il pubblico. Immaginiamo la Galleria Pescheria come laboratorio vivo, luogo di produzione di nuovi scenari artistici, dinamici e necessari», ha dichiarato Loretta Amadori , fondatrice e presidente di Fondazione LAM per le arti contemporanee. Galleria Pescheria, Archivio Servizio Gallerie e Musei, Comune di Cesena L’iniziativa intende offrire ad artiste, artisti e collettivi emergenti occasioni concrete di visibilità e crescita professionale, intervenendo su una delle difficoltà che spesso accompagnano le prime fasi di un percorso artistico: trovare luoghi in cui presentare il proprio lavoro e sviluppare una ricerca con continuità. Il primo passaggio operativo è già iniziato con la pubblicazione della Call for Artists Visioni d’Altrove , rivolta alla selezione dei progetti che entreranno nella programmazione espositiva 2027-2028. Le candidature potranno essere presentate fino all’8 gennaio 2027, consultando l’avviso pubblico disponibile sul sito del Comune ",
+      "author": "redazione",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-06T21:00:41+00:00",
+      "url": "https://www.exibart.com/arte-contemporanea/nasce-a-cesena-uno-spazio-civico-dedicato-agli-artisti-under-30-aperta-la-prima-call/",
+      "image": "",
+      "image_verified": false,
+      "language": "it",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
+    },
     {
       "id": "https://www.vogue.it/article/cashmere-uniqlo-regali-natale-personalizzati",
       "title": "Sono entrata da Uniqlo per il cashmere e ho scoperto il regalo di Natale più morbido e personale che si possa fare",
@@ -326,8 +344,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T13:11:44.378052+00:00",
-      "image_retry_after": "2026-12-07T01:11:44.378052+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -472,8 +490,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T13:11:44.378052+00:00",
-      "image_retry_after": "2026-12-07T01:11:44.378052+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -688,8 +706,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1497,8 +1515,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1678,8 +1696,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1840,8 +1858,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2050,8 +2068,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2295,8 +2313,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2524,8 +2542,8 @@
       "image_width": 0,
       "image_height": 0,
       "image_format": "",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00"
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcHo2T2NpRWFyOG1wYzF0cVBMa2xLVUZmXzl6eS05QXpCTzBpeTllQkdObzhlMHFJRERSb0dJZ1hEUElvWmNxYWNFbkg0bEx6Tl9OSk9HOWg3enh1SzZlMU53VXVHUk44bF9lTndWNzlSY0cwXzJBRHpfcGFvRk5YdEtDZzlpR3hzenRQdERYRzZBSXExYVE?oc=5",
@@ -2539,8 +2557,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2749,8 +2767,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-06T07:25:42.352219+00:00",
-      "image_retry_after": "2026-12-06T19:25:42.352219+00:00",
+      "image_attempted_at": "2026-12-07T01:29:08.623196+00:00",
+      "image_retry_after": "2026-12-07T13:29:08.623196+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2962,25 +2980,6 @@
       "image_width": 2560,
       "image_height": 1707,
       "image_format": "jpeg"
-    },
-    {
-      "id": "https://www.pambianconews.com/2026/12/03/teads-e-gucci-beauty-il-caso-flora-quando-lomnichannel-trasforma-lattenzione-in-ricordo-502083/",
-      "title": "Teads e Gucci Beauty, il caso Flora: quando l’omnichannel trasforma l’attenzione in ricordo",
-      "excerpt": "Nel lusso la sfida non è più farsi vedere il più possibile, ma farsi ricordare, e Teads lo ha dimostrato con la campagna realizzata per Gucci Beauty in occasione del lancio della nuova collezione ‘Gucci Flora’. La piattaforma omnichannel ha costruito una strategia che ha unito la connected tv e i formati inRead, e che oggi diventa una case study dai numeri concreti su un tema già al centro del dibattito: in un mercato saturo di messaggi, conta la qualità dell’attenzione, non il volume delle impression. Il formato inRead L’obiettivo della maison della doppia G era presidiare la mente del consumatore in una categoria, quella delle fragranze di lusso, particolarmente affollata, e ottenere un incremento misurabile di ricordo e favorabilità rispetto ai brand concorrenti. Per raggiungerlo, la campagna – sviluppata nell’area Apac – ha scelto di muoversi in ambienti premium e di alta rilevanza: dallo schermo del salotto, con le soluzioni HomeScreen sulla Ctv, ai contenuti editoriali di qualità, con il formato inRead che si inserisce tra due paragrafi di un articolo. Per ciascun placement sono state sviluppate creatività dedicate, ottimizzate per attenzione e coinvolgimento. La pianificazione ha puntato su un pubblico femminile con forti interessi per news, moda, viaggi, intrattenimento e tecnologia, in linea con il posizionamento aspirazionale e style-led di Flora. I risultati, validati da studi di effectiveness condotti con OnDevice per la Ctv e con Lumen per l’inRead, raccontano l’efficacia di questo approccio. L’attenzione, misurata in Attention per mille (la metrica che quantifica i secondi totali di attenzione visiva generati ogni mille impression), è cresciuta del 29% rispetto al benchmark della categoria beauty. La top-of-mind awareness è salita del 175% rispetto al gruppo di controllo, mentre il ricordo pubblicitario ha raggiunto 2,8 volte il benchmark. A livello di consideration e preference il guadagno è stato di tre punti rispetto al controllo. Gucci Beauty ha così registrato i maggiori incrementi di awareness, ad recall e consideration tra i competitor. Dietro questi dati c’è una precisa idea di comunicazione. Come già spiegato da Teads , l’omnichannel non c",
-      "author": "PambiancoNews",
-      "category": "Art & Culture",
-      "source": "pambianconews.com",
-      "date": "2026-12-03T08:30:41+00:00",
-      "url": "https://www.pambianconews.com/2026/12/03/teads-e-gucci-beauty-il-caso-flora-quando-lomnichannel-trasforma-lattenzione-in-ricordo-502083/",
-      "image": "https://www.pambianconews.com/wp-content/uploads/2026/11/Gucci1.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1434,
-      "image_height": 834,
-      "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-06T19:08:08.497419+00:00",
-      "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-07T07:08:08.497419+00:00"
     }
   ]
 }
