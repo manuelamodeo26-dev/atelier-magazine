@@ -1,15 +1,15 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_api_retry_after": "2026-12-07T19:49:06.282185+00:00",
+  "editorial_api_retry_after": "2026-12-08T13:30:22.310648+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-07T19:37:15.237611+00:00",
+  "updated_at": "2026-12-08T01:30:23.354623+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 10,
+      "articles": 11,
       "error": ""
     },
     {
@@ -52,9 +52,46 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 169
+    "verified_count": 168
   },
   "articles": [
+    {
+      "id": "https://www.exibart.com/arte-contemporanea/banksy-ritrae-michael-caine-a-londra-due-telecamere-diventano-gli-occhi-dellattore/",
+      "title": "Nuovo murale di Banksy a Londra: due telecamere diventano gli occhi di un Michael Caine stilizzato",
+      "excerpt": "Due telecamere di sorveglianza al posto degli occhi, pochi tratti neri di vernice spray per disegnare un naso e una bocca appena accennata. È il ritratto con cui Banksy ha reso omaggio a Michael Caine , l’attore britannico scomparso il 1° dicembre 2026 , all’età di 93 anni. L’intervento è apparso a Whitehall, nel centro di Londra , ed è stato rivendicato dall’artista con una fotografia pubblicata sul proprio account Instagram oggi, 7 dicembre, accompagnata da una breve didascalia: «R.I.P. Michael Caine». Visualizza questo post su Instagram Un post condiviso da Banksy (@banksy) L’opera si trova su un muro esterno di Gwydyr House, sede del Wales Office , il ministero britannico per il Galles, lungo una delle strade più rappresentative del quartiere istituzionale londinese. Qui Banksy ha lavorato direttamente intorno a due telecamere a circuito chiuso già installate sulla parete, trasformandole negli occhi del protagonista del ritratto. Sotto, pochi segni tracciati con lo spray definiscono il profilo del naso e il sorriso leggermente asimmetrico che caratterizzava l’espressione dell’attore. © Ansa I dispositivi di videosorveglianza, normalmente destinati a registrare e sorvegliare lo spazio pubblico, diventano pertanto gli occhi di un volto riconoscibile; elemento che fa sorridere, soprattutto se si pensa ai ruoli interpretati da Caine per dare vita a personaggi legati al mondo dello spionaggio, come nel caso del celebre Harry Palmer , il protagonista del thriller Ipcress (1965) nel quale l’attore vestiva i panni di un agente dell’intelligence britannica e, successivamente, di Funeral in Berlin (1966), Billion Dollar Brain (1967), Bullet to Beijing (1995) e Midnight in Saint Petersburg (1996). © Ansa Michael Caine, Funeral in Berlin, 1966 Michael Caine Nato a Londra nel 1933 con il nome di Maurice Joseph Micklewhite, Michael Caine era cresciuto nel quartiere popolare di Southwark, prima di affermarsi come uno dei volti più riconoscibili del cinema britannico e internazionale. In oltre sessant’anni di attività ha preso parte a più di 160 film, attraversando generi e stagioni cinematografiche differenti e prendendo parte a iconiche produzioni quali Get Carter (1971),",
+      "author": "redazione",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-07T22:00:05+00:00",
+      "url": "https://www.exibart.com/arte-contemporanea/banksy-ritrae-michael-caine-a-londra-due-telecamere-diventano-gli-occhi-dellattore/",
+      "image": "",
+      "image_verified": false,
+      "language": "it",
+      "image_attempted_at": "2026-12-08T01:30:15.076510+00:00",
+      "image_retry_after": "2026-12-08T13:30:15.076510+00:00",
+      "editorial_attempted_at": "2026-12-08T01:30:22.310648+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-08T13:30:22.310648+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
+    },
+    {
+      "id": "https://www.exibart.com/mercato/il-verdetto-di-art-basel-miami-beach-2026-meno-hype-piu-sostanza/",
+      "title": "Il verdetto di Art Basel Miami Beach 2026: meno hype, più sostanza",
+      "excerpt": "A Miami, a dicembre, l’arte non si limita a stare sulle pareti: invade la città, si mescola alle conversazioni, passa dai musei alle cene private, dagli opening ai beach club. Alla fine di Art Basel Miami Beach 2026 , i numeri parlano di 76.000 visitatori, 272 espositori da oltre 40 Paesi e collezionisti VIP provenienti da più di cento nazioni. Con acquisti a sei e sette cifre sparsi tra le galleries della maxi fiera. Come l’opera Chat et crabe sur la plage di Picasso da 12 milioni di dollari venduta da Hauser & Wirth, la stessa galleria che ha dichiarato circa 34 milioni di dollari di vendite nelle prime 48 ore, tra cui lavori di Mark Bradford, Louise Bourgeois e George Condo. «Il livello di discernimento dei collezionisti è più preciso e alto che mai», ha osservato Marc Payot, presidente di Hauser & Wirth . Tra gli highlights dell’edizione 2026 anche una tela di Cecily Brown , passata di mano per 5,8 milioni da David Zwirner. Buono il verdetto di Brett Gorvy , co-fondatore di Levy Gorvy Dayan: «Abbiamo registrato ottime vendite e un’affluenza di pubblico di altissima qualità», dichiara. «Miami è diventata sede di una straordinaria concentrazione di ricchezza e stiamo vedendo solo la punta dell’iceberg in termini di potenziale. Siamo orgogliosi di aver collocato numerose opere, tra cui un importante esempio della serie Popeye di Jeff Koons, presso una prestigiosa collezione americana». Courtesy of Art Basel Ma il mercato non si è fermato ai soliti fuochi d’artificio: come nel caso di Jessica Silverman , che ha venduto decine di opere tra 8.000 e 450.000 dollari. A cambiare le carte in tavola è stata anche la nuova pianta della fiera. La direttrice Bridget Finn , alla sua terza edizione, ha ridistribuito le gallerie lungo il Convention Center, rompendo le consuete traiettorie e creando incontri inaspettati tra programmi artistici e generazioni differenti. Una scelta che ha convinto anche i più scettici. «I collezionisti e i curatori sono riusciti a trovarci e le vendite sono state rapide», racconta Silverman. Il risultato? Una fiera meno prevedibile, più aperta e decisamente più piacevole da attraversare. Tra i protagonisti, Howardena Pindell , premiata con l’Ic",
+      "author": "redazione",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-07T20:00:30+00:00",
+      "url": "https://www.exibart.com/mercato/il-verdetto-di-art-basel-miami-beach-2026-meno-hype-piu-sostanza/",
+      "image": "https://www.exibart.com/repository/media/2026/12/Print_approx_21_x_14_cm_ABMB26__General_impressions__MC__PR__3842_HiRes-1024x683.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 683,
+      "image_format": "jpeg"
+    },
     {
       "id": "https://www.exibart.com/mostre/gino-bogoni-una-vita-per-la-materia-nellatelier-dellartista-la-scultura-torna-alle-sue-origini/",
       "title": "Gino Bogoni. Una vita per la materia: nell’atelier dell’artista, la scultura torna alle sue origini",
@@ -1671,8 +1708,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-07T07:49:00.006505+00:00",
-      "image_retry_after": "2026-12-07T19:49:00.006505+00:00",
+      "image_attempted_at": "2026-12-08T01:30:15.076510+00:00",
+      "image_retry_after": "2026-12-08T13:30:15.076510+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2012,8 +2049,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-07T07:49:00.006505+00:00",
-      "image_retry_after": "2026-12-07T19:49:00.006505+00:00",
+      "image_attempted_at": "2026-12-08T01:30:15.076510+00:00",
+      "image_retry_after": "2026-12-08T13:30:15.076510+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2945,38 +2982,6 @@
       "image_width": 1200,
       "image_height": 616,
       "image_format": "jpeg"
-    },
-    {
-      "id": "https://www.vogue.it/article/virginia-burlina-biografia-completa",
-      "title": "Chi è Virginia Burlina, la nuova direttrice creativa di Alexander McQueen",
-      "excerpt": "La designer italiana, dalle aule di giurisprudenza ad Anversa. Tutto quello che c'è da sapere su Virginia Burlina",
-      "author": "Alice Abbiadati",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2026-12-03T16:25:39+00:00",
-      "url": "https://www.vogue.it/article/virginia-burlina-biografia-completa",
-      "image": "https://compass-media.vogue.it/photos/6b11952330ac2b3dc6ebe352/16:9/w_1280,c_limit/Portrait%20Virginia%20Burlina%20@%20Pascal%20Gambarte.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "webp"
-    },
-    {
-      "id": "https://www.ad-italia.it/article/san-pellegrino-ferrari-bottiglia-acqua-gala/",
-      "title": "Ferrari disegna un’edizione esclusiva della bottiglia San Pellegrino. La sveliamo in anteprima",
-      "excerpt": "Presentata con una cena di gala e sul mercato da 2027, la bottiglia nasce dalla partnership tra le due eccellenze italiane.",
-      "author": "Valentina Raggi",
-      "category": "Design",
-      "source": "ad-italia.it",
-      "date": "2026-12-03T16:19:28+00:00",
-      "url": "https://www.ad-italia.it/article/san-pellegrino-ferrari-bottiglia-acqua-gala/",
-      "image": "https://media-assets.ad-italia.it/photos/6b113822bc6cf27f34380c4d/16:9/w_1280,c_limit/359A9215.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "webp"
     }
   ]
 }
