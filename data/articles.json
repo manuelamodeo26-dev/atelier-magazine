@@ -2,14 +2,14 @@
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
   "editorial_api_retry_after": "2026-12-10T01:52:35.394951+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-09T19:16:02.841838+00:00",
+  "updated_at": "2026-12-10T02:02:35.979000+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 18,
+      "articles": 17,
       "error": ""
     },
     {
@@ -52,9 +52,76 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 163
+    "verified_count": 167
   },
   "articles": [
+    {
+      "id": "https://www.finestresullarte.info/mercato/arte-e-fisco-alla-fondazione-rovati-convegno-per-fare-bilancio-iva-5-per-cento",
+      "title": "Arte e fisco, alla Fondazione Rovati di Milano un convegno per fare il bilancio sull'Iva al 5%",
+      "excerpt": "Secondo un sondaggio di Gruppo Apollo e ANGAMC, il 53% dei galleristi ha dichiarato un aumento degli incassi dopo il taglio dell’aliquota. Il 15 dicembre, alla Fondazione Luigi Rovati, il convegno «Arte & Fisco» discute gli effetti della riforma.",
+      "author": "Redazione",
+      "category": "Business",
+      "source": "finestresullarte.info",
+      "date": "2026-12-09T21:23:13+00:00",
+      "url": "https://www.finestresullarte.info/mercato/arte-e-fisco-alla-fondazione-rovati-convegno-per-fare-bilancio-iva-5-per-cento",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/fondazione-rovati-sala-ontani-ph-giovanni-de-sandre-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_attempted_at": "2026-12-10T01:54:30.323871+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T13:54:30.323871+00:00",
+      "image_width": 1600,
+      "image_height": 822,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.exibart.com/mercato/turner-da-record-la-sua-roma-vola-a-35-milioni-da-sothebys/",
+      "title": "Turner da record: la sua Roma vola a £ 35 milioni da Sotheby’s",
+      "excerpt": "Il mercato dell’arte ama i record. Turner batte il proprio, con lo stesso dipinto, nella stessa città, e nella stessa casa d’aste. Succede da Sotheby’s Londra , dove Rome, from Mount Aventine di J.M.W. Turner è appena stato aggiudicato per 35 milioni di sterline (circa 45,5 milioni di dollari). L’opera, realizzata nel 1836, supera così il precedente primato dell’artista in sterline, stabilito proprio da Sotheby’s nel dicembre 2014, quando il medesimo lavoro aveva raggiunto 30,3 milioni. Con una nota a margine fornita dalla stessa major: « Sebbene anche il precedente record fosse stato stabilito a Londra, il prezzo raggiunto questa sera in dollari USA (45,7 milioni) è leggermente inferiore all’importo equivalente in dollari del 2014 (47,6 milioni)». Il cambio, pare, non fa sconto nemmeno ai vecchi maestri. La storia del dipinto è di quelle da manuale. A commissionarlo fu Hugh Andrew Johnstone Munro of Novar, grande amico e mecenate di Turner, con il quale condivideva viaggi e interessi artistici. Qualche decennio più tardi, nel 1878, l’opera entrò nel radar di Archibald Primrose, quinto conte di Rosebery e futuro primo ministro britannico. La acquistò alla vendita della collezione Munro per 6.142 sterline, una cifra allora eccezionale, destinandola a un regalo di nozze per Hannah de Rothschild, all’epoca la donna più ricca del Paese. Da quel momento, il dipinto ha avuto una vita collezionistica sorprendentemente tranquilla. È rimasto nella famiglia Rosebery fino alla vendita del 2014, quando è apparso da Sotheby’s per la prima volta in oltre un secolo. Il risultato da record di allora lo aveva già consacrato come il Turner più costoso mai venduto all’asta – la nuova apparizione non ha fatto che confermare il suo status. Il dipinto di Turner esposto a Palazzo Rondinini, a Roma, prima dell’asta londinese. Courtesy of Sotheby’s C’è poi un particolare che vale quasi quanto una seconda provenienza aristocratica: lo stato di conservazione. Rome, from Mount Aventine, il dipinto da record di Turner, è ancora sulla tela originale, nella cornice originale, e in 191 anni non è mai stato rintelato né restaurato. Dulcis in fundo, sulla superficie sono rimaste le impronte digi",
+      "author": "redazione",
+      "category": "Business",
+      "source": "exibart.com",
+      "date": "2026-12-09T21:08:12+00:00",
+      "url": "https://www.exibart.com/mercato/turner-da-record-la-sua-roma-vola-a-35-milioni-da-sothebys/",
+      "image": "https://www.exibart.com/repository/media/2026/12/XY_Ia5OQ-1024x682.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 682,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.exibart.com/attualita/una-s-fatta-a-mano-per-sanremo-77-marcello-maloberti-firma-il-nuovo-logo-del-festival/",
+      "title": "Una S fatta a mano per Sanremo 77: Marcello Maloberti firma il nuovo logo del Festival",
+      "excerpt": "«Sono i gabbiani che volano e noi che cadiamo?» Visualizza questo post su Instagram Un post condiviso da Stefano De Martino (@stefanodemartino) Una S disegnata a mano, una scrittura libera che si allunga fino a diventare una strada e una serie di frasi destinate a comparire sugli schermi televisivi e per le vie della città. Il Festival di Sanremo 2027 cambia volto e affida la propria identità visiva a Marcello Maloberti , artista contemporaneo che Stefano De Martino ha scelto per accompagnare la 77ª edizione della manifestazione, in programma dal 16 al 20 febbraio 2027. Il conduttore ha presentato l’intervento di Maloberti come una delle componenti più «Punk» del progetto dell’edizione di quest’anno , una grafia che con la sua semplicità e immediatezza si contrappone a un mondo dominato dalle grafiche AI, e con un particolare significato se si pensa alla ricerca di un artista la cui produzione vede scrittura e immagine convivere da tempo. A seguito dell’annuncio del nuovo logo sui social, però, la discussione si è accesa e ha diviso il pubblico, generando fin da subito battute, meme, arringhe di difesa e commenti di sentito apprezzamento. Il logo di Marcello Maloberti per Sanremo77. Crediti: Rai La presentazione del logo di Sanremo Svelato il 9 dicembre durante il Tg1, il simbolo di Sanremo 77 si costruisce intorno a una grande lettera S, tracciata a mano, lungo la quale si dispone la scritta che identifica la manifestazione. Un segno essenziale che Maloberti interpreta come una strada da percorrere, un movimento attraverso il quale mettere in relazione musica e parole. «Sanremo è una grande piazza italiana. Un luogo dove le parole diventano canzoni, e milioni di persone, per qualche sera, condividono lo stesso sogno. Mi piace pensare che la mia opera possa entrare in questa piazza, attraversare gli schermi, uscire nelle strade, incontrare persone che forse non hanno mai messo piede in un museo. Per me l’arte è questo: un’apparizione, un incontro inatteso, poesia che interrompe per un istante la vita quotidiana e la rende diversa. Ringrazio Stefano De Martino per avermi invitato a immaginare Sanremo come un’opera aperta. La musica è il sogno della voce. E forse ",
+      "author": "redazione",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-09T21:05:23+00:00",
+      "url": "https://www.exibart.com/attualita/una-s-fatta-a-mano-per-sanremo-77-marcello-maloberti-firma-il-nuovo-logo-del-festival/",
+      "image": "https://www.exibart.com/repository/media/2026/12/img-20261209-wa0021-1536x1536-1024x1024.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 1024,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.vogue.it/moda/article/storia-revenge-dress-lady-diana-asta",
+      "title": "Lady Diana revenge dress venduto all'asta per cifra record",
+      "excerpt": "Il celebre vestito sfoggiato dalla principessa del Galles nel 1994 ha ora una nuova proprietà, che lo ha acquistato per oltre 7 milioni di dollari. La storia",
+      "author": "Alice Abbiadati",
+      "category": "Business",
+      "source": "vogue.it",
+      "date": "2026-12-09T19:21:15+00:00",
+      "url": "https://www.vogue.it/moda/article/storia-revenge-dress-lady-diana-asta",
+      "image": "https://compass-media.vogue.it/photos/619f9c75d9f796ab3e0085d2/16:9/w_1280,c_limit/GettyImages-73399197.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
     {
       "id": "https://www.exibart.com/progetti-e-iniziative/mama-dots-la-madonna-nellera-dellia-donata-a-papa-leone-xiv/",
       "title": "MaMà Dots, la Madonna nell’era dell’IA donata a Papa Leone XIV",
@@ -424,8 +491,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T13:52:21.709018+00:00",
-      "image_retry_after": "2026-12-10T01:52:21.709018+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "editorial_attempted_at": "2026-12-09T13:52:22.546649+00:00",
       "editorial_status": "source_unavailable",
       "editorial_retry_after": "2026-12-10T01:52:22.546649+00:00",
@@ -509,8 +576,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T13:52:21.709018+00:00",
-      "image_retry_after": "2026-12-10T01:52:21.709018+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -559,8 +626,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T13:52:21.709018+00:00",
-      "image_retry_after": "2026-12-10T01:52:21.709018+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -816,7 +883,12 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBjRGNFa1lYV2NGSVlWeVVNb25SbFBadjJqS01UNjJoTXZ1VkdxcGk4TElrYjJLaTN1T3pITlI0VGs0d3prdmtZR1hsVWtlY0oySGo1X09wTVZ4OTRwbmZRNnBCa1MxWm9h?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.pambianconews.com/2026/12/09/botanic18-calze-ileana-tintoria-barbara-e-ngf-portano-la-tintura-vegetale-su-scala-industriale-502665/",
@@ -827,12 +899,12 @@
       "source": "pambianconews.com",
       "date": "2026-12-09T08:00:37+00:00",
       "url": "https://www.pambianconews.com/2026/12/09/botanic18-calze-ileana-tintoria-barbara-e-ngf-portano-la-tintura-vegetale-su-scala-industriale-502665/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/ea4e1073-aa1b-48af-8b67-ed2023ba355f-e1796221019831.jpeg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1080,
+      "image_height": 545,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.exibart.com/arte-antica/cinque-secoli-di-pittura-tra-riscoperte-e-trasformazioni-in-mostra-alla-galleria-fondantico-di-bologna/",
@@ -843,12 +915,12 @@
       "source": "exibart.com",
       "date": "2026-12-09T08:00:09+00:00",
       "url": "https://www.exibart.com/arte-antica/cinque-secoli-di-pittura-tra-riscoperte-e-trasformazioni-in-mostra-alla-galleria-fondantico-di-bologna/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.exibart.com/repository/media/2026/12/2-4.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1920,
+      "image_height": 1079,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.vogue.it/article/scarpe-modelli-tendenze-autunno-inverno",
@@ -923,12 +995,12 @@
       "source": "pambianconews.com",
       "date": "2026-12-09T06:06:29+00:00",
       "url": "https://www.pambianconews.com/2026/12/09/galleria-cavour-1959-celebra-il-natale-con-tre-new-entry-imperdibili-502297/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/11/Cavour-scaled.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 2560,
+      "image_height": 1189,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.vogue.it/article/i-swear-film-sindrome-di-tourette-storia-vera-john-davidson",
@@ -1057,8 +1129,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T07:59:57.548036+00:00",
-      "image_retry_after": "2026-12-09T19:59:57.548036+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1190,8 +1262,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T01:31:34.948916+00:00",
-      "image_retry_after": "2026-12-09T13:31:34.948916+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1656,8 +1728,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T07:59:57.548036+00:00",
-      "image_retry_after": "2026-12-09T19:59:57.548036+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "editorial_attempted_at": "2026-12-08T01:30:22.310648+00:00",
       "editorial_status": "generation_deferred",
       "editorial_retry_after": "2026-12-08T13:30:22.310648+00:00",
@@ -2563,8 +2635,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T01:31:34.948916+00:00",
-      "image_retry_after": "2026-12-09T13:31:34.948916+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2709,11 +2781,14 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-09T01:31:34.948916+00:00",
-      "image_retry_after": "2026-12-09T13:31:34.948916+00:00",
+      "image_attempted_at": "2026-12-10T01:53:30.311108+00:00",
+      "image_retry_after": "2026-12-10T13:53:30.311108+00:00",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "editorial_attempted_at": "2026-12-10T02:02:34.543667+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T14:02:34.543667+00:00"
     },
     {
       "id": "https://www.vogue.it/article/rubino-pietra-origine-storia-valore",
@@ -2761,7 +2836,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-10T02:01:17.459158+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T14:01:17.459158+00:00"
     },
     {
       "id": "https://www.ad-italia.it/article/piante-da-esterno-resistenti-freddo-gelo-inverno/",
@@ -2777,7 +2855,10 @@
       "language": "it",
       "image_width": 1280,
       "image_height": 720,
-      "image_format": "webp"
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-10T02:01:50.524599+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T14:01:50.524599+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/arte-antica/genova-ricongiunto-prezioso-polittico-fiammingo-smembrato-dopo-requisizioni-napoleoniche",
@@ -2791,12 +2872,13 @@
       "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/maestro-di-san-giovanni-evangelista-polittico-messa-di-san-pietro-1.jpg",
       "image_verified": true,
       "language": "it",
-      "editorial_attempted_at": "2026-12-06T01:26:22.692291+00:00",
-      "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-06T13:26:22.692291+00:00",
+      "editorial_status": "ready",
       "image_width": 1600,
       "image_height": 821,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_summary": "A Genova ha riacquistato la tavola centrale del Polittico di San Giovanni Evangelista, un capolavoro fiammingo di fine Quattrocento, dopo più di due secoli di separazione. L’opera, attribuita convenzionalmente al “Maestro di San Giovanni Evangelista”, era stata smembrata durante le requisizioni napoleoniche e la sua parte centrale finì nel mercato privato, mentre i quattro pannelli laterali furono conservati a Palazzo Bianco dal 1892. Il 9 dicembre, un convegno a Palazzo Tursi ha segnato il ritorno definitivo della tavola, che ora si unisce ai pannelli laterali nei Musei di Strada Nuova. Il ricongiungimento è stato reso possibile da un accordo di comodato a lungo termine tra il collezionista privato proprietario della tavola e il Comune di Genova, garantendo una stabilità mai vista prima per un’opera così frammentata.\n\nIl polittico, realizzato da un maestro anonimo dei Paesi Bassi meridionali, testimonia i legami commerciali e culturali tra la Repubblica di Genova e le Fiandre fin dal Trecento, quando i mercanti‑banchieri genovesi operavano nei porti fiamminghi. La tavola centrale raffigura la Messa di San Pietro, mentre i quattro riquadri laterali illustrano episodi legati all’evangelista: la resurrezione di Drusiana, San Giovanni a Patmos, il miracolo della coppa avvelenata e l’Ultima Cena. Il restauro, frutto di una collaborazione internazionale tra musei, università e laboratori di Genova, Milano e Bruxelles, ha permesso di consolidare la struttura pittorica e di preparare l’opera per la sua esposizione permanente a partire da gennaio 2027.\n\n**Il Polittico di San Giovanni Evangelista sarà visibile in anteprima durante il convegno del 9 dicembre, per poi entrare nel percorso espositivo permanente di Palazzo Bianco.**\n\nL’arrivo della tavola centrale ha già innescato una serie di interventi museali: è stato necessario riorganizzare le opere esistenti, introdurre nuovi apparati didattici e avviare un progetto di rigenerazione più ampio per le sale di Palazzo Bianco. Il finanziamento proviene da Fondazione Compagnia di San Paolo, Friends of Genoa, Montallegro ed Enel Spa, con il supporto tecnico di Luoghi d’Arte e Boero Colori. Il convegno, moderato da Maria Clelia Galassi dell’Università di Genova, ha offerto una panoramica multidisciplinare, con interventi su storia, identità dell’autore, iconografia, tecnica di restauro e contesto storico‑culturale, culminando in una visita guidata che ha permesso al pubblico di ammirare per la prima volta il polittico riunito.",
+      "editorial_level": "standard",
+      "editorial_word_count": 372
     },
     {
       "id": "https://www.exibart.com/mostre/in-una-pasticceria-di-venezia-ce-una-mostra-darte-contemporanea-fatta-di-scontrini/",
@@ -2810,12 +2892,13 @@
       "image": "https://www.exibart.com/repository/media/2026/12/IMG_0705-769x1024.jpg",
       "image_verified": true,
       "language": "it",
-      "editorial_attempted_at": "2026-12-05T19:06:03.499027+00:00",
-      "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-06T07:06:03.499027+00:00",
+      "editorial_status": "ready",
       "image_width": 769,
       "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_summary": "Nel cuore della storica Pasticceria Rizzardini, a Venezia, si è allestita la mostra personale dell'artista britannico Jonathan Monk, intitolata “Il Solito”. L’allestimento, curato da Edoardo Bonacina, rompe con le convenzioni museali: le opere non sono appese su pareti né accompagnate da didascalie, ma sono disposte tra i bignè, i biscotti e le torte, inserendosi nella quotidianità del locale. Si tratta dei famosi “Restaurant Drawings”, una serie in cui lo scontrino del ristorante diventa il supporto e il conto stesso il prezzo dell’opera. Monk ha avviato questa pratica nel 2015, durante un periodo di permanenza a Roma, dove i pasti fuori casa si sono trasformati in un archivio di ricevute da utilizzare come tela per riprodurre, a mano libera, opere riconoscibili della storia dell’arte contemporanea.\n\nLe riproduzioni spaziano da Donald Judd a On Kawara, passando per Sol LeWitt, Barbara Kruker e Alighiero Boetti, tutte ridotte a linee essenziali sul piccolo foglio di carta termica. La serie è concepita come un progetto aperto, alimentato “pasto in pasto”: ogni nuovo scontrino genera una nuova opera, mantenendo viva la connessione tra consumo quotidiano e produzione artistica. Una volta completata, l’opera viene fotografata e pubblicata sull’account Instagram di Monk, dove viene messa in vendita al prezzo indicato sulla ricevuta stessa, trasformando il gesto di acquisto in un atto di democratizzazione del mercato dell’arte.\n\n**La vendita su Instagram fa sì che l’opera esista prima come immagine digitale e poi come oggetto fisico, ribaltando le logiche tradizionali di valore e circolazione.**\n\nNel contesto veneziano, gli scontrini esposti riportano l’intestazione e l’orario della Pasticceria Rizzardini, inserendo la storia locale nella narrazione artistica. Alcune opere riprendono la griglia di “Ordine e disordine” di Boetti, riducendola a un gioco colorato, mentre altre citano la “Immortalità” di De Dominicis, posizionata sopra le tazzine di caffè. Per Bonacina, la convivenza tra le opere e la merce del negozio rappresenta la forma più autentica della serie: la pasticceria diventa non solo cornice, ma parte integrante dell’esperienza, dove arte e vita quotidiana si fondono senza separazione.",
+      "editorial_level": "standard",
+      "editorial_word_count": 332
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/la-fragilita-come-forma-di-resistenza-tre-mostre-a-milano-esplorano-il-rapporto-tra-corpo-e-materia/",
@@ -2831,7 +2914,10 @@
       "language": "it",
       "image_width": 683,
       "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-10T01:59:41.314974+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T13:59:41.314974+00:00"
     },
     {
       "id": "https://www.exibart.com/progetti-e-iniziative/sansicario-la-soglia-della-rinascita-con-larte-ad-alta-quota/",
@@ -2847,7 +2933,10 @@
       "language": "it",
       "image_width": 2576,
       "image_height": 2064,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-10T01:58:45.999365+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T13:58:45.999365+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/opere-e-artisti/miriam-cahn-cinquant-anni-a-dipingere-la-violenza-che-non-vogliamo-vedere",
@@ -2863,7 +2952,10 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-10T01:57:41.931761+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T13:57:41.931761+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/eventi/ceramica-2026-a-montelupo-festival-mostre-artisti-novita",
@@ -2879,7 +2971,10 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 821,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-10T01:56:37.969108+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T13:56:37.969108+00:00"
     },
     {
       "id": "https://www.exibart.com/danza/da-pasolini-al-basket-danza-di-aterballetto/",
@@ -2895,7 +2990,10 @@
       "language": "it",
       "image_width": 3066,
       "image_height": 3833,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-10T01:56:12.737825+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-10T13:56:12.737825+00:00"
     },
     {
       "id": "https://www.exibart.com/arte-contemporanea/le-forme-della-memoria-e-il-tempo-che-trasforma-elisa-montessori-in-mostra-a-villa-torlonia/",
@@ -2911,73 +3009,11 @@
       "language": "it",
       "image_width": 1017,
       "image_height": 1024,
-      "image_format": "jpeg"
-    },
-    {
-      "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8wNDJQUGlQMmgycHZXQ2h4RnZ2cy1KbFBvMHdBOTR1TFFYTVV6ZDFKaWdlaHU4ZExSNWQwRkpXX1EwOUNRbmxNNTZweVRDVjBvMGkwZ2x2aUw5Q1BuWkNQQUpQaXgwaXpVYW95Rzlmaw?oc=5",
-      "title": "La bevanda preferita degli alpinisti ora si beve ovunque - Outpump",
-      "excerpt": "La bevanda preferita degli alpinisti ora si beve ovunque Outpump",
-      "author": "",
-      "category": "Streetwear",
-      "source": "outpump.com",
-      "date": "2026-12-05T13:42:59+00:00",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8wNDJQUGlQMmgycHZXQ2h4RnZ2cy1KbFBvMHdBOTR1TFFYTVV6ZDFKaWdlaHU4ZExSNWQwRkpXX1EwOUNRbmxNNTZweVRDVjBvMGkwZ2x2aUw5Q1BuWkNQQUpQaXgwaXpVYW95Rzlmaw?oc=5",
-      "image": "",
-      "image_verified": false,
-      "language": "it",
-      "image_attempted_at": "2026-12-09T01:31:34.948916+00:00",
-      "image_retry_after": "2026-12-09T13:31:34.948916+00:00",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
-    },
-    {
-      "id": "https://www.finestresullarte.info/mostre/national-gallery-londra-mostra-espressionismo-tedesco",
-      "title": "La rivoluzione dell’Espressionismo tedesco arriva a Londra: oltre 50 capolavori in mostra alla National Gallery",
-      "excerpt": "Oltre cinquanta opere raccontano la rivoluzione dell’Espressionismo tedesco e i due principali gruppi che hanno trasformato la pittura del Novecento. La mostra, in programma alla National Gallery di Londra nel 2027, arriverà successivamente alla National Gallery of Ireland di Dublino.",
-      "author": "Redazione",
-      "category": "Art & Culture",
-      "source": "finestresullarte.info",
-      "date": "2026-12-05T12:14:48+00:00",
-      "url": "https://www.finestresullarte.info/mostre/national-gallery-londra-mostra-espressionismo-tedesco",
-      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/max-pechstein-autoritratto-sdraiato.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1200,
-      "image_height": 901,
-      "image_format": "jpeg"
-    },
-    {
-      "id": "https://www.finestresullarte.info/musei/musee-d-orsay-acquisce-boulevard-vu-d-en-haut-di-gustave-caillebotte",
-      "title": "Il Musée d’Orsay acquisisce un capolavoro di Gustave Caillebotte: Boulevard visto dall’alto entra nella collezione",
-      "excerpt": "Riconosciuto come Tesoro Nazionale nel 2026, il dipinto di Gustave Caillebotte entra nelle collezioni del Musée d’Orsay grazie al sostegno di Société Générale. L’opera sarà presentata al pubblico in occasione dei 40 anni del museo.",
-      "author": "Redazione",
-      "category": "Art & Culture",
-      "source": "finestresullarte.info",
-      "date": "2026-12-05T11:30:42+00:00",
-      "url": "https://www.finestresullarte.info/musei/musee-d-orsay-acquisce-boulevard-vu-d-en-haut-di-gustave-caillebotte",
-      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/gustave-caillebotte-boulevard-vu-d-en-haut-dettaglio.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1200,
-      "image_height": 620,
-      "image_format": "jpeg"
-    },
-    {
-      "id": "https://www.exibart.com/mercato/ultimi-giorni-a-miami-le-fiere-da-non-perdere-questo-weekend-oltre-art-basel/",
-      "title": "Ultimi giorni a Miami: le fiere da non perdere questo weekend, oltre Art Basel",
-      "excerpt": "Questa settimana, puntuale come ogni anno, Miami si è trasformata nella capitale dell’arte e del collezionismo internazionale. Tutt’intorno ad Art Basel Miami Beach , la città si è animata di fiere, hotel che diventano gallerie, padiglioni sul mare e quartieri-laboratorio come Wynwood: dal design alla fotografia, dalle scene latinoamericane e afrodiscendenti alle gallerie emergenti. Ripercorriamo alcune fiere esterne al colosso Art Basel da recuperare negli ultimissimi giorni della art week. Untitled Art Fino al 6 dicembre 2026, Untitled Art è ospitata sotto i tendoni affacciati sull’oceano, a Ocean Drive all’altezza della 12th Street, a Miami Beach, per la sua quindicesima edizione. La fiera riunisce oltre 160 gallerie, spazi gestiti da artisti e organizzazioni non profit provenienti da 38 Paesi, distribuiti in cinque settori: Main, Artist Spotlight, Nest, Non-Profit e Special Projects. Alcuni consigli prima della visita: scegliere le scarpe giuste. Si cammina letteralmente sulla sabbia: i tacchi sono un errore di cui ci si pentirà già al secondo tendone; andare alla mattina presto, quando c’è più calma e la luce sulla spiaggia è più bella; non saltare Nest, il settore dedicato alle scoperte, uno dei motivi per venire qui invece di fermarsi solo ad Art Basel. La programmazione dei settori è affidata a tre curatori ospiti: Agustina Ferreyra per Artist Spotlight, Willem Molesworth per Nest e Damîen Dakota per Special Projects. Gli orari da segnare in agenda per il weekend: la fiera è aperta sabato 5 dicembre dalle 11 alle 19 e domenica 6 dalle 11 alle 17. Kaoru Usukubo, Still, Not Quite, 2026. Oil on canvas, 120 × 120 × 4.7 cm. Announced for LURF Gallery, booth B47, Untitled Art Miami Beach 2026. Courtesy the artist and LURF Gallery Design Miami Design Miami si svolge fino al 6 dicembre nell’area adiacente alla sede principale di Art Basel, in Convention Center Drive all’altezza della 19th Street, a Miami Beach. Vi partecipano oltre 75 espositori, con la direzione curatoriale di Charlene Prempeh. Il tema di quest’anno è Unveiling , declinato in quattro filoni: Process as Aesthetic, Subverting Archetypes, Material Poetry e Mirrors of Society and Place. Tra i proge",
-      "author": "Sara Casella",
-      "category": "Art & Culture",
-      "source": "exibart.com",
-      "date": "2026-12-05T11:30:19+00:00",
-      "url": "https://www.exibart.com/mercato/ultimi-giorni-a-miami-le-fiere-da-non-perdere-questo-weekend-oltre-art-basel/",
-      "image": "https://www.exibart.com/repository/media/2026/12/untitled-1024x1024.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1024,
-      "image_height": 1024,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_summary": "Il Casino dei Principi di Villa Torlonia accoglie la mostra «Elisa Montessori. Nel corso del tempo», un progetto ideato dalla stessa artista e curato da Alessandra Mammì e Federica Pirani. L'esposizione presenta oltre cento opere, tra dipinti a olio, disegni, libri d'artista, interventi site specific e prestiti provenienti da collezioni pubbliche e private. Il percorso espositivo rinuncia a una successione strettamente cronologica per strutturarsi invece in stazioni concettuali e installative che interagiscono direttamente con le sale interne della villa e con il giardino circostante.\n\nLa produzione di Montessori riflette un continuo dialogo interdisciplinare che include letteratura, filosofia, arte orientale e scienze, con particolare riferimento ai modelli della fisica quantistica inclusi anche nel catalogo e negli incontri correlati. I linguaggi impiegati spaziano dalla pittura alla grafica, fino a fotografia, mosaico e ceramica. Tra i lavori presentati figura il dipinto su tela a olio e grafite «Campi Elisi», affiancato da «Ogni cosa è un'altra», un'opera in progress realizzata su fogli di cellofan, e dalla serie «Ritratti di sconosciuti», in cui i volti generati dal segno grafico precedono la successiva ricerca di riscontri fisionomici reali.\n\n**Due versioni dell'opera Dafne, la prima del 1977 e la seconda del 2025 concepita espressamente per l'occasione, testimoniano l'evoluzione formale e concettuale della figura mitologica.** Il confronto tra i due momenti evidenzia come la metamorfosi si trasformi, passando dalla composizione fotografica iniziale a una resa fisica più cruda e diretta, in sintonia con le suggestioni della poesia di Ovidio e con il principio del divenire formulato da Eraclito.\n\nLa mostra mette inoltre in evidenza la dimensione biografica dell'autrice, segnata dall'esperienza femminista e da una totale autonomia operativa rispetto a correnti o gruppi codificati. Pur avendo mantenuto scambi costanti con architetti, letterati, critici e colleghi, Montessori ha sviluppato oltre settant'anni di attività fondati sulla libertà da vincoli preordinati, dove interruzioni, legami affettivi e riprese del lavoro ridefiniscono il tempo stesso della creazione.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 313,
+      "editorial_status": "ready"
     }
   ]
 }
