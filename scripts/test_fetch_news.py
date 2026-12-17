@@ -30,6 +30,23 @@ class EditorialSafetyStateTests(unittest.TestCase):
         self.assertEqual(material, "Pagina troppo breve")
         self.assertEqual(kind, "insufficient")
 
+    def test_archive_reset_excludes_older_feed_stories(self):
+        reset_at = "2026-12-17T19:00:00+00:00"
+        self.assertFalse(fetch_news.is_after_archive_reset(
+            {"date": "2026-12-17T18:59:59+00:00"}, reset_at
+        ))
+        self.assertTrue(fetch_news.is_after_archive_reset(
+            {"date": "2026-12-17T19:00:00+00:00"}, reset_at
+        ))
+        self.assertTrue(fetch_news.is_after_archive_reset(
+            {"date": "2026-12-18T08:00:00+00:00"}, reset_at
+        ))
+
+    def test_archive_without_reset_marker_keeps_normal_feed_behavior(self):
+        self.assertTrue(fetch_news.is_after_archive_reset(
+            {"date": "2020-01-01T00:00:00+00:00"}, ""
+        ))
+
     def test_global_ai_cooldown_blocks_all_providers_until_expiry(self):
         now = datetime(2026, 11, 14, 12, 56, tzinfo=timezone.utc)
         self.assertFalse(fetch_news.editorial_ai_ready(
