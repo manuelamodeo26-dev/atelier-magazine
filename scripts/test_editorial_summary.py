@@ -295,6 +295,29 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertTrue(editorial_summary.AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN)
         self.assertEqual(mocked.call_count, 3)
 
+    def test_retries_gemini_after_http_503(self):
+        response = self._gemini_response()
+        unavailable = HTTPError(
+            "https://generativelanguage.googleapis.com", 503, "Service Unavailable", {},
+            io.BytesIO(b'{"error":{"message":"temporary overload"}}'),
+        )
+        with (
+            patch.object(editorial_summary, "API_KEY", ""),
+            patch.object(editorial_summary, "GEMINI_API_KEY", "gemini-unit-test-key"),
+            patch.object(editorial_summary, "QUOTA_EXHAUSTED_FOR_RUN", False),
+            patch.object(editorial_summary, "AI_PROVIDER_UNAVAILABLE_FOR_RUN", False),
+            patch.object(editorial_summary, "urlopen", side_effect=[unavailable, response]) as mocked,
+            patch.object(editorial_summary.time, "sleep") as sleep,
+        ):
+            summary, level = editorial_summary.generate_editorial_summary(
+                self._article(), "Testo della fonte " * 110
+            )
+        self.assertEqual(level, "standard")
+        self.assertEqual(editorial_summary._word_count(summary), 360)
+        self.assertEqual(mocked.call_count, 2)
+        sleep.assert_called_once_with(10)
+        self.assertFalse(editorial_summary.AI_PROVIDER_UNAVAILABLE_FOR_RUN)
+
     def test_gemini_404_stops_repeated_provider_requests_for_the_run(self):
         not_found = HTTPError(
             "https://generativelanguage.googleapis.com", 404, "Not Found", {},
