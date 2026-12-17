@@ -36,7 +36,7 @@ EDITORIAL_REBUILD_VERSION = "2026-12-01-atelier-editorial-v4"
 MAX_IMAGE_BACKFILLS_PER_RUN = 18
 IMAGE_BACKFILL_RETRY_HOURS = 12
 EDITORIAL_QUOTA_RETRY_HOURS = 24
-EDITORIAL_PROVIDER_RETRY_HOURS = 12
+EDITORIAL_PROVIDER_RETRY_HOURS = 6
 
 # Keep the archive focused on fashion, design and contemporary culture.
 # Exclude recurring general-interest formats that broad publisher feeds can contain.
