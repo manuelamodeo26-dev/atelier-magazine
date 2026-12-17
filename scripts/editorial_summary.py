@@ -227,7 +227,7 @@ def generate_editorial_summary(article, source_text):
         "non è presente, omettilo. Distingui chiaramente fatti e interpretazioni. Non aggiungere "
         "commenti generici per raggiungere la lunghezza.\n\n"
         "Scrivi un articolo editoriale completo ma scorrevole, pensato per un pubblico giovane. "
-        "Per ogni contenuto scrivi obbligatoriamente da 300 a 400 parole effettive e organizza il testo in 4 o 5 paragrafi. "
+        "Per ogni contenuto scrivi 320–360 parole effettive (mai meno di 300 e mai oltre 400) e organizza il testo in 4 o 5 paragrafi. "
         "Non trasformare una fonte breve in un articolo lungo inventando contesto, interpretazioni o riempitivi: se il materiale verificabile non consente di raggiungere lo standard, restituisci paragraphs come array vuoto. "
         "Usa un italiano naturale, contemporaneo, preciso e scorrevole, con un taglio editoriale vicino alle migliori riviste digitali di moda e cultura: autorevole ma accessibile, mai scolastico, promozionale o artificiosamente giovanilistico. "
         "Apri con un fatto concreto e identifica subito protagonista, novità e contesto, senza formule vaghe. Sviluppa soltanto informazioni presenti nella fonte: persone, luoghi, date, numeri, prodotti, decisioni, dichiarazioni e dettagli verificabili. "
@@ -401,6 +401,15 @@ def generate_editorial_summary(article, source_text):
                 except (ValueError, AttributeError, TypeError):
                     pass
                 gemini_quota_exhausted = exc.code == 429
+                if exc.code in (500, 502, 503, 504) and attempt == 0:
+                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                    try:
+                        delay = min(30, max(5, int(retry_after))) if retry_after else 10
+                    except (TypeError, ValueError):
+                        delay = 10
+                    print("Gemini HTTP {}: nuovo tentativo tra {}s.".format(exc.code, delay))
+                    time.sleep(delay)
+                    continue
                 if exc.code in (400, 401, 403, 404, 408) or exc.code >= 500:
                     AI_PROVIDER_UNAVAILABLE_FOR_RUN = True
                 if exc.code in (401, 403, 404):
