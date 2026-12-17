@@ -2,14 +2,14 @@
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
   "editorial_api_retry_after": "2026-12-17T09:06:20.189639+00:00",
   "archive_status": "active",
-  "updated_at": "2026-12-16T21:06:24.117563+00:00",
+  "updated_at": "2026-12-17T05:51:37.170604+00:00",
   "feeds_ok": 7,
   "feeds_total": 7,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 17,
+      "articles": 6,
       "error": ""
     },
     {
@@ -21,7 +21,7 @@
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 17,
+      "articles": 16,
       "error": ""
     },
     {
@@ -52,9 +52,105 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 153
+    "verified_count": 157
   },
   "articles": [
+    {
+      "id": "https://www.ad-italia.it/article/orologi-di-lusso-artigianato-rolex-richard-mille/",
+      "title": "Gli orologi di lusso come simbolo dell'artigianato che trasforma meccanismi in piccoli capolavori",
+      "excerpt": "Orologi di pregio, un omaggio all’artigianato, capace di trasformare complessi meccanismi in piccoli capolavori, da polso.",
+      "author": "Anna Busch",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-17T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/orologi-di-lusso-artigianato-rolex-richard-mille/",
+      "image": "https://media-assets.ad-italia.it/photos/6b0d48d45cb10235e42b83a2/16:9/w_1280,c_limit/260707_ad_sept_carat12847.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.ad-italia.it/article/anselm-kiefer-max-ernst-mostre-st-moritz/",
+      "title": "Le mostre a St.Moritz dell'inverno, da Anselm Kiefer a Max Ernst",
+      "excerpt": "Negli ultimi anni, St. Moritz è riuscita ad affermarsi come meta per collezionisti e per amanti dell’arte e del design. Merito di gallerie, progetti e manifestazioni che portano in Engadina un’offerta culturale altissima.",
+      "author": "Valentina Lonati",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-17T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/anselm-kiefer-max-ernst-mostre-st-moritz/",
+      "image": "https://media-assets.ad-italia.it/photos/6b229daa512b85b81f00b550/16:9/w_1280,c_limit/Giovanni%20Segantini,%20The%20Alpine%20Triptych,%20Segantini%20Museum,%20Photo%20by%20Stephan%20Schenk%20.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.ad-italia.it/gallery/normandia-tenuta-signorile-in-vendita-a-785000-euro/",
+      "title": "In Normandia è in vendita una dimora signorile a 785.000 euro",
+      "excerpt": "Il gruppo Patrice Besse mette in vendita questa eccezionale dimora signorile. Circondata da un parco di oltre 3 ettari, la proprietà conserva tutto lo splendore di un tempo.",
+      "author": "Annabelle Dufraigne",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-17T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/gallery/normandia-tenuta-signorile-in-vendita-a-785000-euro/",
+      "image": "https://media-assets.ad-italia.it/photos/6b0bdf1bdf2f1bbb56b7831d/16:9/w_1280,c_limit/6aa8529e61a88_bown243939_7.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.ad-italia.it/article/poltrone-vintage-15-modelli-perfetti-anche-in-una-casa-moderna/",
+      "title": "Poltrone vintage, 15 modelli perfetti anche in una casa moderna",
+      "excerpt": "Dal fascino dell’Art Déco alle forme più audaci degli anni Settanta, queste poltrone vintage dimostrano che il buon design trova sempre una seconda vita.",
+      "author": "Alex Sales",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-17T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/poltrone-vintage-15-modelli-perfetti-anche-in-una-casa-moderna/",
+      "image": "https://media-assets.ad-italia.it/photos/6b126dd8447b8f0c6e9684c9/16:9/w_1280,c_limit/IMG_0361.jpeg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.ad-italia.it/article/missoni-resort-club-al-mandarin-oriental-marrakech-marocco/",
+      "title": "Missoni Resort Club al Mandarin Oriental Marrakech: il colore italiano incontra il fascino del Marocco",
+      "excerpt": "Missoni porta i suoi iconici zigzag al Mandarin Oriental, Marrakech, firmando il primo Resort Club in Marocco tra colore, design e lifestyle.",
+      "author": "Andrea Montanaro",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-17T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/missoni-resort-club-al-mandarin-oriental-marrakech-marocco/",
+      "image": "https://media-assets.ad-italia.it/photos/6b22419df72d290781ba85c2/16:9/w_1280,c_limit/8_MISSONI%20BRINGS%20ITS%20SIGNATURE%20AESTHETIC%20TO%20MANDARIN%20ORIENTAL,%20MARRAKECH%20WITH%20A%20NEW%20MISSONI%20RESORT%20CLUB.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.exibart.com/musei/alladi-design-museum-di-milano-apre-un-nuovo-spazio-permanente-dedicato-a-gio-ponti/",
+      "title": "All’ADI Design Museum di Milano apre un nuovo spazio permanente dedicato a Gio Ponti",
+      "excerpt": "«Gio Ponti, nato a Milano nel 1891, è un italiano, un lombardo, un milanese. Un uomo ilare, senza ozi, che scrive, disegna, costruisce, viaggia: che ama vivere. Egli vive con una inquietudine produttiva partecipando al suo tempo con appassionato entusiasmo». Così che Ponti descriveva sé stesso: «Il mio hobby è tutto quello che faccio». Architetto, designer, artista, editore e promotore di una nuova cultura del progetto: Gio Ponti è stato una delle personalità più difficili da ricondurre a un’unica disciplina nella storia culturale italiana del Novecento. A Milano , città che conserva alcune delle sue architetture più rappresentative, apre ora uno spazio espositivo permanente dedicato alla sua attività. Dal 17 dicembre 2026, l’ADI Design Museum accoglie infatti Spazio Gio Ponti , un ampliamento di circa 700 metri quadrati pensato per approfondire le molteplici direzioni della sua ricerca, attraverso disegni, progetti, immagini, documenti e materiali. Courtesy of ADI Design Museum. Ph. Denise Manzi Realizzato con il contributo straordinario di Regione Lombardia, in collaborazione con gli Eredi Ponti e con il supporto del Museo Ginori e del CSAC – Centro Studi e Archivio della Comunicazione dell’Università di Parma, il nuovo spazio è curato da Fulvio Irace . Il progetto di allestimento è di Matteo Vercelloni , mentre l’identità grafica è affidata a Studio Pitis e Associati. L’intento è quello di restituire la complessità di una pratica progettuale nella quale architettura, design, arti decorative, pittura, grafica ed editoria non rappresentavano ambiti separati, ma strumenti di un’unica riflessione sul proprio tempo e sui modi di abitare. Courtesy of ADI Design Museum. Ph. Denise Manzi «Com’è possibile che Milano, la capitale mondiale del design, non avesse ancora uno spazio permanente dedicato a Gio Ponti? Me lo sono chiesta più volte. Perché Gio Ponti, in questa città, lo incontriamo continuamente. Lo incontriamo quando alziamo lo sguardo verso il Pirellone, quando attraversiamo alcune delle nostre strade, quando entriamo nelle nostre case. Lo incontriamo, probabilmente, anche quando non sappiamo di incontrarlo. Eppure, mancava un luogo in cui poterlo conoscere d",
+      "author": "redazione",
+      "category": "Design",
+      "source": "exibart.com",
+      "date": "2026-12-16T21:08:21+00:00",
+      "url": "https://www.exibart.com/musei/alladi-design-museum-di-milano-apre-un-nuovo-spazio-permanente-dedicato-a-gio-ponti/",
+      "image": "https://www.exibart.com/repository/media/2026/12/Courtesy-of-ADI-Design-Museum_Ph.Denise-Manzi_Courtesy-of-ADI-Design-Museum_Ph.Denise-ManziGIOPONTI1-1024x576.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 576,
+      "image_format": "jpeg"
+    },
     {
       "id": "https://www.vogue.it/article/sarah-toscano-look-vinile-premiere-emily-in-paris",
       "title": "Sarah Toscano, il look vinile con bustier in raso rosa cipria a Parigi per la première di Emily in Paris 6",
@@ -359,7 +455,12 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nZUktdjl3NVlvck1DbnBmRGxwUERFMzZmYTBFMUlQNUpGMmoyT21LckRiNUpoSEMwdkxFbEc5UnU1bGZuLVY5NkRfSTgzdGkySWp1RnJLcXVUcUJDc0k3b3dGNlNGYXFrMkRPRDNn?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.exibart.com/arte-moderna/viandante-sul-mare-di-nebbia-dubbi-attribuzione-friedrich/",
@@ -370,12 +471,12 @@
       "source": "exibart.com",
       "date": "2026-12-16T15:08:02+00:00",
       "url": "https://www.exibart.com/arte-moderna/viandante-sul-mare-di-nebbia-dubbi-attribuzione-friedrich/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.exibart.com/repository/media/2026/12/Friedrich-viandante.jpeg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1920,
+      "image_height": 2463,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.vogue.it/gallery/opening-boutique-novita-2026",
@@ -455,7 +556,9 @@
       "language": "it",
       "image_width": 0,
       "image_height": 0,
-      "image_format": ""
+      "image_format": "",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/fabio-mauri-torna-bologna-con-oltre-duecento-opere-azioni-dal-1942-al-2009",
@@ -564,7 +667,12 @@
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VSRld0MWFZckEzSWREMDVIUWZDLU9XdWtWUFRhRjJITll0ZEYzZ0p5cm1oR3VodWJKRjNjU1dVLVlIdTF5WV9TSjRfLTh4NjNtTTRhV2ZNMWxz?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.pambianconews.com/2026/12/16/armani-via-libera-dalla-fondazione-alla-vendita-del-15-attesa-per-oggi-la-firma-del-deal-503601/",
@@ -593,7 +701,12 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE52SFlNenZXTnVObWIxc1pSTWhzZlBVek9hVW9lakJXbzNEUjR3MFZrNTNOLUdxbERPampHdEdxWC1WZHlQTGJNdHdBRUp6ckowZ0tXYndSbU9EY1djSlk1Rkpua2JJcFZld05lSENFVi0?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.exibart.com/musei/villa-giulia-il-sarcofago-degli-sposi-si-svela-da-una-nuova-prospettiva/",
@@ -670,7 +783,12 @@
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBlODRyM0tHZDZjUHlNLTBzeWFHNTQxRXljQWJsLWxXTDhnT24wcHU2ZjBUNWlWa3FLV3NaMjloUFlzYlE3dE1aN3JqUUNMeXdXb3hNbU1CSDlCMlM1MWJXQVFCWE5xVUs1ZW5iWE1JV1cyWmM?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.pambianconews.com/2026/12/16/lindia-nel-mirino-dello-sportswear-hoka-aprira-fino-a-20-negozi-in-tre-anni-503587/",
@@ -681,12 +799,12 @@
       "source": "pambianconews.com",
       "date": "2026-12-16T10:05:48+00:00",
       "url": "https://www.pambianconews.com/2026/12/16/lindia-nel-mirino-dello-sportswear-hoka-aprira-fino-a-20-negozi-in-tre-anni-503587/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-alle-10.05.52.png",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 1200,
+      "image_height": 896,
+      "image_format": "png"
     },
     {
       "id": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2dVp3dGktbUN0VUptRjVxNjFxYjBWTkRUMUVkUV9kVXg5X0ppVTZIQTN4RHVWdm5HSHdrb09qWDRaaFVRbGpPOGhPSmlscW53SEtWd3RjZTVaNnA3VERFTWo3bWRKSGEwUkhFcQ?oc=5",
@@ -699,7 +817,12 @@
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2dVp3dGktbUN0VUptRjVxNjFxYjBWTkRUMUVkUV9kVXg5X0ppVTZIQTN4RHVWdm5HSHdrb09qWDRaaFVRbGpPOGhPSmlscW53SEtWd3RjZTVaNnA3VERFTWo3bWRKSGEwUkhFcQ?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.finestresullarte.info/mostre/animali-ghiacci-terre-aride-roma-mostra-racconta-fragilita-dell-acqua",
@@ -742,12 +865,12 @@
       "source": "pambianconews.com",
       "date": "2026-12-16T09:21:10+00:00",
       "url": "https://www.pambianconews.com/2026/12/16/ovs-in-crescita-del-75-nei-nove-mesi-stefanel-vola-a-24-503547/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/Ph.-stefanel.com_-scaled.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 2560,
+      "image_height": 1271,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.exibart.com/teatro/guerra-civile-ferocia-del-potere-sulla-scena-teatro/",
@@ -790,12 +913,12 @@
       "source": "pambianconews.com",
       "date": "2026-12-16T08:30:19+00:00",
       "url": "https://www.pambianconews.com/2026/12/16/brums-riparte-dal-talento-e-lexpertise-di-maglificio-bm-503248/",
-      "image": "",
-      "image_verified": false,
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/2.jpg",
+      "image_verified": true,
       "language": "it",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "image_width": 2126,
+      "image_height": 1033,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.pambianconews.com/2026/12/16/slam-jam-affida-a-wivians-factory-la-gestione-commerciale-del-portfolio-nel-nord-italia-503562/",
@@ -828,8 +951,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-16T08:33:53.820827+00:00",
-      "image_retry_after": "2026-12-16T20:33:53.820827+00:00",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1022,8 +1145,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-16T08:33:53.820827+00:00",
-      "image_retry_after": "2026-12-16T20:33:53.820827+00:00",
+      "image_attempted_at": "2026-12-17T05:51:34.072943+00:00",
+      "image_retry_after": "2026-12-17T17:51:34.072943+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -2845,112 +2968,6 @@
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp"
-    },
-    {
-      "id": "https://www.finestresullarte.info/cinema-teatro-e-tv/programmi-tv-arte-19-dicembre-2026",
-      "title": "Crotone, Vermeer e i segreti di Pompei: cosa vedere in tv dal 13 al 18 dicembre",
-      "excerpt": "Dalla storia di Crotone alle indagini archeologiche a Pompei ed Ercolano, passando per Vermeer, Botticelli e Piero della Francesca: gli appuntamenti con l’arte e la cultura su Rai Storia, Rai 5 e Sky Arte dal 13 al 18 dicembre.",
-      "author": "Redazione",
-      "category": "Art & Culture",
-      "source": "finestresullarte.info",
-      "date": "2026-12-13T06:41:12+00:00",
-      "url": "https://www.finestresullarte.info/cinema-teatro-e-tv/programmi-tv-arte-19-dicembre-2026",
-      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/vermeer-ragazza-con-orecchino-di-perla-cover.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1200,
-      "image_height": 616,
-      "image_format": "jpeg"
-    },
-    {
-      "id": "https://www.vogue.it/article/perche-taylor-swift-non-e-mai-stata-la-classica-fashion-girl",
-      "title": "Perché Taylor Swift non è mai stata la classica “fashion girl”",
-      "excerpt": "Nel corso della sua carriera, Taylor Swift ha usato la moda più come estensione narrativa della sua musica che come espressione di sé stessa. Anche se, ultimamente, sembra che qualcosa stia cambiando",
-      "author": "Valentina Abate",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2026-12-13T05:30:00+00:00",
-      "url": "https://www.vogue.it/article/perche-taylor-swift-non-e-mai-stata-la-classica-fashion-girl",
-      "image": "https://compass-media.vogue.it/photos/6b1d5ca1251fed24d5171236/master/pass/GettyImages-2305785631.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 6000,
-      "image_height": 4286,
-      "image_format": "webp",
-      "editorial_attempted_at": "2026-12-16T21:06:20.189639+00:00",
-      "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-17T09:06:20.189639+00:00"
-    },
-    {
-      "id": "https://www.vogue.it/article/borsa-rossa-modelli-tendenza-2027",
-      "title": "Borsa rossa: modelli di tendenza per il 2027 secondo le sfilate",
-      "excerpt": "Da Prada a Chanel, passando per Celine e Bottega Veneta: le sfilate autunno inverno 2026 2027 confermano che la borsa rossa è la tendenza che vedremo ovunque",
-      "author": "Lucrezia Malavolta",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2026-12-13T05:30:00+00:00",
-      "url": "https://www.vogue.it/article/borsa-rossa-modelli-tendenza-2027",
-      "image": "https://compass-media.vogue.it/photos/6b16fb338008fb72d6794e28/master/pass/00096-chanel-fall-2026-ready-to-wear-detail-credit-gorunway.png",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 2240,
-      "image_height": 3360,
-      "image_format": "webp"
-    },
-    {
-      "id": "https://www.vogue.it/article/amenorrea-significato-cause-vivere-senza-ciclo-mestruale-testimonianza",
-      "title": "Amenorrea cosa significa vivere senza ciclo mestruale dai 20 anni",
-      "excerpt": "Cos'è e cosa significa amenorrea, le cause e le conseguenze per la salute spiegate dal medico e la testimonianza personale di chi vive senza ciclo dai 20 anni",
-      "author": "Anna Gentili",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2026-12-13T05:30:00+00:00",
-      "url": "https://www.vogue.it/article/amenorrea-significato-cause-vivere-senza-ciclo-mestruale-testimonianza",
-      "image": "https://compass-media.vogue.it/photos/6b1c1deade33130289cf82c1/master/pass/GettyImages-2222734918.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 3333,
-      "image_height": 5000,
-      "image_format": "webp"
-    },
-    {
-      "id": "https://www.ad-italia.it/article/dormire-meglio-in-inverno-esperti-del-sonno-consigli/",
-      "title": "Dormire meglio in inverno, abbiamo parlato con due esperti del sonno",
-      "excerpt": "Dormite male d’inverno? Due esperti del sonno spiegano perché la stagione fredda ci rende più stanchi – e cosa aiuta davvero ad avere notti più riposanti",
-      "author": "Fiona Bornhöft",
-      "category": "Design",
-      "source": "ad-italia.it",
-      "date": "2026-12-13T05:00:00+00:00",
-      "url": "https://www.ad-italia.it/article/dormire-meglio-in-inverno-esperti-del-sonno-consigli/",
-      "image": "https://media-assets.ad-italia.it/photos/68f642b91e10d883ed303737/master/pass/_G6A3734.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 8170,
-      "image_height": 5449,
-      "image_format": "webp",
-      "editorial_summary": "Nel cuore dell’inverno, la stanchezza sembra aumentare: le giornate più corte, il freddo pungente e la tendenza a restare a casa influiscono sul nostro ritmo sonno‑veglia. La dottoressa Christine Blume, esperta di sonno all’Università di Basilea, spiega che la diminuzione della luce diurna fa produrre più melatonina, l’ormone che ci induce al sonno, e che molte persone avvertono il bisogno di dormire di più e la difficoltà a svegliarsi al mattino. Secondo la stessa Blume, chi soffre di depressione invernale registra spesso cambiamenti nelle abitudini notturne, con disturbi del sonno legati proprio alla carenza di luce naturale.\n\nLe soluzioni proposte dagli esperti si concentrano su tre leve: luce, movimento e routine. Blume consiglia di aumentare l’esposizione alla luce diurna, anche con brevi passeggiate pomeridiane, per rinforzare il contrasto giorno‑notte che regola l’orologio interno. L’attività fisica, anche leggera, è indicata per favorire il rilassamento serale. Per quanto riguarda la sera, la dottoressa suggerisce di creare una routine personalizzata – lettura, tè caldo, doccia o scrittura – che segnali al corpo la transizione verso il riposo, evitando però pasti pesanti o alcol, noti per disturbare la qualità del sonno.\n\n**Una temperatura ambiente compresa tra 16 e 18 °C è considerata ideale per favorire il calo della temperatura corporea interna e migliorare la qualità del sonno.**\n\nL’ambiente della camera da letto gioca un ruolo cruciale: colori tenui come crema, beige o marrone chiaro, così come tonalità più scure come blu intenso o melanzana, creano un’atmosfera calmante, mentre i colori vivaci sono sconsigliati per il loro effetto stimolante. L’illuminazione dovrebbe privilegiare luci calde e regolabili, con l’uso di lampade a luce diurna per contrastare la malinconia invernale. Inoltre, il dottor Chad Eldridge sottolinea l’importanza di mantenere la stanza fresca, evitando il surriscaldamento, e di scegliere biancheria da letto traspirante – cotone, lana o crine di cavallo – per regolare l’umidità e la temperatura corporea durante la notte.\n\nInfine, la scelta dei capi per il sonno è orientata verso materiali naturali e termoregolanti. Sian Thomas, Head of Design di Calida, raccomanda tessuti come Tencel, Modal o una miscela di Tencel, Lyocell e lana merino, che offrono calore senza eccessivo accumulo di calore. Le collezioni Deep Sleepwear di Calida, sia nella versione “Balancing” che in quella “Warming”, illustrano come un design attento ai bisogni stagionali possa contribuire a un riposo più sereno, chiudendo il cerchio tra scienza del sonno e design d’interni.",
-      "editorial_level": "standard",
-      "editorial_word_count": 394,
-      "editorial_status": "ready"
-    },
-    {
-      "id": "https://www.finestresullarte.info/attualita/polemica-grosseto-albero-natale-rovesciato-linardi",
-      "title": "Polemica a Grosseto per l'albero di Natale rovesciato di Linardi: l'opera viene fatta rimuovere",
-      "excerpt": "A Grosseto è polemica per l’albero di Natale capovolto, opera di Giuseppe Linardi per la mostra Fragmenta, che ha scatenato un moto di indignazione ed è stato tolto per decisione del cda della Fondazione Grosseto Cultura. La mostra è aperta fino al 10 gennaio 2027.",
-      "author": "Redazione",
-      "category": "Art & Culture",
-      "source": "finestresullarte.info",
-      "date": "2026-12-12T22:29:47+00:00",
-      "url": "https://www.finestresullarte.info/attualita/polemica-grosseto-albero-natale-rovesciato-linardi",
-      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/albero-di-natale-giuseppe-linardi-clarisse-1.jpg",
-      "image_verified": true,
-      "language": "it",
-      "editorial_attempted_at": "2026-12-16T21:06:11.944573+00:00",
-      "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-17T09:06:11.944573+00:00",
-      "image_width": 1200,
-      "image_height": 616,
-      "image_format": "jpeg"
     }
   ]
 }
