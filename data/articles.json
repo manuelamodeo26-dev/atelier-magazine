@@ -58,19 +58,19 @@
   "articles": [
     {
       "id": "https://www.metmuseum.org/press-releases/extraordinary",
-      "title": "[TEST] Il Met porta la moda quotidiana al centro della mostra 2027",
+      "title": "Il Met porta la moda quotidiana al centro della mostra 2027",
       "url": "https://www.metmuseum.org/press-releases/extraordinary",
       "date": "2026-12-17T20:00:46.126Z",
       "category": "Fashion",
       "source": "The Metropolitan Museum of Art",
       "language": "it",
-      "excerpt": "Articoli di prova ATELIER: il Costume Institute annuncia extraORDINARY, una mostra dedicata alla trasformazione di abiti e materiali comuni.",
+      "excerpt": "Il Costume Institute presenta extraORDINARY: Fashion and the Poetics of the Everyday, una mostra che esplora come la moda possa trasformare capi e materiali comuni.",
       "editorial_status": "ready",
       "editorial_level": "standard",
       "editorial_summary": "Il Metropolitan Museum of Art ha annunciato la mostra primaverile 2027 del Costume Institute: si intitolerà extraORDINARY: Fashion and the Poetics of the Everyday e sarà visitabile al Met Fifth Avenue dal 9 maggio 2027 al 9 gennaio 2028. Il progetto esplora come i designer trasformino capi familiari, oggetti comuni e materiali quotidiani attraverso artigianalità, costruzione e sperimentazione. La selezione riunirà opere della collezione del Costume Institute, prestiti e nuove acquisizioni, mettendo in relazione moda e cultura materiale.\n\nIl percorso prenderà in esame capi riconoscibili, dai jeans alle T-shirt fino ai piumini, insieme a carta, plastica e metallo. La sezione “Familiar Forms” osserverà come proporzioni, materiali, costruzione e contesto possano modificare la lettura di un indumento. Tra gli esempi annunciati figurano jeans Bottega Veneta disegnati da Matthieu Blazy per il 2022–23, una camicia di Gianfranco Ferré del 2006, una flanella di Marc Jacobs per Perry Ellis del 1993 e una giacca biker di Junya Watanabe del 2011–12. Saranno presenti anche un ensemble Loewe del 2022 di Jonathan Anderson e un look Moncler 1 Pierpaolo Piccioli del 2019–20.\n\n**La mostra indaga come gli oggetti ordinari possano diventare materia di sperimentazione senza perdere il legame con la loro funzione e la loro storia.** Nella sezione “Common Matter”, carta, plastica e metallo saranno analizzati attraverso piegatura, taglio e assemblaggio. Il progetto includerà anche oggetti quotidiani e di ornamento, tra cui posate, porcellane rotte e bottoni. Tra i lavori citati dal museo compaiono creazioni di Rei Kawakubo per Comme des Garçons, Martin Margiela e Helmut Lang.\n\nIl percorso si concluderà con una selezione di capi di Kunihiko Morinaga per Anrealage, provenienti da collezioni tra il 2009 e il 2021. Gli abiti saranno messi in relazione con forme geometriche come cubi, sfere e piramidi, per interrogare il rapporto tra vestibilità, costruzione e corpo. Il Met spiega che la presentazione intende sollevare domande su quali corpi gli abiti siano progettati per accogliere e su quanto i corpi debbano, al contrario, corrispondere alle forme dei vestiti. L’allestimento, progettato da 1009, metterà inoltre in dialogo gli abiti dei visitatori con le opere esposte.",
       "editorial_word_count": 348,
       "image_verified": false,
-      "test_article": true
+      "image": "https://cdn.sanity.io/images/cctd4ker/production/bf51466f08c3ca34e45cac5cea3cca70a687b06d-5120x5120.jpg?auto=format&fit=clip&q=75&w=3840"
     }
   ]
 }
