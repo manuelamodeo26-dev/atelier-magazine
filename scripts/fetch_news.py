@@ -96,6 +96,22 @@ def editorial_source_material(article, fetched_text):
     return page_text, "insufficient"
 
 
+def is_after_archive_reset(article, reset_at):
+    """Exclude pre-reset stories so a cleared archive cannot silently refill with old feed entries."""
+    if not reset_at:
+        return True
+    try:
+        reset_time = datetime.fromisoformat(str(reset_at).replace("Z", "+00:00"))
+        if reset_time.tzinfo is None:
+            reset_time = reset_time.replace(tzinfo=timezone.utc)
+        published = datetime.fromisoformat(str(article.get("date") or "").replace("Z", "+00:00"))
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=timezone.utc)
+        return published >= reset_time
+    except (TypeError, ValueError):
+        return False
+
+
 def summary_retry_due(article, now=None):
     retry_after = article.get("editorial_retry_after")
     if not retry_after:
@@ -597,10 +613,13 @@ def load_previous():
         if not isinstance(articles, list):
             return {}
         original_snapshot = json.dumps(articles, ensure_ascii=False, sort_keys=True)
+        reset_at = payload.get("archive_reset_at")
         previous = {}
         cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
         for item in articles:
             if not isinstance(item, dict) or item.get("language") != "it":
+                continue
+            if not is_after_archive_reset(item, reset_at):
                 continue
             if not is_relevant(item):
                 continue
@@ -686,8 +705,16 @@ def main():
     fresh = []
     successful_feeds = 0
     feed_status = []
+    archive_reset_at = prior_payload.get("archive_reset_at")
     for feed_url, category in FEEDS:
         items, feed_ok, feed_error = parse_feed(feed_url, category)
+        before_reset = len(items)
+        items = [item for item in items if is_after_archive_reset(item, archive_reset_at)]
+        ignored_before_reset = before_reset - len(items)
+        if ignored_before_reset:
+            print("{}: ignorati {} contenuti precedenti alla cancellazione archivio.".format(
+                urlparse(feed_url).netloc, ignored_before_reset
+            ))
         feed_status.append({
             "source": urlparse(feed_url).netloc.lower().removeprefix("www."),
             "ok": feed_ok,
@@ -885,6 +912,7 @@ def main():
     payload = {
         "editorial_rebuild_version": EDITORIAL_REBUILD_VERSION,
         "editorial_api_retry_after": prior_payload.get("editorial_api_retry_after", ""),
+        "archive_reset_at": archive_reset_at,
         "archive_status": archive_status_from_previous(prior_payload, len(articles), successful_feeds),
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "feeds_ok": successful_feeds,
