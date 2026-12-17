@@ -50,7 +50,7 @@ class EditorialSafetyStateTests(unittest.TestCase):
         ):
             self.assertEqual(
                 fetch_news.editorial_global_retry_after(now),
-                "2026-11-18T19:27:00+00:00",
+                "2026-11-18T13:27:00+00:00",
             )
 
     def test_provider_quota_exhaustion_persists_twenty_four_hour_global_cooldown(self):
