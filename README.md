@@ -35,7 +35,7 @@ Ogni pubblicazione tramite GitHub Pages passa prima da una verifica automatica:
 
 - test unitari del generatore delle sintesi editoriali;
 - controllo dell'integrità dell'archivio JSON e dell'assenza di URL duplicati;
-- verifica del formato delle sintesi (standard: 250–300 parole in 3–4 paragrafi; approfondimento: 350–450 parole in 4–5 paragrafi);
+- verifica del formato delle sintesi (tutte: 300–400 parole in 4–5 paragrafi, con una frase centrale in grassetto nel terzo paragrafo);
 - controllo dei metadati delle immagini marcate come verificate, con soglie di risoluzione applicate al lato lungo e al lato corto;
 - controllo della sintassi JavaScript prima del deploy.
 
@@ -55,8 +55,8 @@ Quando è configurato almeno uno dei secret GitHub Actions `GROQ_API_KEY` o `GEM
 
 ATELIER prova prima l'API Chat Completions di Groq con `openai/gpt-oss-120b` e, in caso di limite o indisponibilità, il modello `openai/gpt-oss-20b`. Se Groq non è configurato o non produce una risposta valida, può usare Gemini tramite `GEMINI_API_KEY` (modello configurato in `GEMINI_MODEL`, predefinito `gemini-3.8-flash`). Le richieste e le risposte vengono validate prima del salvataggio. I piani gratuiti e le relative quote possono cambiare e non garantiscono disponibilità illimitata: consulta le dashboard dei provider.
 
-- Notizie standard: 250–300 parole, in 3–4 paragrafi.
-- Approfondimenti: 350–450 parole, in 4–5 paragrafi, soltanto quando il materiale contiene dettagli sufficienti.
+- Notizie standard e approfondimenti: 300–400 parole, in 4–5 paragrafi.
+- Ogni sintesi contiene una sola frase centrale in grassetto nel terzo paragrafo; i testi che non rispettano lo standard non vengono pubblicati.
 - Le sintesi vengono mostrate separatamente dalla descrizione originale dell'editore.
 - Se la fonte è troppo breve, il modello non risponde, il limite è raggiunto o il secret manca, resta visibile il testo originale: non vengono inventati contenuti.
 - Vengono elaborate al massimo dodici schede per esecuzione, dando priorità alle notizie nuove e poi recuperando gradualmente l'archivio. Se i limiti di entrambi i modelli sono raggiunti, il processo sospende le richieste AI per quella esecuzione.
