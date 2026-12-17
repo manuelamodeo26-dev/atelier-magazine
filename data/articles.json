@@ -3,10 +3,53 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-17T19:50:14.678Z",
-  "feeds_ok": 0,
-  "feeds_total": 0,
-  "feed_status": [],
+  "updated_at": "2026-12-17T19:51:19.331769+00:00",
+  "feeds_ok": 7,
+  "feeds_total": 7,
+  "feed_status": [
+    {
+      "source": "vogue.it",
+      "ok": true,
+      "articles": 0,
+      "error": ""
+    },
+    {
+      "source": "pambianconews.com",
+      "ok": true,
+      "articles": 0,
+      "error": ""
+    },
+    {
+      "source": "ad-italia.it",
+      "ok": true,
+      "articles": 0,
+      "error": ""
+    },
+    {
+      "source": "exibart.com",
+      "ok": true,
+      "articles": 0,
+      "error": ""
+    },
+    {
+      "source": "finestresullarte.info",
+      "ok": true,
+      "articles": 0,
+      "error": ""
+    },
+    {
+      "source": "outpump.com",
+      "ok": true,
+      "articles": 0,
+      "error": ""
+    },
+    {
+      "source": "sneakersmagazine.it",
+      "ok": true,
+      "articles": 0,
+      "error": ""
+    }
+  ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
