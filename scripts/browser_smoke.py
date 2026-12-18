@@ -67,6 +67,14 @@ def run():
                 expect(page.locator(".skip-link")).to_be_focused()
                 page.keyboard.press("Enter")
                 expect(page.locator("main")).to_be_focused()
+                if path in ("community.html", "atelier-hub.html"):
+                    assert page.locator('script[src*="account.js"]').count() == 0, "Duplicate auth client"
+                    btn = page.locator("#community-account-open" if path == "community.html" else "#hub-account")
+                    dialog = page.locator("#community-auth-dialog" if path == "community.html" else "#hub-auth-dialog")
+                    btn.click()
+                    expect(dialog).to_be_visible()
+                    page.keyboard.press("Escape")
+                    expect(dialog).to_be_hidden()
                 nav = page.locator(".main-nav")
                 toggle = page.locator(".menu-toggle")
                 if width <= 1100:
@@ -86,6 +94,9 @@ def run():
             expect(page.locator("#story-grid .story-card")).to_have_count(4)
             page.locator("#story-grid .article-image").first.scroll_into_view_if_needed()
             expect(page.locator("#story-grid .article-image.image-unavailable").first).to_be_visible()
+            active_color = page.locator("#filters [data-filter='Tutti']").evaluate("(e) => getComputedStyle(e).backgroundColor")
+            inactive_color = page.locator("#filters [data-filter='Fashion']").evaluate("(e) => getComputedStyle(e).backgroundColor")
+            assert active_color != inactive_color, "Active filter must be visually distinct"
             page.locator("#filters [data-filter='Fashion']").click()
             expect(page.locator("#story-grid .story-card")).to_have_count(2)
             page.locator("#filters [data-filter='Streetwear']").click()
