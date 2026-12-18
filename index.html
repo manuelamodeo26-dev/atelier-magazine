@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="./style.css?v=20261218-visual-consistency-2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./ui.css?v=20261218-1">
 </head>
-<body>
+<body class="magazine-home">
+<a class="skip-link" href="#main-content">Salta al contenuto</a>
   <div id="maintenance-screen" class="maintenance-screen" hidden role="dialog" aria-modal="true" aria-labelledby="maintenance-title">
     <div class="maintenance-screen__content">
       <p class="eyebrow">ATELIER / MANUTENZIONE</p>
@@ -31,13 +33,14 @@
       <span class="brand-mark">A<span>.</span></span><span class="brand-name">ATELIER</span>
     </a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Apri menu" aria-controls="main-nav" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="main-nav">
+
+    <button class="search-open" id="search-open" aria-haspopup="dialog" aria-controls="search-dialog" type="button" aria-label="Apri ricerca"><svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+    <nav aria-label="Navigazione principale" class="main-nav" id="main-nav">
       <a href="#latest">ULTIME USCITE</a><a href="#fashion">MODA</a><a href="#design">DESIGN</a><a href="#culture">CULTURA</a><a href="./community.html">COMMUNITY</a><a href="./atelier-hub.html">ATELIER CLUB</a><a href="./ghost.html">GHOST</a><a href="./settings.html">IMPOSTAZIONI</a><a href="./community.html#atelier-lab">ATELIER LAB</a><a href="#about">CHI SIAMO</a>
     </nav>
-    <button class="search-open" id="search-open" type="button" aria-label="Apri ricerca"><svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero-wrap">
       <div class="hero-kicker"><span class="red-dot"></span> IL NUOVO DIARIO CREATIVO <span class="hero-date">NUMERO 01 — RIVISTA INDIPENDENTE</span></div>
       <div class="hero-grid">
@@ -57,7 +60,7 @@
       <div class="hero-bottom"><span>PENSIERO INDIPENDENTE. SGUARDO DISTINTIVO.</span><span>SCORRI PER ESPLORARE ↓</span></div>
     </section>
 
-    <section class="ticker" aria-label="Temi in rotazione"><div id="ticker-track" aria-live="off"><span>HAUTE COUTURE</span> <b>✳</b> <span>STREETWEAR</span> <b>✳</b> <span>DESIGN CONTEMPORANEO</span> <b>✳</b> <span>ARCHITETTURA</span> <b>✳</b> <span>RICERCA TESSILE</span> <b>✳</b></div></section>
+    <section class="ticker" aria-label="Temi in rotazione"><button type="button" class="ticker-toggle" id="ticker-toggle" aria-pressed="false" aria-label="Metti in pausa i temi in rotazione">Ⅱ</button><div class="ticker-window"><div id="ticker-track" aria-live="off"><span>HAUTE COUTURE</span> <b>✳</b> <span>STREETWEAR</span> <b>✳</b> <span>DESIGN CONTEMPORANEO</span> <b>✳</b> <span>ARCHITETTURA</span> <b>✳</b> <span>RICERCA TESSILE</span> <b>✳</b></div></div></section>
 
     <section class="section-block" id="latest">
       <div class="section-heading"><div><p class="eyebrow">01 / LA SELEZIONE</p><h2>Le ultime <em>storie.</em></h2></div><span class="section-note">NOTIZIE, IDEE E NUOVI SGUARDI</span></div>
@@ -73,8 +76,8 @@
         <button type="button" class="filter-chip" data-filter="Lifestyle">STILI DI VITA</button>
       </div>
       <div class="story-grid" id="story-grid" aria-live="polite"></div>
-      <p class="empty-state" id="empty-state" role="status" aria-live="polite">La nuova selezione editoriale è in preparazione. Le prime storie arriveranno presto.</p>
-      <div class="load-row"><span id="story-count">SELEZIONE DELLA REDAZIONE</span><button type="button" class="outline-button" id="show-more">MOSTRA TUTTI GLI ARTICOLI ↗</button></div>
+      <p class="empty-state" id="empty-state" role="status" aria-live="polite">Caricamento delle ultime storie…</p>
+      <div class="load-row"><span id="story-count" role="status">CARICAMENTO</span><button type="button" class="outline-button" id="show-more" hidden aria-controls="story-grid" aria-expanded="false">MOSTRA TUTTI GLI ARTICOLI ↗</button></div>
     </section>
 
     <section class="manifesto">
@@ -106,7 +109,8 @@
 
   <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-heading"><form method="dialog"><button class="dialog-close" type="submit" aria-label="Chiudi ricerca">×</button></form><p class="eyebrow" id="search-heading">CERCA NELLA RIVISTA</p><label for="search-input">Cosa stai cercando?</label><input id="search-input" type="search" autocomplete="off" enterkeyhint="search" placeholder="Es. Martine Rose, Balenciaga, architettura..."><div id="search-results" role="region" aria-live="polite" aria-relevant="additions text" aria-label="Risultati della ricerca"><p class="search-hint">Cerca per titolo, designer, brand, categoria, fonte o argomento.</p></div></dialog>
   <script src="./supabase-config.js"></script>
-  <script src="./app.js?v=20261218-dynamic-ticker"></script>
-  <script src="./account.js?v=20261116-admin-session-first"></script>
+  <script src="./app.js?v=20261218-ui-1"></script>
+  <script src="./account.js?v=20261218-ui-1"></script>
+<script src="./ui.js?v=20261218-1"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector, root=document) => root.querySelector(selector);
   const grid=$('#story-grid'), empty=$('#empty-state'), count=$('#story-count');
-  const filters=$('#filters'), menuToggle=$('#menu-toggle'), nav=$('#main-nav');
+  const filters=$('#filters');
   const searchDialog=$('#search-dialog'), searchInput=$('#search-input'), searchResults=$('#search-results');
   let articles=[], activeFilter='Tutti', showAll=false, loadFailed=false;
   const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -69,8 +69,8 @@
     const visual=image
       ?'<div class="article-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(article.title||'Immagine editoriale ATELIER')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.article-image\').classList.add(\'image-unavailable\');this.remove()"><span class="image-verified '+(imageInfo.verified?'':'image-illustrative')+'">'+(imageInfo.verified?'IMMAGINE VERIFICATA TECNICAMENTE':imageInfo.sourceImage?'IMMAGINE DELLA FONTE · NON VERIFICATA':'IMMAGINE ILLUSTRATIVA')+'</span></div>'
       :'<div class="story-placeholder '+(index%3===0?'placeholder-red':index%3===1?'placeholder-cream':'placeholder-black')+'"><span>'+escapeHTML(categoryLabel(category).toLocaleUpperCase('it'))+'<br>ATELIER</span><b>A/'+String(index+1).padStart(2,'0')+'</b></div>';
-    const preview=String(article.editorial_summary||'').trim();
-    const teaser=preview?(preview.length>155?preview.slice(0,152).trimEnd()+'…':preview):'La fonte non mette a disposizione un estratto editoriale.';
+    const preview=String(article.editorial_summary||'').replace(/\*\*/g,'').trim();
+    const teaser=preview?(preview.length>155?preview.slice(0,152).replace(/\s+\S*$/,'').trimEnd()+'…':preview):'La fonte non mette a disposizione un estratto editoriale.';
     const articleId=article.id||article.url||String(index);
     return '<article class="story-card'+(index===0?' feature-card':'')+'"><a class="story-card-link" href="./article.html?id='+encodeURIComponent(articleId)+'" aria-label="Apri la notizia: '+escapeHTML(article.title||'Senza titolo')+'">'+visual+'<div class="story-meta">'+escapeHTML(categoryLabel(category))+' · '+formatDate(article.date)+' · '+escapeHTML(article.source||'Fonte non indicata')+'</div><h3>'+escapeHTML(article.title||'Senza titolo')+'</h3><p class="story-card-summary"><span>IN BREVE</span>'+escapeHTML(teaser)+'</p></a><div class="story-card-actions"><button type="button" class="like-article" data-like-article="'+escapeHTML(articleId)+'" aria-label="Mi piace" aria-pressed="false"><span class="like-heart" aria-hidden="true">♥</span> <span data-like-count="'+escapeHTML(articleId)+'">0</span></button><button type="button" class="save-article" data-save-article="'+escapeHTML(articleId)+'" aria-label="Salva articolo nei preferiti" aria-pressed="false"><svg class="save-bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg> SALVA</button></div></article>';
   }
@@ -117,8 +117,9 @@
   function render(){
     const visible=visibleArticles(), list=showAll?visible:visible.slice(0,9);
     grid.innerHTML=list.map(card).join('');
+    grid.classList.toggle('is-compact-selection',list.length===4||list.length===2);
     empty.hidden=list.length!==0;
-    empty.textContent=loadFailed?'Archivio temporaneamente non disponibile. Riprova tra poco.':'La nuova selezione editoriale è in preparazione. Le prime storie arriveranno presto.';
+    empty.textContent=loadFailed?'Archivio temporaneamente non disponibile. Riprova tra poco.':activeFilter!=='Tutti'?'Non ci sono ancora articoli in questa sezione. Seleziona un altro argomento.':'La nuova selezione editoriale è in preparazione. Le prime storie arriveranno presto.';
     count.textContent=loadFailed?'ARCHIVIO TEMPORANEAMENTE NON DISPONIBILE':visible.length+' '+(visible.length===1?'ARTICOLO':'ARTICOLI')+' · '+categoryLabel(activeFilter).toLocaleUpperCase('it');
     $('#show-more').hidden=visible.length<=9;
     $('#show-more').textContent=showAll?'MOSTRA MENO ↑':'MOSTRA TUTTI GLI ARTICOLI ↗';
@@ -182,9 +183,10 @@
     const latestImage=latestArticle&&safeURL(latestArticle.image);
     const heroLetter=$('.hero-art-letter');
     if(heroLetter&&latestImage){
-      heroLetter.style.backgroundImage='url('+JSON.stringify(latestImage)+')';
-      heroLetter.classList.add('has-latest-image');
-      heroLetter.setAttribute('aria-label','A con immagine dell’ultimo articolo: '+(latestArticle.title||''));
+      const heroImage=new Image();
+      heroImage.referrerPolicy='no-referrer';
+      heroImage.onload=()=>{heroLetter.style.backgroundImage='url('+JSON.stringify(latestImage)+')';heroLetter.classList.add('has-latest-image');};
+      heroImage.src=latestImage;
     }
     render();
   }
@@ -209,14 +211,6 @@
     render();
   }));
   $('#show-more').addEventListener('click',()=>{showAll=!showAll;render();});
-  menuToggle.addEventListener('click',()=>{
-    const opened=nav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded',String(opened));
-    menuToggle.setAttribute('aria-label',opened?'Chiudi menu':'Apri menu');
-  });
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-    nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Apri menu');
-  }));
   const normalizeSearchText=value=>String(value??'')
     .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLocaleLowerCase('it')
@@ -310,13 +304,16 @@
       [/material|textile|fabric|craft|sustainab|recycl|circular|innovation/i,['RICERCA TESSILE','NEW MATERIALS','CRAFTSMANSHIP','CIRCULAR DESIGN','MATERIALI INNOVATIVI']],
       [/brand|business|retail|store|collab|collaboration|launch/i,['BRAND IDENTITY','FASHION BUSINESS','COLLABORATIONS','RETAIL CULTURE','EMERGING BRANDS']]
     ];
-    let available=[...fallback];
+    let available=[...fallback], paused=false;
+    const toggle=$('#ticker-toggle');
+    toggle?.addEventListener('click',()=>{paused=!paused;track.classList.toggle('is-paused',paused);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Riprendi i temi in rotazione':'Metti in pausa i temi in rotazione');toggle.textContent=paused?'▶':'Ⅱ';});
     function shuffle(items){
       const result=[...items];
       for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
       return result;
     }
     function render(){
+      if(paused)return;
       const chosen=shuffle(available).slice(0,10);
       let signature=chosen.join('|');
       try{
@@ -325,7 +322,7 @@
         sessionStorage.setItem('atelier-ticker-last',signature);
       }catch(_){}
       const sequence=chosen.map(term=>'<span>'+escapeHTML(term)+'</span> <b aria-hidden="true">✳</b>').join(' ');
-      track.innerHTML=sequence+sequence;
+      track.innerHTML='<span class="ticker-sequence">'+sequence+'</span><span class="ticker-sequence" aria-hidden="true">'+sequence+'</span>';
     }
     async function loadOnlineTerms(){
       const feeds=['https://hypebeast.com/feed','https://www.dezeen.com/feed/'];

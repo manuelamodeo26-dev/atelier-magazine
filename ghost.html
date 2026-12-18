@@ -7,11 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css?v=20261218-visual-consistency-2"><link rel="stylesheet" href="./ghost.css">
+<link rel="stylesheet" href="./ui.css?v=20261218-1">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Salta al contenuto</a>
 <div class="topline"><span>RIVISTA INDIPENDENTE</span><span>ATELIER / AI ASSISTANT</span><span>MEMBERS AREA</span></div>
-<header class="site-header"><a class="brand" href="./index.html"><span class="brand-mark">A<span>.</span></span><span class="brand-name">THE ATELIER VERSE</span></a><nav class="main-nav"><a href="./index.html">RIVISTA</a><a href="./community.html">COMMUNITY</a><a href="./atelier-hub.html">ATELIER CLUB</a><a href="./settings.html">IMPOSTAZIONI</a></nav><a class="search-open" href="./account.html">IL MIO PROFILO ↗</a></header>
-<main class="ghost-page">
+<header class="site-header"><a class="brand" href="./index.html"><span class="brand-mark">A<span>.</span></span><span class="brand-name">THE ATELIER VERSE</span></a><button class="menu-toggle" type="button" aria-label="Apri menu" aria-controls="main-nav" aria-expanded="false">☰</button><nav aria-label="Navigazione principale" class="main-nav" id="main-nav"><a href="./index.html">RIVISTA</a><a href="./community.html">COMMUNITY</a><a href="./atelier-hub.html">ATELIER CLUB</a><a href="./settings.html">IMPOSTAZIONI</a></nav><a class="search-open" href="./account.html">IL MIO PROFILO ↗</a></header>
+<main id="main-content" tabindex="-1" class="ghost-page">
 <section class="ghost-intro"><p class="eyebrow">ATELIER / INTELLIGENCE</p><h1>Meet <em>Ghost.</em></h1><p>Un assistente per analizzare testi, idee e contenuti legati alla moda, al design e alla cultura. Le risposte sono un supporto: verifica sempre le informazioni importanti.</p></section>
 <section id="ghost-auth-required" class="ghost-panel" hidden><p class="eyebrow">ACCESSO RISERVATO AGLI ISCRITTI</p><h2>Entra nel tuo spazio.</h2><p>Ghost è disponibile esclusivamente per gli utenti registrati e autenticati.</p><a class="outline-button" href="./atelier-hub.html#login">ACCEDI / REGISTRATI ↗</a></section>
 <section id="ghost-workspace" class="ghost-panel" hidden>
@@ -30,4 +33,5 @@
 </main>
 <footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="./index.html"><span class="brand-mark">A<span>.</span></span><span class="brand-name">THE ATELIER VERSE</span></a><p>RIVISTA INDIPENDENTE DI<br>MODA, DESIGN E CULTURA.</p><a class="back-top" href="#">TORNA SU ↑</a></div><div class="footer-bottom"><span>© THE ATELIER VERSE 2026</span><span>UNO SGUARDO SU CIÒ CHE VERRÀ.</span><span>EDIZIONE ITALIANA</span></div></footer>
 <script src="./supabase-config.js"></script><script src="./ghost.js"></script>
+<script src="./ui.js?v=20261218-1"></script>
 </body></html>

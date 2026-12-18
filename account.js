@@ -22,9 +22,10 @@
   const safeURL=v=>{try{const raw=String(v||'').trim();if(!raw||raw==='#')return '';const u=new URL(raw,location.href);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch(_){return '';}};
   function mount(){
     const header=$('.site-header');
-    if(header && !$('#account-open')){
+    if(header && !$('#account-open') && !header.querySelector('.community-header-actions,.hub-header-actions')){
       const b=document.createElement('button'); b.id='account-open'; b.className='search-open account-open'; b.type='button'; b.setAttribute('aria-controls','account-dialog'); b.setAttribute('aria-haspopup','dialog'); b.setAttribute('aria-label','Accedi'); b.title='Accedi'; b.textContent='ACCEDI ↗';
-      header.appendChild(b);
+      const nav=header.querySelector('.main-nav');
+      if(document.body.classList.contains('magazine-home')&&nav)header.insertBefore(b,nav);else header.appendChild(b);
     }
     if(!$('#account-dialog')){
       const d=document.createElement('dialog'); d.id='account-dialog'; d.className='search-dialog account-dialog'; d.setAttribute('aria-labelledby','account-heading'); d.setAttribute('aria-describedby','account-status');
