@@ -140,3 +140,16 @@
     font-size: clamp(38px, 10.2vw, 48px);
   }
 }
+/* A clear selected state is essential: red identifies the active filter only. */
+#filters .filter-chip,.community-page .community-filter {
+  background: transparent; color: var(--ink); border-color: var(--line);
+}
+#filters .filter-chip:hover,.community-page .community-filter:hover {
+  background: var(--red-soft); color: var(--red); border-color: var(--red);
+}
+#filters .filter-chip.active,#filters .filter-chip[aria-pressed="true"],.community-page .community-filter.is-active {
+  background: var(--red); color: #fff; border-color: var(--red);
+}
+@media (max-width: 480px) {
+  .site-header .brand .brand-name { font-size: 12px; }
+}
