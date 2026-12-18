@@ -1,16 +1,16 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_api_retry_after": "2026-12-18T19:30:26.688953+00:00",
+  "editorial_api_retry_after": "2026-12-19T04:08:52.975294+00:00",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-18T16:26:07.013291+00:00",
+  "updated_at": "2026-12-18T22:08:55.196633+00:00",
   "feeds_ok": 5,
   "feeds_total": 5,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 15,
+      "articles": 17,
       "error": ""
     },
     {
@@ -28,22 +28,166 @@
     {
       "source": "exibart.com",
       "ok": true,
-      "articles": 7,
+      "articles": 10,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
-      "articles": 13,
+      "articles": 18,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 45
+    "verified_count": 61
   },
   "articles": [
+    {
+      "id": "https://www.exibart.com/arte-contemporanea/una-mappa-luminosa-per-lantica-neapolis-gianluigi-maria-masucci-nella-basilica-di-san-paolo-maggiore/",
+      "title": "Una mappa luminosa per l’antica Neapolis: Gianluigi Maria Masucci nella Basilica di San Paolo Maggiore",
+      "excerpt": "Nel centro storico di Napoli , la Basilica di San Paolo Maggiore ospiterà lunedì 21 dicembre la giornata conclusiva del secondo anno di Luminetica P-E-A-C-E , il progetto transdisciplinare ideato e coordinato dall’artista Gianluigi Maria Masucci nato dall’incontro tra ricerca artistica e rigenerazione urbana. Un percorso che nel tempo ha coinvolto cittadini, artisti, architetti e istituzioni in una riflessione sulla possibilità di restituire agli edifici storici una funzione attiva nella vita delle comunità. Il progetto prende le mosse da una questione che riguarda in particolare i centri storici: come sottrarre i luoghi del patrimonio culturale alla progressiva trasformazione in spazi destinati prevalentemente alla fruizione turistica? Nel caso di Napoli, la risposta di Luminetica P-E-A-C-E passa attraverso il recupero della vocazione originaria delle chiese come luoghi di incontro e costruzione di relazioni. Il nome del progetto è un acronimo che riunisce cinque ambiti di ricerca – Parola, Ecologia, Arte, Comunità ed Esistenza – e prende forma attraverso un lavoro continuativo, che affianca alla produzione artistica momenti di confronto, laboratori, pratiche di ascolto e occasioni di incontro. Alla base c’è la convinzione che la valorizzazione di un luogo non possa esaurirsi nella sua conservazione o nella sua fruizione turistica, ma debba considerare anche le relazioni che si costruiscono al suo interno. I Tavola Rotonda Luminetica. 6.12.2016. Basilica di San Paolo Maggiore, Napoli. Ph A. Miorin Luminetica P-E-A-C-E Luminetica si fonda sull’incontro di tre ambiti di ricerca. Il primo riguarda l’urbanistica ecologica e la rigenerazione degli ambienti di vita, sviluppato da Massimo Pica Ciamarra , architetto e direttore della rivista Le Carré Bleu . «Civilizzare l’urbano supera la logica dei singoli contenitori per rigenerare veri ambienti di vita fondati sull’Ecosintonia. Nel patrimonio UNESCO di Napoli il percorso di Luminetica P-E-A-C-E indica una direzione concreta: trasformare i siti storici da beni di consumo statici a centri viventi di sovranità sociale e benessere ontologico, ripristinando la dignità dell’incontro umano». I Tavola Rotonda Luminetica. 6.",
+      "author": "redazione",
+      "category": "Architecture",
+      "source": "exibart.com",
+      "date": "2026-12-18T21:00:06+00:00",
+      "url": "https://www.exibart.com/arte-contemporanea/una-mappa-luminosa-per-lantica-neapolis-gianluigi-maria-masucci-nella-basilica-di-san-paolo-maggiore/",
+      "image": "https://www.exibart.com/repository/media/2026/12/I-Tavola-Rotonda-Luminetica.-6.12.2016.Basilica-di-San-Paolo-Maggiore-Napoli.ph-A.-Miorin.2-1024x832.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 832,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.exibart.com/arte-contemporanea/a-trieste-ha-aperto-uno-spazio-espositivo-permanente-dedicato-a-gillo-dorfles/",
+      "title": "A Trieste ha aperto uno spazio espositivo permanente dedicato a Gillo Dorfles",
+      "excerpt": "A otto anni dalla sua scomparsa, Trieste dedica uno spazio espositivo permanente a uno dei suoi cittadini più illustri, Gillo Dorfles . Inaugurata negli spazi in via Luigi Ricci 1 e incentrata sulla sua produzione artistica, la mostra L’orecchio di Dio. Lo sguardo di Gillo riunisce quaranta opere tra dipinti, grafiche e sculture in ceramica, documentando una ricerca che dagli anni Trenta si è protratta fino ai Duemila. Promossa dall’ Associazione Gillo Dorfles , con il contributo delle Fondazioni Casali e della Fondazione CRTrieste, l’iniziativa nasce con l’intento di approfondire un aspetto meno conosciuto dell’attività di uno dei maggiori intellettuali italiani del Novecento, ricordato soprattutto per il suo contributo alla critica d’arte e all’estetica. L’orecchio di Dio, la mostra permanente di Gillo Dorfles a Trieste Il titolo dell’esposizione rimanda a una poesia inedita composta da Dorfles nel 1935 e a un omonimo acrilico su tela del 1996, l’opera di maggiori dimensioni presente nel nuovo spazio. A distanza di oltre sessant’anni, la stessa suggestione trova dunque espressione attraverso due linguaggi differenti, testimoniando la continuità di un immaginario che ha attraversato la produzione letteraria e artistica dell’autore. Il percorso permette di ripercorrere l’evoluzione del suo linguaggio figurativo, caratterizzato dalla ricorrenza di forme biomorfe, presenze fantastiche, elementi geometrici e riferimenti alla dimensione simbolica e spirituale. Una ricerca maturata anche attraverso l’interesse per l’antroposofia di Rudolf Steiner e la conoscenza della cultura mitteleuropea. Presentata da Marianna Accerboni, Giuliana Carbi e Lorenzo Michelli , la mostra segna il ritorno delle opere di Dorfles nella città che aveva ospitato una sua esposizione nel 2019. Il nuovo spazio sarà visitabile su appuntamento, scrivendo all’indirizzo prenotazioni.dorfles@gmail.com, e in occasione di aperture straordinarie. Gillo Dorfles, tra pratica artistica e riflessione teorica Nato a Trieste nel 1910, quando la città apparteneva ancora all’Impero austro-ungarico, Dorfles si laureò in Medicina, specializzandosi in Psichiatria, coltivando parallelamente gli studi filosofici e",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-18T19:00:23+00:00",
+      "url": "https://www.exibart.com/arte-contemporanea/a-trieste-ha-aperto-uno-spazio-espositivo-permanente-dedicato-a-gillo-dorfles/",
+      "image": "https://www.exibart.com/repository/media/2026/12/gillo-dorfles1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 3007,
+      "image_height": 1903,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.exibart.com/mostre/mad-world-luniverso-pittorico-di-gianfranco-asveri-alla-simonbart-gallery/",
+      "title": "Mad World: l’universo pittorico di Gianfranco Asveri alla SimonBart Gallery",
+      "excerpt": "A dare il nome alla mostra di Gianfranco Asveri è l’omonima canzone dei Tears for Fears , che mette in scena lo smarrimento di chi, osservando la realtà di ogni giorno, ne avverte di colpo l’assurdità. Con uno sguardo altrettanto critico Asveri affronta un presente dominato da immagini digitali rapide e smaterializzate, contrapponendo all’accelerazione odierna la continuità dei temi e la concretezza del gesto pittorico. Il percorso espositivo in galleria ci introduce nell’universo artistico di Asveri, che si presenta come un archivio stratificato di esperienze e memorie personali, attraversando un arco temporale che va dai primi anni Duemila fino alle opere più recenti. In questo contesto, emerge un interessante dialogo tra la sua ricerca artistica e l’Art Brut di Jean Dubuffet, un legame che va oltre le affinità formali e si radica soprattutto in una concezione della pittura come necessità espressiva. Asveri guarda con particolare interesse alla spontaneità del disegno infantile e alla libertà con cui i bambini inventano le proprie forme. Questa libertà si traduce nella sua pittura attraverso un segno energico e un uso intenso del colore, dando vita a figure che sembrano sottrarsi alle regole della proporzione e della prospettiva. A prevalere è una dimensione espressiva immediata, in cui l’immagine non cerca di riprodurre fedelmente la realtà, ma diventa uno strumento attraverso cui restituire l’Io interiore dell’artista. Veduta di allestimento della mostra Mad World di Gianfranco Asveri, SimonBart Gallery, Bologna, 2026. Foto di Massimo Gennari. Courtesy of SimonBart Gallery. «Mi stupisco anche io di ciò che emerge dai miei lavori», racconta Asveri, lasciando intuire una pratica artistica caratterizzata dalla scoperta continua, nella quale ricordi ed esperienze personali affiorano spontaneamente durante il processo creativo. La pittura assume così una dimensione quasi autobiografica, senza tuttavia tradursi in un racconto lineare della propria vita. La mostra ripercorre i temi che attraversano con continuità la ricerca artistica di Asveri: figure antropomorfe, animali e paesaggi quotidiani riaffiorano di opera in opera, indagati nel tempo fino a coglierne l’es",
+      "author": "Linda Simoncini",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-18T18:44:20+00:00",
+      "url": "https://www.exibart.com/mostre/mad-world-luniverso-pittorico-di-gianfranco-asveri-alla-simonbart-gallery/",
+      "image": "https://www.exibart.com/repository/media/2026/12/Gianfranco-Asveri_-1024x683.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 683,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.vogue.it/moda/article/mercatini-vintage-italia-shopping-guida-agenda",
+      "title": "Tutti i mercatini vintage da non perdere per trovare i regali di Natale perfetti",
+      "excerpt": "Tra i mercatini vintage ce ne sono alcuni che sono davvero imperdibili. Questa domenica spazio ai brand indie a Milano da C-Market e da Buona Domenica Market di Combo",
+      "author": "Elisa Pervinca Bellini",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-18T18:07:20+00:00",
+      "url": "https://www.vogue.it/moda/article/mercatini-vintage-italia-shopping-guida-agenda",
+      "image": "https://compass-media.vogue.it/photos/6762e01066e2fe4e417e5630/16:9/w_1280,c_limit/mercatini%20vintage.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.vogue.it/article/libri-beauty-cosmesi-profumi-benessere-regali-di-natale-2026",
+      "title": "Libri beauty da regalare a Natale: 10 titoli dedicati alla bellezza per chi ama skincare e profumi",
+      "excerpt": "Dai profumi alla skincare fino al legame tra corpo e moda, queste pagine racchiudono tutto quello che vorresti sapere sulla bellezza. E sono il regalo perfetto per l'amica con cui condividi questa passione",
+      "author": "Beatrice Zocchi",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-18T17:47:13+00:00",
+      "url": "https://www.vogue.it/article/libri-beauty-cosmesi-profumi-benessere-regali-di-natale-2026",
+      "image": "https://compass-media.vogue.it/photos/6b2570176e4946fc6ce29566/16:9/w_1280,c_limit/GettyImages-1427957741.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.vogue.it/article/regali-natale-dyson-2026-offerte-airwrap-supersonic",
+      "title": "Regali di Natale Dyson 2026: Airwrap e Supersonic, i due beauty tool più desiderati da regalare (o regalarsi), sono ora in offerta",
+      "excerpt": "Nella sofisticata combinazione cromatica Copper Plum, due dei beauty tool più desiderati di Dyson diventano il regalo di Natale perfetto per chi ama prendersi cura dei propri capelli. E ora si possono acquistare in offerta.",
+      "author": "Selene Oliva",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-18T17:16:11+00:00",
+      "url": "https://www.vogue.it/article/regali-natale-dyson-2026-offerte-airwrap-supersonic",
+      "image": "https://compass-media.vogue.it/photos/6b2565665882392cd0664a02/16:9/w_1280,c_limit/Aje%20bks%20S27%20013.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.vogue.it/article/migliori-sportive-italiane-2026",
+      "title": "Migliori Sportive Italiane del 2026: le 30 atlete che tra ori olimpici, record e imprese storiche sono diventate leggenda",
+      "excerpt": "Dallo sci al biathlon, dal pattinaggio di velocità all'atletica, dal nuoto ai tuffi fino alla ginnastica ritmica: ecco le 30 Migliori Sportive Italiane del 2026",
+      "author": "Giacomo Aricò",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-18T17:10:06+00:00",
+      "url": "https://www.vogue.it/article/migliori-sportive-italiane-2026",
+      "image": "https://compass-media.vogue.it/photos/6b2568085e99c6f6242083da/16:9/w_1280,c_limit/Migliori%20sportive%20italiane%202026.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.vogue.it/article/cardigan-over-con-cinturina-e-jeans-dark-blue-sbiaditi-look",
+      "title": "Cardigan over con cinturina e jeans dark blue sbiaditi, lo chic definitivo del look soft tailoring",
+      "excerpt": "L'attrice ha reso ultra chic un cardigan tortora oversize con cintura a segnare il punto vita abbinato a un paio di jeans dal lavaggio scuro ma dal finish delavé",
+      "author": "Emily Tannenbaum",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-18T16:21:32+00:00",
+      "url": "https://www.vogue.it/article/cardigan-over-con-cinturina-e-jeans-dark-blue-sbiaditi-look",
+      "image": "https://compass-media.vogue.it/photos/6b24f7ef3551245fe6e91d8c/16:9/w_1280,c_limit/2307533728",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.finestresullarte.info/focus/iva-al-5-per-cento-un-anno-dopo-cosa-si-e-detto-al-convegno-arte-e-fisco",
+      "title": "IVA al 5% sull'arte, un anno dopo: cosa si è detto al covegno Arte & Fisco",
+      "excerpt": "A più di un anno dall’introduzione dell’aliquota ridotta, i primi dati indicano una crescita degli incassi e delle importazioni. Ma al convegno “Arte & Fisco”, tenutosi martedì 15 dicembre alla Fondazione Luigi Rovati di Milano, sono emersi anche i nodi ancora da sciogliere: dalla definizione di collezionista alla circolazione internazionale delle opere. Ecco cosa è stato detto.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T16:06:42+00:00",
+      "url": "https://www.finestresullarte.info/focus/iva-al-5-per-cento-un-anno-dopo-cosa-si-e-detto-al-convegno-arte-e-fisco",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/3798/arte-e-fisco-2-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1440,
+      "image_height": 739,
+      "image_format": "jpeg"
+    },
     {
       "id": "https://www.vogue.it/article/pantaloni-a-quadri-modelli-tendenza-autunno-inverno",
       "title": "I pantaloni a quadri sono la tendenza 2026 che rivisita lo stile British chic",
@@ -76,6 +220,102 @@
       "language": "it",
       "image_width": 1024,
       "image_height": 768,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/attualita/francesco-spano-cultura-e-arte-crescono-se-si-fa-sistema",
+      "title": "Francesco Spano: la cultura e l'arte crescono se si fa sistema",
+      "excerpt": "Per Francesco Spano, direttore di Federculture, la riduzione dell’IVA è il risultato di un impegno condiviso tra istituzioni, associazioni e professionisti. Ma la crescita del sistema culturale richiede nuove alleanze e competenze, nel segno dell’articolo 9 della Costituzione.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T15:57:23+00:00",
+      "url": "https://www.finestresullarte.info/attualita/francesco-spano-cultura-e-arte-crescono-se-si-fa-sistema",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2024/2665/uffizi-sera-1-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1200,
+      "image_height": 614,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/mercato/antiquariato-in-crisi-e-opere-bloccate-sfide-mercato-italiano",
+      "title": "Antiquariato in crisi e opere bloccate: le sfide del mercato italiano",
+      "excerpt": "In quindici anni gli antiquari sono passati da oltre 2.200 a circa 650-700. Alvise Di Canossa, vicepresidente del Gruppo Apollo, ripercorre il lavoro delle associazioni per rendere più competitivo il mercato e indica i problemi ancora aperti: esportazioni, norme europee e opere custodite nei caveau stranieri.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T15:55:59+00:00",
+      "url": "https://www.finestresullarte.info/mercato/antiquariato-in-crisi-e-opere-bloccate-sfide-mercato-italiano",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2025/fn/modenantiquaria-verdini-antiques.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1500,
+      "image_height": 1000,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/mercato/chi-e-davvero-collezionista-d-arte-il-vuoto-normativo-che-lascia-spazio-ai-giudici",
+      "title": "Chi è davvero un collezionista d'arte? Il vuoto normativo che lascia spazio ai giudici",
+      "excerpt": "La legge non definisce con chiarezza il confine tra collezionista privato, speculatore occasionale e mercante d’arte. Il magistrato Cosimo Maria Ferri richiama il legislatore alle proprie responsabilità e indica nella formazione dei giudici un altro passaggio necessario.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T15:54:31+00:00",
+      "url": "https://www.finestresullarte.info/mercato/chi-e-davvero-collezionista-d-arte-il-vuoto-normativo-che-lascia-spazio-ai-giudici",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/christies-asta-f-2-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1800,
+      "image_height": 924,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/mercato/iva-a-5-per-cento-necessaria-ma-non-basta-franco-broccardi-su-futuro-mercato-arte",
+      "title": "“L’IVA al 5% era necessaria, ma non basta”: Franco Broccardi sul futuro del mercato italiano dell'arte",
+      "excerpt": "La riduzione dell’aliquota IVA sulle opere d’arte, al 5%, può favorire il mercato, ma non risolve da sola i problemi del sistema. L’economista della cultura Franco Broccardi invita a leggere con cautela i dati e propone nuovi strumenti per sostenere produzione, collezionismo e vendite tra privati.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T15:53:07+00:00",
+      "url": "https://www.finestresullarte.info/mercato/iva-a-5-per-cento-necessaria-ma-non-basta-franco-broccardi-su-futuro-mercato-arte",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2025/fn/artefiera-2025-1-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 2000,
+      "image_height": 1333,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/mercato/iva-5-per-cento-su-opere-d-arte-quando-conviene-e-come-si-applica",
+      "title": "IVA al 5% sulle opere d'arte: quando conviene e come si applica",
+      "excerpt": "Dalla riforma europea del 2022 al decreto italiano del 2025, come funziona la nuova aliquota dell’IVA al 5% sulle opere d’arte, che rapporto ha con il regime del margine e quali sono i criteri per distinguere collezionisti, speculatori e mercanti.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T15:51:46+00:00",
+      "url": "https://www.finestresullarte.info/mercato/iva-5-per-cento-su-opere-d-arte-quando-conviene-e-come-si-applica",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/amart-2025-stand-phidias-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1800,
+      "image_height": 924,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/archeologia/pompei-apre-cantieri-restauro-insula-occidentalis-visite-guidate-gratuite",
+      "title": "Pompei apre i cantieri dell’Insula Occidentalis: visite guidate gratuite tra le domus fino a gennaio 2027",
+      "excerpt": "Dal 22 dicembre 2026 il Parco Archeologico di Pompei offre l’opportunità di entrare nei cantieri di restauro dell’Insula Occidentalis, per scoprire da vicino gli interventi di conservazione in uno dei complessi residenziali più spettacolari dell’antica città.",
+      "author": "Redazione",
+      "category": "Architecture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T15:38:27+00:00",
+      "url": "https://www.finestresullarte.info/archeologia/pompei-apre-cantieri-restauro-insula-occidentalis-visite-guidate-gratuite",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/pompei-cantieri-insula-occidentalis-3.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1200,
+      "image_height": 801,
       "image_format": "jpeg"
     },
     {
@@ -175,6 +415,22 @@
       "image_format": "webp"
     },
     {
+      "id": "https://www.finestresullarte.info/attualita/mazzo-colleoni-torna-in-accademia-carrara-con-quattro-nuovi-arcani-firmati-alessandro-pessoli",
+      "title": "Bergamo, il Mazzo Colleoni torna in Accademia Carrara con quattro nuovi arcani firmati Alessandro Pessoli",
+      "excerpt": "Dopo la mostra alla Morgan Library & Museum di New York, i Tarocchi tornano nel percorso permanente di Accademia Carrara con un nuovo allestimento e quattro carte commissionate all’artista contemporaneo Alessandro Pessoli.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T14:35:14+00:00",
+      "url": "https://www.finestresullarte.info/attualita/mazzo-colleoni-torna-in-accademia-carrara-con-quattro-nuovi-arcani-firmati-alessandro-pessoli",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/tarocchi-alessandro-pessoli-cover.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1200,
+      "image_height": 616,
+      "image_format": "jpeg"
+    },
+    {
       "id": "https://www.vogue.it/article/accessori-moda-tendenza-inverno-2026-2027-look-feste",
       "title": "Accessori moda inverno 2026 2027: 7 tendenze per personalizzare i look delle feste",
       "excerpt": "Dalle spille maxi ai calzini rossi: 7 accessori moda di tendenza dell'inverno 2026 2027 e i consigli di styling per personalizzare i look di Natale e Capodanno",
@@ -252,7 +508,10 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-18T22:08:52.975294+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-19T04:08:52.975294+00:00"
     },
     {
       "id": "https://www.exibart.com/arti-performative/arte-fiera-e-fondazione-furla-celebrano-la-ricerca-di-lygia-clark-per-la-performance/",
@@ -284,7 +543,11 @@
       "language": "it",
       "image_width": 1600,
       "image_height": 822,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_summary": "Il dibattito sull’uso dell’intelligenza artificiale nei musei è stato riacceso da un articolo di Alessandra Quarto, direttrice del Museo Poldi Pezzoli di Milano, pubblicato su Finestre sull’Arte. Quarto parte da un’affermazione provocatoria – “L’intelligenza artificiale può leggere un quadro, ma non può insegnarci a guardarlo” – per sottolineare la diffidenza tradizionale verso le tecnologie che promettono risposte oggettive. Il testo si colloca in un contesto in cui il 94 % dei musei italiani sta sperimentando strumenti basati su IA, ma la direttrice mette in guardia sul rischio di delegare l’interpretazione a macchine, evidenziando una tensione tra innovazione e la conservazione di un’esperienza contemplativa dell’arte. Il suo intervento, inserito in una risposta di Claudio Tongiorgi, richiama l’attenzione sulla dimensione politica di chi controlla gli algoritmi che producono e trasmettono conoscenza culturale.\n\nTongiorgi osserva che le chat generative stanno già dimostrando capacità teoriche complesse e una forma di creatività che, sebbene non identica a quella umana, mette in discussione la certezza che solo l’uomo possa “pensare” l’opera. Evidenzia che gli errori delle IA – spesso banali o falsi – sono più un problema quantitativo, legato alla mole di dati, che qualitativo. Cita esempi di valutazioni sull’opera “Sansone e Dalila” della National Gallery, dove una risposta del 2021 risulta più perentoria e inaffidabile rispetto a una successiva, a dimostrazione dei rapidi miglioramenti mensili dei modelli. Questo scenario crea una nuova pressione sui ricercatori di storia dell’arte, che temono di vedere il loro lavoro accelerato o sostituito da algoritmi in grado di produrre testi più rapidamente e, potenzialmente, altrettanto accurati.\n\n**Le prime sperimentazioni di guide robotiche nei luoghi della cultura mostrano già come l’IA possa intervenire direttamente nell’esperienza museale, trasformando il ruolo tradizionale del curatore.**\n\nIl testo conclude sottolineando che la questione non è più se la macchina possa insegnare a guardare un quadro, ma se la società voglia affidare a essa quel compito. Quarto avverte che la delega dell’interpretazione a un’intelligenza artificiale rappresenterebbe un “fallimento” anche quando le informazioni sono corrette, perché il modo in cui i musei utilizzeranno questi strumenti definirà il futuro del rapporto tra sapere, cittadinanza e democrazia. L’autrice richiama l’attenzione sul fatto che pochi attori del mondo culturale italiano hanno discusso apertamente della proprietà dei dati digitalizzati né dei rischi legati al loro utilizzo da parte di grandi conglomerati tecnologici, lasciando aperta la domanda su chi, in pratica, siede nella “stanza dei bottoni” che controlla il futuro della conoscenza museale.",
+      "editorial_level": "standard",
+      "editorial_word_count": 396,
+      "editorial_status": "ready"
     },
     {
       "id": "https://www.finestresullarte.info/archeologia/salerno-valle-del-sarno-riaffiora-necropoli-di-63-tombe-risalenti-all-eta-del-ferro",
@@ -368,7 +631,10 @@
       "language": "it",
       "image_width": 1200,
       "image_height": 616,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-18T22:08:29.607958+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-19T04:08:29.607958+00:00"
     },
     {
       "id": "https://www.vogue.it/article/its-a-medical-affair-consulenze-boutique",
@@ -455,7 +721,10 @@
       "language": "it",
       "image_width": 2048,
       "image_height": 1365,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-18T22:05:32.005398+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-19T04:05:32.005398+00:00"
     },
     {
       "id": "https://www.vogue.it/article/prada-collezione-holiday-2026-idee-styling",
@@ -503,7 +772,10 @@
       "language": "it",
       "image_width": 2343,
       "image_height": 1589,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-18T22:02:08.603408+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-19T04:02:08.603408+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/musei/reggia-di-caserta-raccolta-fondi-per-restaurare-orologi-storici-a-gabbietta-con-uccellino",
@@ -665,7 +937,10 @@
       "language": "it",
       "image_width": 5685,
       "image_height": 7007,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-18T22:00:21.243929+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-19T04:00:21.243929+00:00"
     },
     {
       "id": "https://www.vogue.it/article/migliori-profumi-firmati-2026",
@@ -825,7 +1100,12 @@
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wWUVjenNkWkVvSGhkRHJKRVJ4Zlp1QW8wRGZOTjRPMlphVF82WHNua20td3FfVm9pRm5NLURkQkd1dkp5cWV5QmJJak1TNlVp?oc=5",
       "image": "",
       "image_verified": false,
-      "language": "it"
+      "language": "it",
+      "image_attempted_at": "2026-12-18T21:58:43.193252+00:00",
+      "image_retry_after": "2026-12-19T09:58:43.193252+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
     },
     {
       "id": "https://www.finestresullarte.info/arte-moderna/roy-lichtenstein-non-riusci-a-completare-questo-murale-lo-hanno-finito-500-persone",
@@ -900,8 +1180,8 @@
       "editorial_word_count": 392,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-17T22:04:47.766679+00:00",
-      "image_retry_after": "2026-12-18T10:04:47.766679+00:00",
+      "image_attempted_at": "2026-12-18T21:58:43.193252+00:00",
+      "image_retry_after": "2026-12-19T09:58:43.193252+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
