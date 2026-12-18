@@ -84,15 +84,23 @@ document.dispatchEvent(new Event('atelier:article-rendered'));
 async function init(){
 const id=new URLSearchParams(location.search).get('id');
 if(!id){fail('Apri un articolo dalla homepage o dalla ricerca.');return;}
-try{const r=await fetch('./data/articles.json',{cache:'no-store'});if(!r.ok)throw new Error('Archivio momentaneamente non raggiungibile.');const data=await r.json();if(data.archive_status!=='active')throw new Error('L’archivio editoriale è temporaneamente non disponibile.');const a=(data.articles||[]).find(item=>(item.id||item.url)===id);if(!a)throw new Error('Questo contenuto potrebbe essere stato rimosso o aggiornato.');if(!isPublishableArticle(a))throw new Error('Testo non pubblicato: non ha superato i controlli editoriali ATELIER.');render(a);}
+try{const r=await fetch('./data/articles.json',{cache:'no-store'});if(!r.ok)throw new Error('Archivio momentaneamente non raggiungibile.');const data=await r.json();if(data.archive_status!=='active')throw new Error('L’archivio editoriale è temporaneamente non disponibile.');const a=(data.articles||[]).find(item=>(item.id||item.url)===id);if(!a)throw new Error('Questo contenuto potrebbe essere stato rimosso o aggiornato.');if(!isPublishableArticle(a))throw new Error('Testo non pubblicato: non ha superato i controlli editoriali ATELIER.');render(a);renderRelated(a,data.articles||[]);}
 catch(e){fail(e.message||'Errore durante il caricamento.');}
+}
+function renderRelated(current,items){
+  const valid=items.filter(item=>item&&item!==current&&isPublishableArticle(item)&&(item.id||item.url));
+  const related=valid.sort((a,b)=>(Number(b.category===current.category)-Number(a.category===current.category))||((Date.parse(b.date)||0)-(Date.parse(a.date)||0))).slice(0,3);
+  if(!related.length)return;
+  const section=document.createElement('section');section.className='related-stories';section.setAttribute('aria-labelledby','related-heading');
+  section.innerHTML='<h2 id="related-heading">Continua a leggere.</h2><div class="related-list">'+related.map(item=>'<a href="./article.html?id='+encodeURIComponent(item.id||item.url)+'"><small>'+esc(cat(item.category))+' · '+esc(date(item.date))+'</small>'+esc(item.title||'Senza titolo')+'</a>').join('')+'</div>';
+  content.appendChild(section);
 }
 function returnToArticleOrigin(){
   let origin='';
-  try{origin=sessionStorage.getItem('atelier-article-origin')||'';}catch(_){}
+  try{origin=sessionStorage.getItem('atelier-article-origin')||'';sessionStorage.setItem('atelier-restore-reading','1');}catch(_){}
   const previous=document.referrer;
   if(previous){try{const ref=new URL(previous);if(ref.origin===location.origin&&history.length>1){history.back();return;}}catch(_){}}
-  if(origin&&origin.startsWith('/')){try{const target=new URL(origin,location.origin);if(target.origin===location.origin){if(!target.hash)target.hash='latest';location.href=target.href;return;}}catch(_){}}
+  if(origin&&origin.startsWith('/')){try{const target=new URL(origin,location.origin);if(target.origin===location.origin){location.href=target.href;return;}}catch(_){}}
   location.href='./#latest';
 }
 document.addEventListener('click',event=>{if(event.target.closest?.('#article-inline-back,#article-back'))returnToArticleOrigin();});

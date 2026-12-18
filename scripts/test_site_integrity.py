@@ -134,6 +134,8 @@ EXPECTED_MIGRATIONS = {
     "20261116223138_ghost_global_concurrency_slots.sql",
     "20261116223546_ghost_quota_rpc_service_role_only.sql",
     "20261117125404_redact_emails_in_public_profiles.sql",
+    "20261116225052_index_ghost_active_requests_user_id.sql",
+    "20261124194954_restrict_admin_to_owner_account.sql",
 }
 
 
