@@ -265,3 +265,32 @@
 }
 @media(prefers-reduced-motion:reduce){.edition-image img{transition:none;}}
 .profile-page #profile-action-status:not(:empty) {padding:12px 0;margin:16px 0;font:500 14px/1.5 var(--body);border-top:1px solid var(--line);}
+
+/* The actual Syne 800 glyphs are much wider than the fallback font.
+   Reserve a dedicated masthead row and size the display by its real width. */
+.magazine-home .edition-masthead { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28%);align-items:end;gap:clamp(20px,3vw,48px); }
+.edition-wordmark h1 {font-size:clamp(42px,8.25vw,120px);line-height:.86;white-space:nowrap;letter-spacing:-.085em;}
+.edition-wordmark p {margin-top:0;}
+.edition-intro {max-width:none;}
+.edition-intro p {font:700 clamp(18px,1.8vw,25px)/1.2 var(--body);letter-spacing:-.04em;}
+.edition-lead {align-items:start;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);}
+.edition-lead-copy h2 {font:700 clamp(30px,3.55vw,52px)/1.07 var(--body);letter-spacing:-.045em;overflow-wrap:break-word;text-wrap:pretty;}
+.edition-lead-summary {font-size:16px;line-height:1.55;}
+#story-grid .story-card h3 {font:700 clamp(21px,2.1vw,30px)/1.17 var(--body);letter-spacing:-.035em;overflow-wrap:break-word;}
+.article-page .article-page-content .detail-title {font:700 clamp(34px,5vw,68px)/1.07 var(--body);letter-spacing:-.055em;overflow-wrap:break-word;}
+.related-list a {font-family:var(--body);line-height:1.25;}
+@media(max-width:900px){
+ .edition-wordmark h1 {font-size:clamp(42px,8.1vw,80px);}
+ .magazine-home .edition-masthead {grid-template-columns:minmax(0,1fr) minmax(0,28%);}
+ .edition-lead-copy h2{font-size:clamp(27px,4vw,36px);}
+ .edition-lead-summary {font-size:14px;}
+}
+@media(max-width:600px){
+ .magazine-home .edition-masthead {display:block;}
+ .edition-wordmark h1 {font-size:clamp(35px,12.7vw,72px);line-height:.9;}
+ .edition-intro p {font-size:17px;}
+ .edition-lead {grid-template-columns:1fr;gap:18px;}
+ .edition-lead-copy h2 {font-size:clamp(29px,8vw,40px);}
+ #story-grid .story-card h3 {font-size:25px;}
+ #story-grid.is-list-view .story-card h3 {font-size:19px;}
+}

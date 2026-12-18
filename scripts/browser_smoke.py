@@ -171,6 +171,13 @@ def run():
             expect(page.locator("#edition-lead")).to_be_visible()
             expect(page.locator("#edition-lead h2")).to_have_text(ARTICLES[0]["title"])
             expect(page.locator("#edition-fallback")).to_be_hidden()
+            assert page.evaluate("""() => {
+              const range=document.createRange(), title=document.querySelector('.edition-wordmark h1'), intro=document.querySelector('.edition-intro');
+              range.selectNodeContents(title);
+              const text=range.getBoundingClientRect(), box=title.getBoundingClientRect(), aside=intro.getBoundingClientRect();
+              const overlaps=text.right>aside.left+1 && text.bottom>aside.top+1 && text.top<aside.bottom-1;
+              return text.right<=box.right+1 && !overlaps;
+            }"""), f"Testata sovrapposta a {width}px"
             page.locator('[data-view="list"]').click()
             expect(page.locator("#story-grid")).to_have_class("story-grid is-compact-selection is-list-view")
             page.reload(wait_until="networkidle")
