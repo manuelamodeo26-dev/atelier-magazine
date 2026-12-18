@@ -91,7 +91,7 @@ def validate_payload(payload):
             errors.append(label + "data non valida.")
         summary = article.get("editorial_summary")
         editorial_status = article.get("editorial_status", "pending")
-        if editorial_status not in ("pending", "ready", "source_unavailable", "generation_deferred"):
+        if editorial_status not in ("pending", "ready", "source_unavailable", "generation_deferred", "not_selected"):
             errors.append(label + "stato editoriale non riconosciuto.")
         if summary:
             if not is_valid_editorial_summary(summary, article.get("editorial_level")):
