@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from editorial_summary import is_valid_editorial_summary, _word_count
+from editorial_categories import CATEGORIES
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "data" / "articles.json"
@@ -70,6 +71,9 @@ def validate_payload(payload):
         for field in ("id", "title", "url", "date", "category", "source"):
             if not isinstance(article.get(field), str) or not article[field].strip():
                 errors.append(label + "campo {} mancante.".format(field))
+        category = article.get("category")
+        if isinstance(category, str) and category and category not in CATEGORIES:
+            errors.append(label + "categoria editoriale non riconosciuta.")
         url = article.get("url", "")
         parsed = urlparse(url)
         if parsed.scheme not in ("http", "https") or not parsed.netloc:

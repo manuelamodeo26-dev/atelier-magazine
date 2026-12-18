@@ -123,6 +123,12 @@ class ArchiveValidationTests(unittest.TestCase):
         _, warnings = validate_payload(self.payload())
         self.assertTrue(any("Immagini non verificate: 1/1" in warning for warning in warnings))
 
+    def test_rejects_unknown_editorial_category(self):
+        payload = self.payload()
+        payload["articles"][0]["category"] = "Uncategorized"
+        errors, _ = validate_payload(payload)
+        self.assertTrue(any("categoria editoriale non riconosciuta" in error for error in errors))
+
     def test_rejects_duplicate_urls(self):
         payload = self.payload()
         payload['articles'].append(self.article())
