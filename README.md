@@ -16,7 +16,7 @@ Le notizie vengono raccolte da feed pubblici di editori italiani dedicati a moda
 
 Le fotografie sono quelle distribuite dalle fonti nei rispettivi feed. Quando l'indirizzo dell'immagine consente parametri di dimensione, il raccoglitore richiede una versione più grande; la resa finale dipende comunque dal file originale, dal CDN e dalle condizioni d'uso del publisher. Le immagini non vengono copiate nel repository.
 
-Fonti configurate in `scripts/fetch_news.py`: Vogue Italia, Pambianco, AD Italia, Exibart, Finestre sull'Arte, Outpump e Sneakers Magazine. Le ultime due ampliano soprattutto la copertura di sneakers, streetwear e cultura pop. Le immagini mancanti nel feed vengono cercate nei metadati Open Graph delle pagine originali, con un numero limitato di richieste. La disponibilità effettiva di ogni feed può cambiare. Un filtro editoriale esclude alcune rubriche generiche fuori tema (per esempio oroscopi e contenuti sanitari generalisti); le notizie vengono inoltre assegnate a sezioni più specifiche in base a titolo e descrizione. Questi controlli automatici aiutano la selezione, ma non sostituiscono una verifica redazionale.
+Fonti configurate in `scripts/fetch_news.py`: Vogue Italia, Pambianco, AD Italia, Exibart e Finestre sull'Arte. Le immagini mancanti nel feed vengono cercate nei metadati Open Graph delle pagine originali, con un numero limitato di richieste. La disponibilità effettiva di ogni feed può cambiare. Un filtro editoriale esclude alcune rubriche generiche fuori tema (per esempio oroscopi e contenuti sanitari generalisti); le notizie vengono inoltre assegnate a sezioni più specifiche in base a titolo e descrizione. Questi controlli automatici aiutano la selezione, ma non sostituiscono una verifica redazionale.
 
 ## Aggiornamento e pubblicazione
 
@@ -58,7 +58,7 @@ ATELIER prova prima l'API Chat Completions di Groq con `openai/gpt-oss-120b` e, 
 - Notizie standard e approfondimenti: 300–400 parole, in 4–5 paragrafi.
 - Ogni sintesi contiene una sola frase centrale in grassetto nel terzo paragrafo; i testi che non rispettano lo standard non vengono pubblicati.
 - Le sintesi vengono mostrate separatamente dalla descrizione originale dell'editore.
-- Se la fonte è troppo breve, il modello non risponde, il limite è raggiunto o il secret manca, resta visibile il testo originale: non vengono inventati contenuti.
+- Se la fonte è troppo breve, il modello non risponde, il limite è raggiunto o il secret manca, la scheda non supera il filtro editoriale pubblico: il testo originale non sostituisce la sintesi.
 - Vengono elaborate al massimo dodici schede per esecuzione, dando priorità alle notizie nuove e poi recuperando gradualmente l'archivio. Se i limiti di entrambi i modelli sono raggiunti, il processo sospende le richieste AI per quella esecuzione.
 - Le sintesi sono conservate in `data/articles.json`; il testo integrale della pagina sorgente non viene salvato.
 
@@ -69,7 +69,7 @@ ATELIER prova prima l'API Chat Completions di Groq con `openai/gpt-oss-120b` e, 
 3. Aggiungi `GROQ_API_KEY` e/o `GEMINI_API_KEY` con i rispettivi valori.
 4. Salva. Le chiavi vengono lette soltanto da GitHub Actions e non vengono inserite nel sito o nel repository.
 
-Senza entrambi i secret il sito e la raccolta RSS continuano a funzionare normalmente, ma le sintesi editoriali AI non vengono generate. Verifica quote e condizioni dei piani gratuiti nelle dashboard dei provider. Non inserire mai le chiavi in un file del progetto o in una chat.
+Se nessuno dei due secret è configurato, la raccolta RSS può continuare, ma non vengono generate nuove sintesi editoriali AI; le schede non conformi rimangono escluse dalla pubblicazione. Verifica quote e condizioni dei piani gratuiti nelle dashboard dei provider. Non inserire mai le chiavi in un file del progetto o in una chat.
 
 ## Funzioni
 
