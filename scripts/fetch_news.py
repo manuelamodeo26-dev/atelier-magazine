@@ -70,6 +70,17 @@ def is_relevant(article):
 
 
 
+def editorial_priority(article):
+    """Prefer substantive industry and cultural reporting to shopping advice."""
+    title = str(article.get("title") or "")
+    score = 0
+    if re.search(r"\b(?:mostr[ae]|muse[oi]|restauro|sfilat[ae]|fatturat[oi]|acquisizion[ei]|architettur\w*|designer|direzione creativa|retrospettiva|innovazione)\b", title, re.I):
+        score += 5
+    if re.search(r"\b(?:come abbinare|come indossare|idee outfit|modelli di tendenza|consigli|shopping)\b", title, re.I):
+        score -= 4
+    return score
+
+
 def select_summary_candidates(new_candidates, older_candidates, limit):
     """Balance fresh coverage with gradual improvement of the existing archive."""
     if limit <= 0:
@@ -776,7 +787,7 @@ def main():
             key=lambda item: item.get("date") or "9999",
             reverse=False,
         )
-        candidates = select_summary_candidates(new_candidates, older_candidates, MAX_SUMMARIES_PER_RUN)
+        candidates = sorted(new_candidates + older_candidates, key=editorial_priority, reverse=True)[:MAX_SUMMARIES_PER_RUN]
         print("Sintesi AI in coda: {} (massimo {} per esecuzione).".format(len(candidates), MAX_SUMMARIES_PER_RUN))
         for article in candidates:
             fetched_text = fetch_article_text(article.get("url", ""))
