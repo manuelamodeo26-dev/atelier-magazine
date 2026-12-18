@@ -26,8 +26,6 @@ FEEDS = [
     ("https://www.ad-italia.it/feed/rss", "Design"),
     ("https://www.exibart.com/feed/", "Art & Culture"),
     ("https://www.finestresullarte.info/finestresullarte.xml", "Art & Culture"),
-    ("https://outpump.com/feed/", "Streetwear"),
-    ("https://www.sneakersmagazine.it/feed/", "Streetwear"),
 ]
 MAX_PER_FEED = 18
 MAX_ARTICLES = 180
@@ -47,7 +45,7 @@ EXCLUDED_CONTENT = re.compile(
     r"abitudini facili|dieta|dimagr|ricett[ae]|cucin[ae]|sintomi|"
     r"farmac[io]|integrator[ei]|consigli per dormire|routine del sonno|"
     r"allerg|destinazioni esotiche|paradisi dove fuggire dal freddo|"
-    r"galateo|come posizionare i bicchieri",
+    r"galateo|come posizionare i bicchieri|mangiare cioccolato|dormire meglio|rituale viso",
     re.IGNORECASE,
 )
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
