@@ -5,6 +5,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import fetch_news
+from editorial_categories import CATEGORIES, classify_article
+from unittest.mock import patch
 from fetch_news import infer_category, is_relevant, source_category, summary_retry_due, image_backfill_due
 
 
@@ -105,6 +107,61 @@ class EditorialFilterTests(unittest.TestCase):
         for title, excerpt, current, expected in cases:
             with self.subTest(title=title):
                 self.assertEqual(infer_category(title, excerpt, current), expected)
+
+
+    def test_primary_topic_wins_over_incidental_words_and_source(self):
+        cases = [
+            ("Nike presenta una nuova sneaker in collaborazione con un artista", "Un progetto creativo e una partnership", "Fashion", "Streetwear"),
+            ("Adidas: i ricavi delle sneakers crescono", "Nuova strategia commerciale", "Streetwear", "Business"),
+            ("Prada mostra la nuova collezione di abiti", "Una partnership tra creativi", "Fashion", "Fashion"),
+            ("La nuova collezione di ceramiche", "Oggetti e materiali per la casa", "Fashion", "Design"),
+            ("Una villa progettata da un architetto", "Arredi moderni e divani", "Design", "Architecture"),
+            ("Come arredare un appartamento a Milano", "L'edificio storico ospita mobili e opere d'arte", "Architecture", "Design"),
+            ("Una mostra dedicata alla moda", "Il museo presenta gli abiti della collezione", "Fashion", "Art & Culture"),
+            ("L’AI rivoluziona la moda", "Un algoritmo crea nuovi materiali", "Fashion", "Technology"),
+            ("Come abbinare i tessuti ai materiali", "La nuova collezione propone abiti", "Fashion", "Fashion"),
+            ("Partenza per un weekend in un hotel di design", "Un soggiorno e un itinerario di viaggio", "Design", "Lifestyle"),
+            ("Il nuovo museo progettato da un architetto", "Architettura e facciata dell'edificio", "Art & Culture", "Architecture"),
+            ("Una nuova stagione", "Il brand annuncia fatturato e ricavi in crescita", "Fashion", "Business"),
+            ("Una nuova stagione", "Un articolo dedicato al nuovo museo e alla mostra", "Design", "Art & Culture"),
+            ("Fanno parte del nuovo progetto", "", "Design", "Design"),
+        ]
+        for title, excerpt, current, expected in cases:
+            with self.subTest(title=title):
+                self.assertEqual(infer_category(title, excerpt, current), expected)
+
+    def test_validated_summary_can_resolve_generic_headline(self):
+        self.assertEqual(infer_category(
+            "Il futuro prende forma", "", "Fashion",
+            summary="Il museo presenta una mostra dedicata alla fotografia contemporanea."
+        ), "Art & Culture")
+
+    def test_category_is_valid_and_repeated_words_do_not_inflate_score(self):
+        self.assertIn(infer_category("", "", "non esistente"), CATEGORIES)
+        self.assertEqual(infer_category("La nuova sfilata", "retail " * 100, "Fashion"), "Fashion")
+
+    def test_classification_uses_enriched_rss_metadata(self):
+        xml = b"""<rss><channel><item><title>Il futuro prende forma</title>
+            <link>https://www.vogue.it/notizia</link><description>Una notizia.</description>
+            <pubDate>Wed, 12 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        with patch.object(fetch_news, "fetch_page_metadata", return_value={
+            "description": "Il museo presenta una mostra di fotografia e opere d'arte.",
+            "image": "", "author": "Redazione",
+        }):
+            articles = fetch_news.parse_rss_items(xml, "Fashion", "vogue.it")
+        self.assertEqual(len(articles), 1)
+        self.assertEqual(articles[0]["category"], "Art & Culture")
+
+    def test_current_archive_reclassifies_interior_design_without_changing_content(self):
+        cases = [
+            ("Questo appartamento dal gusto retrò ci offre ottimi spunti per ristrutturare casa, valorizzando le cementine d’epoca", "Design"),
+            ("L’appartamento a Berlino di due creativi ha il fascino di uno showroom", "Design"),
+        ]
+        for title, expected in cases:
+            article = {"title": title, "source": "ad-italia.it", "category": "Architecture"}
+            before = dict(article)
+            self.assertEqual(classify_article(article), expected)
+            self.assertEqual(article, before)
 
 
 if __name__ == "__main__":
