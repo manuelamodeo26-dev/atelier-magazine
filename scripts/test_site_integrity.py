@@ -214,4 +214,3 @@ class ServiceWorkerOfflineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     main()
-    unittest.main(argv=["test_site_integrity.py"], exit=False)
