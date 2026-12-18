@@ -288,6 +288,72 @@
     searchInput.value='';
     searchResults.innerHTML='';
   });
+  // Ticker editoriale: aggiorna i temi dalle ultime pubblicazioni online e ruota una selezione casuale.
+  function initEditorialTicker(){
+    const track=$('#ticker-track');
+    if(!track)return;
+    const fallback=[
+      'HAUTE COUTURE','PRÊT-À-PORTER','STREETWEAR','SNEAKER CULTURE','RUNWAY','FASHION WEEK',
+      'TAILORING','SILHOUETTE','TEXTILE INNOVATION','MATERIALI RICICLATI','CRAFTSMANSHIP',
+      'DESIGN CONTEMPORANEO','INDUSTRIAL DESIGN','COLLECTIBLE DESIGN','FURNITURE',
+      'ARCHITETTURA','INTERIOR DESIGN','SPATIAL DESIGN','ART & CULTURE','CREATIVE DIRECTION',
+      'BRAND IDENTITY','EMERGING DESIGNERS','LUXURY BUSINESS','FASHION BUSINESS',
+      'COLLABORATIONS','VISUAL CULTURE','SOSTENIBILITÀ','CIRCULAR DESIGN','NEW MATERIALS',
+      'SCULPTURAL FORMS','OBJECT CULTURE','DIGITAL FASHION','INNOVAZIONE'
+    ];
+    const rules=[
+      [/fashion|couture|runway|collection|designer|tailor|garment|apparel|wardrobe|fashion week/i,['MODA','RUNWAY','COLLEZIONI','TAILORING','SILHOUETTE','FASHION WEEK']],
+      [/streetwear|sneaker|skate|trainer|footwear|shoe|boot/i,['STREETWEAR','SNEAKER CULTURE','FOOTWEAR','SPORTSTYLE','URBAN CULTURE']],
+      [/design|object|product|industrial|chair|lamp|lighting/i,['DESIGN CONTEMPORANEO','INDUSTRIAL DESIGN','OBJECT CULTURE','PRODUCT DESIGN','COLLECTIBLE DESIGN']],
+      [/architecture|architect|building|pavilion|interior|space|furniture|home/i,['ARCHITETTURA','INTERIOR DESIGN','FURNITURE','SPATIAL DESIGN','DESIGN DEGLI INTERNI']],
+      [/art|artist|exhibition|gallery|museum|culture|creative/i,['ARTE CONTEMPORANEA','ART & CULTURE','VISUAL CULTURE','CREATIVE DIRECTION']],
+      [/material|textile|fabric|craft|sustainab|recycl|circular|innovation/i,['RICERCA TESSILE','NEW MATERIALS','CRAFTSMANSHIP','CIRCULAR DESIGN','MATERIALI INNOVATIVI']],
+      [/brand|business|retail|store|collab|collaboration|launch/i,['BRAND IDENTITY','FASHION BUSINESS','COLLABORATIONS','RETAIL CULTURE','EMERGING BRANDS']]
+    ];
+    let available=[...fallback];
+    function shuffle(items){
+      const result=[...items];
+      for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+      return result;
+    }
+    function render(){
+      const chosen=shuffle(available).slice(0,10);
+      let signature=chosen.join('|');
+      try{
+        const previous=sessionStorage.getItem('atelier-ticker-last');
+        if(signature===previous){chosen.push(chosen.shift());signature=chosen.join('|');}
+        sessionStorage.setItem('atelier-ticker-last',signature);
+      }catch(_){}
+      const sequence=chosen.map(term=>'<span>'+escapeHTML(term)+'</span> <b aria-hidden="true">✳</b>').join(' ');
+      track.innerHTML=sequence+sequence;
+    }
+    async function loadOnlineTerms(){
+      const feeds=['https://hypebeast.com/feed','https://www.dezeen.com/feed/'];
+      const requests=feeds.map(feed=>{
+        const url='https://api.rss2json.com/v1/api.json?count=40&rss_url='+encodeURIComponent(feed);
+        return fetch(url,{signal:AbortSignal.timeout(7000),cache:'no-store'}).then(response=>{
+          if(!response.ok)throw new Error('Feed non disponibile');
+          return response.json();
+        });
+      });
+      const results=await Promise.allSettled(requests);
+      const titles=results.flatMap(result=>result.status==='fulfilled'&&Array.isArray(result.value.items)?result.value.items.map(item=>String(item.title||'')) : []);
+      const onlineTerms=[];
+      for(const title of titles){
+        for(const [pattern,terms] of rules){
+          if(pattern.test(title))onlineTerms.push(...terms);
+        }
+      }
+      const unique=[...new Set(onlineTerms)];
+      if(unique.length>=6)available=unique;
+      else available=[...new Set([...unique,...fallback])];
+      render();
+    }
+    render();
+    loadOnlineTerms().catch(()=>{available=[...fallback];render();});
+    window.setInterval(render,45000);
+  }
+  initEditorialTicker();
   const today=$('#today-label');
   if(today)today.textContent=new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'}).toUpperCase()+' · ITALIA';
   filters.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.filter==='Tutti')));
