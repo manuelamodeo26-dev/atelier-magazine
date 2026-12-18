@@ -74,7 +74,7 @@
     publishAdminAccess();
     return user;
   }
-  function message(text,error=false){const el=$('#account-message');if(el){el.textContent=text;el.classList.toggle('is-error',error);}}
+  function message(text,error=false){for(const el of [$('#account-message'),$('#profile-action-status')])if(el){el.textContent=text;el.classList.toggle('is-error',error);}}
   function status(text){const el=$('#account-status');if(el)el.textContent=text;}
   function setLoggedIn(on){
     const open=$('#account-open');
@@ -304,12 +304,12 @@
   async function logout(){
     const {error}=await client.auth.signOut();
     if(error){message(error.message,true);return;}
-    user=null;avatarUrl='';saved.clear();savedRecords.clear();liked.clear();setLoggedIn(false);renderAccount();message('Hai effettuato la disconnessione.');
+    user=null;publishAdminAccess();avatarUrl='';saved.clear();savedRecords.clear();liked.clear();setLoggedIn(false);renderAccount();message('Hai effettuato la disconnessione.');
   }
   async function init(){
     mount();
     try{
-      const response=await fetch('./data/articles.json',{cache:'no-store'});const data=await response.json();articles=(data.articles||[]).map(a=>({...a,category:a.category||'Fashion'}));
+      const response=await fetch('./data/articles.json',{cache:'no-store'});const data=await response.json();articles=window.ATELIER_EDITORIAL.publishedArticles(data).map(a=>({...a,category:a.category||'Fashion'}));
     }catch(_){articles=[];}
     if(!configured){setLoggedIn(false);message('Per attivare gli account: collega il progetto Supabase.',true);return;}
     try{

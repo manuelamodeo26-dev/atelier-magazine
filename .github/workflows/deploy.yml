@@ -53,6 +53,7 @@ jobs:
         uses: actions/checkout@v5
       - name: Check JavaScript syntax
         run: |
+          node --check editorial-policy.js
           node --check app.js
           node --check article-page.js
           node --check community.js

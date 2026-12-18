@@ -40,12 +40,85 @@ def server():
         thread.join()
         httpd.server_close()
 
+# Deliberately isolated module: never calls the real authentication or data APIs.
+AUTH_FIXTURE = """
+const member={id:'11111111-1111-4111-8111-111111111111',created_at:'2026-01-01',user_metadata:{display_name:'FixtureMember'},app_metadata:{}};
+const session=()=>localStorage.getItem('fixture-signed-in')==='1'?{user:member,access_token:'fixture'}:null;
+export function createClient(){
+ const ok=data=>({data,error:null});
+ const auth={
+   getSession:async()=>ok({session:session()}),
+   refreshSession:async()=>ok({session:session()}),
+   getUser:async()=>ok({user:session()?.user||null}),
+   signUp:async()=>ok({user:member,session:null}),
+   signInWithPassword:async({password})=>{
+     if(password!=='FixtureOnly123!')return {data:null,error:{message:'Accesso di prova rifiutato'}};
+     localStorage.setItem('fixture-signed-in','1');return ok({user:member,session:session()});
+   },
+   signOut:async()=>{localStorage.removeItem('fixture-signed-in');return ok({});},
+   onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})
+ };
+ function from(table){
+   const builder={};
+   for(const name of ['select','eq','in','order','limit','insert','update','delete','upsert'])builder[name]=()=>builder;
+   builder.maybeSingle=async()=>ok(table==='profiles'?{id:member.id,display_name:'FixtureMember',avatar_url:null}:null);
+   builder.then=(resolve,reject)=>Promise.resolve(ok([])).then(resolve,reject);
+   return builder;
+ }
+ return {auth,from};
+}
+"""
+
+def check_account_flow(browser, base):
+    context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce")
+    def network(route):
+        url=route.request.url
+        if url.startswith(base+"data/articles.json"):
+            route.fulfill(json={"archive_status":"active","articles":ARTICLES+[{**ARTICLES[0],"id":"hidden","title":"Bozza esclusa","editorial_status":"generation_deferred"}]})
+        elif url.startswith(base):
+            route.continue_()
+        elif url.startswith("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/"):
+            route.fulfill(status=200,content_type="application/javascript",body=AUTH_FIXTURE,headers={"Access-Control-Allow-Origin":"*"})
+        else:
+            route.abort()
+    context.route("**/*",network)
+    page=context.new_page()
+    page.goto(base+"index.html",wait_until="networkidle")
+    page.locator("#account-open").click()
+    expect(page.locator("#account-dialog")).to_be_visible()
+    page.locator('[data-account-view="signup"]').click()
+    page.locator("#account-signup-nickname").fill("FixtureMember")
+    page.locator("#account-signup-email").fill("fixture@example.invalid")
+    page.locator("#account-signup-password").fill("FixtureOnly123!")
+    page.locator("#account-signup-form button[type=submit]").click()
+    expect(page.locator("#account-message")).to_contain_text("Registrazione avviata")
+    page.locator('[data-account-view="login"]').click()
+    page.locator("#account-login-email").fill("fixture@example.invalid")
+    page.locator("#account-login-password").fill("Incorrect123!")
+    page.locator("#account-login-form button[type=submit]").click()
+    expect(page.locator("#account-message")).to_contain_text("Accesso di prova rifiutato")
+    page.locator("#account-login-password").fill("FixtureOnly123!")
+    page.locator("#account-login-form button[type=submit]").click()
+    expect(page.locator("#account-dialog")).to_be_hidden()
+    expect(page.locator("#account-open")).to_have_attribute("aria-label","Apri il profilo personale")
+    assert page.evaluate("window.ATELIER_ADMIN_ACCESS") is False
+    page.locator("#account-open").click()
+    expect(page).to_have_url(base+"account.html")
+    expect(page.locator("#profile-content")).to_be_visible()
+    expect(page.locator("#personal-feed-grid .story-card")).to_have_count(4)
+    expect(page.locator("#personal-feed-grid")).not_to_contain_text("Bozza esclusa")
+    page.locator("#profile-logout").click()
+    expect(page.locator("#profile-guest")).to_be_visible()
+    expect(page.locator("#profile-action-status")).to_contain_text("disconnessione")
+    context.close()
+    print("Chromium: registrazione, errore login, accesso, profilo, feed filtrato e logout — backend simulato")
+
 def run():
     with server() as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         for width in WIDTHS:
             context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce")
-            state = {"archive_status": "active", "articles": ARTICLES}
+            state = {"archive_status": "active", "articles": ARTICLES + [{**ARTICLES[0], "id": "invalid-fixture", "title": "Bozza non pubblicabile", "editorial_status": "generation_deferred"}]}
             def controlled_network(route):
                 url = route.request.url
                 if url.startswith(base + "data/articles.json"):
@@ -61,6 +134,9 @@ def run():
             for path in PAGES:
                 page.goto(base + path, wait_until="networkidle")
                 expect(page.locator("main")).to_be_visible()
+                if path in ("index.html", "account.html", "atelier-hub.html"):
+                    assert page.evaluate("(data) => window.ATELIER_EDITORIAL.publishedArticles(data).length", state) == 4
+                    assert page.evaluate("(data) => window.ATELIER_EDITORIAL.publishedArticles({...data,archive_status:'maintenance'}).length", state) == 0
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), path
                 assert page.evaluate("""() => [...document.querySelectorAll('.site-header > *')].filter(e => getComputedStyle(e).display !== 'none').every(e => { const r=e.getBoundingClientRect(); return r.left>=-1 && r.right<=document.documentElement.clientWidth+1; })"""), f"Header overflow: {path} at {width}"
                 page.keyboard.press("Tab")
@@ -138,6 +214,7 @@ def run():
             assert not errors, (width, errors)
             context.close()
             print(f"Chromium: {width}px — 7 pagine, navigazione, ricerca, filtri, immagini e archivio OK")
+        check_account_flow(browser, base)
         browser.close()
 
 if __name__ == "__main__":

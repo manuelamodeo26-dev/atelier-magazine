@@ -64,7 +64,7 @@ jobs:
         run: python -m compileall -q scripts
       - name: Check JavaScript syntax
         run: |
-          for file in app.js article-page.js community.js atelier-hub.js account.js settings.js ghost.js supabase-config.js ui.js sw.js; do
+          for file in editorial-policy.js app.js article-page.js community.js atelier-hub.js account.js settings.js ghost.js supabase-config.js ui.js sw.js; do
             node --check "$file"
           done
       - name: Run editorial and security tests

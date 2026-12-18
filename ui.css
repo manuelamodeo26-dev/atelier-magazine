@@ -264,3 +264,4 @@
  .related-list {grid-template-columns:1fr;gap:9px;}
 }
 @media(prefers-reduced-motion:reduce){.edition-image img{transition:none;}}
+.profile-page #profile-action-status:not(:empty) {padding:12px 0;margin:16px 0;font:500 14px/1.5 var(--body);border-top:1px solid var(--line);}
