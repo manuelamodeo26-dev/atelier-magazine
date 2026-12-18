@@ -294,3 +294,11 @@
  #story-grid .story-card h3 {font-size:25px;}
  #story-grid.is-list-view .story-card h3 {font-size:19px;}
 }
+
+/* Keep the permanent archive link below the story grid, including short and empty selections. */
+#latest .load-row .archive-controls {flex-wrap:wrap;justify-content:flex-end;min-width:0;}
+#archive-all {text-align:center;justify-content:center;max-width:100%;}
+@media(max-width:600px){
+ #latest .load-row .archive-controls {width:100%;justify-content:stretch;}
+ #latest .load-row .archive-controls>* {flex:1 1 auto;}
+}
