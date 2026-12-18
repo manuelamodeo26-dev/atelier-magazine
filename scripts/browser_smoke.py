@@ -206,7 +206,18 @@ def run():
             expect(page.locator("#story-grid .story-card")).to_have_count(2)
             page.locator("#archive-sort").select_option("oldest")
             expect(page.locator("#archive-sort")).to_have_value("oldest")
-            page.locator("#filters [data-filter='Streetwear']").click()
+            expect(page.locator("#filters [data-filter='Streetwear']")).to_have_count(0)
+            expect(page.locator("#main-nav [data-jump-filter='Streetwear']")).to_have_count(0)
+            # Streetwear is no longer a top-level category; its stories remain in Moda.
+            original = state["articles"]
+            state["articles"] = original + [{**ARTICLES[0], "id": "streetwear-fixture", "category": "Streetwear", "title": "Articolo streetwear di prova"}]
+            page.goto(base + "index.html?tema=Streetwear#latest", wait_until="networkidle")
+            expect(page.locator("#filters [data-filter='Fashion']")).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#story-grid .story-card")).to_have_count(3)
+            expect(page.locator("#story-grid")).to_contain_text("Articolo streetwear di prova")
+            state["articles"] = original
+            page.goto(base + "index.html?tema=Fashion#latest", wait_until="networkidle")
+            page.locator("#filters [data-filter='Technology']").click()
             expect(page.locator("#empty-state")).to_contain_text("questa sezione")
             # The archive link must reset even an empty category and show every eligible item.
             expect(page.locator("#archive-all")).to_be_visible()
