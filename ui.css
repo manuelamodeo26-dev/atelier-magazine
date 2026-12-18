@@ -302,3 +302,15 @@
  #latest .load-row .archive-controls {width:100%;justify-content:stretch;}
  #latest .load-row .archive-controls>* {flex:1 1 auto;}
 }
+
+/* Accessible touch targets and narrow-screen overflow safeguards. */
+@media (pointer:coarse){
+ .article-action-group button,.archive-view button,#archive-all,.article-inline-back {min-height:44px;}
+}
+.article-action-group {flex-wrap:wrap;min-width:0;}
+.article-page .detail-metadata strong {min-width:0;overflow-wrap:anywhere;}
+@media(max-width:600px){
+ .article-action-bar {flex-wrap:wrap;gap:12px;}
+ .article-action-group {max-width:100%;}
+ .article-page .detail-figure {margin-inline:0;}
+}
