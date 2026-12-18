@@ -15,6 +15,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlparse, urlunpa
 from urllib.request import Request, urlopen
 from PIL import Image
 import editorial_summary
+from editorial_categories import classify_article, infer_category, source_category
 from editorial_summary import fetch_article_text, generate_editorial_summary, is_valid_editorial_summary
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -174,70 +175,6 @@ def archive_status_from_previous(prior_payload, article_count=0, successful_feed
     if isinstance(prior_payload, dict) and prior_payload.get("archive_status") == "active":
         return "active"
     return "maintenance"
-
-
-def source_category(article):
-    source = str(article.get("source") or "").lower().removeprefix("www.")
-    if source in ("vogue.it", "pambianconews.com"):
-        return "Fashion"
-    if source in ("outpump.com", "sneakersmagazine.it"):
-        return "Streetwear"
-    if source == "ad-italia.it":
-        return "Design"
-    if source in ("exibart.com", "finestresullarte.info"):
-        return "Art & Culture"
-    return article.get("category") or "Fashion"
-
-
-def infer_category(title, excerpt, current="Fashion"):
-    title_text = str(title or "").lower()
-    excerpt_text = str(excerpt or "").lower()
-    rules = [
-        ("Streetwear", r"streetwear|street style|street-style|sneaker|skateboard|hip.?hop"),
-        ("Business", r"fatturato|ricavi|utile netto|bilancio|acquisizion|quotazione|"
-                     r"margini|vendite|retail|ceo|amministratore delegato|investiment[oi]|"
-                     r"mln|milion|miliard|\bq[1-4]\b|risultati finanziari|trimestre|"
-                     r"mercato azionario|export|import|asta|boutique|negozi|"
-                     r"asset light|pricing|distribuzion|partnership|collaborazion|"
-                     r"accordo|multibrand|diritti tv|rallentamento|piano da"),
-        ("Architecture", r"architettur|edificio|edifici|appartamento|villa|palazzo|"
-                         r"hôtel particulier|interior design|interior|interni|urbanistica"),
-        ("Technology", r"intelligenza artificiale|\bia\b|tecnolog|digitale|"
-                       r"realtà virtuale|realtà aumentata|videogiochi|gaming"),
-        ("Design", r"\bdesign\b|arredamento|arredo|prodotto|oggetto|"
-                   r"progettazione|industrial design|mobili|materiali"),
-        ("Art & Culture", r"arte|artist[ai]|mostra|museo|galleria|fotografia|fotografo|"
-                          r"cinema|film|musica|music|libr[oi]|romanzo|letteratura|teatro|"
-                          r"cultura|festival|curator|fumett|biennale|documentario|"
-                          r"serie tv|netflix|ricordo|memoria|omaggio|tributo"),
-        ("Lifestyle", r"lifestyle|stile di vita|viagg[io]|travel|hotel|ospitalità|"
-                      r"sport|fitness|running|outdoor|wellness|benessere|vita quotidiana"),
-    ]
-    for category, pattern in rules:
-        if re.search(pattern, title_text, re.IGNORECASE):
-            return category
-
-    # Keep clearly fashion-led headlines in Fashion even if the excerpt mentions
-    # another subject in passing.
-    fashion_headline = (
-        r"moda|fashion|collezion|sfilat|outfit|look|abiti?|cappotto|blazer|"
-        r"scarpe|sneaker|streetwear|make.?up|skincare|profum|gioiell|anell|"
-        r"orolog|bors[ae]|accessori|tendenz|trend|beauty|designer|brand|maison|"
-        r"tailoring|menswear|womenswear|maglieria|tessut|fashion week|"
-        r"abbinar|indoss|vestire|camicia|pantalon|gonna|giacca|décolleté|"
-        r"direzione creativa|direttore creativo|direttrice creativa"
-    )
-    if current == "Fashion" and re.search(fashion_headline, title_text, re.IGNORECASE):
-        return "Fashion"
-
-    # Only the broad Fashion feeds need excerpt-based refinement. Dedicated
-    # art and design feeds keep their editorial section unless the headline
-    # itself clearly identifies a more specific topic.
-    if current == "Fashion":
-        for category, pattern in rules:
-            if re.search(pattern, excerpt_text, re.IGNORECASE):
-                return category
-    return current or "Fashion"
 
 
 def local_name(tag):
@@ -558,6 +495,8 @@ def parse_rss_items(raw, category, host, enrich_metadata=True):
                 article["excerpt"] = metadata["description"][:2200]
             if not article["author"]:
                 article["author"] = metadata["author"]
+    for article in articles:
+        article["category"] = classify_article(article)
     return articles
 
 
@@ -623,7 +562,6 @@ def load_previous():
                 continue
             if not is_relevant(item):
                 continue
-            item["category"] = infer_category(item.get("title"), item.get("excerpt"), source_category(item))
             if item.get("editorial_status") == "ready" and not str(item.get("editorial_summary") or "").strip():
                 print("Stato editoriale incoerente: testo mancante, articolo rimesso in coda — {}.".format(
                     str(item.get("title") or "")[:90]
@@ -643,6 +581,9 @@ def load_previous():
                 # receive a cooldown in the generation loop below.
                 item.pop("editorial_attempted_at", None)
                 item.pop("editorial_retry_after", None)
+            item["category"] = classify_article(
+                item, summary=item.get("editorial_summary", "") if item.get("editorial_status") == "ready" else ""
+            )
             url = canonical_url(item.get("url"))
             if not url:
                 continue
@@ -744,7 +685,7 @@ def main():
         article["id"] = url
         if not is_relevant(article):
             continue
-        article["category"] = infer_category(article.get("title"), article.get("excerpt"), article.get("category"))
+        article["category"] = classify_article(article)
         if url in seen_urls:
             duplicates += 1
             # Keep the existing record and its verified image, but enrich its
@@ -896,6 +837,13 @@ def main():
         articles = [checked_by_url.get(item["url"], item) for item in articles]
         valid_images = sum(1 for item in articles if item.get("image_verified"))
         print(f"Fotografie verificate: {valid_images}/{len(articles)} articoli.")
+
+    # Final classification uses the enriched metadata and any validated editorial
+    # opening, including when a duplicate receives a better publisher description.
+    for article in articles:
+        article["category"] = classify_article(
+            article, summary=article.get("editorial_summary", "") if article.get("editorial_status") == "ready" else ""
+        )
 
     current_snapshot = json.dumps(articles, ensure_ascii=False, sort_keys=True)
     if current_snapshot == previous_snapshot:
