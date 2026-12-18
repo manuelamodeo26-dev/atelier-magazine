@@ -171,6 +171,13 @@ def run():
             expect(page.locator("#edition-lead")).to_be_visible()
             expect(page.locator("#edition-lead h2")).to_have_text(ARTICLES[0]["title"])
             expect(page.locator("#edition-fallback")).to_be_hidden()
+            expect(page.locator("#archive-all")).to_be_visible()
+            expect(page.locator("#archive-all")).to_contain_text("VEDI TUTTI GLI ARTICOLI")
+            page.locator("#archive-all").click()
+            expect(page.locator("#archive-heading")).to_have_text("Tutti gli articoli.")
+            expect(page.locator("#story-grid .story-card")).to_have_count(4)
+            page.locator("#archive-all").click()
+            expect(page.locator("#archive-heading")).to_have_text("Le ultime storie.")
             assert page.evaluate("""() => {
               const range=document.createRange(), title=document.querySelector('.edition-wordmark h1'), intro=document.querySelector('.edition-intro');
               range.selectNodeContents(title);
@@ -197,6 +204,26 @@ def run():
             expect(page.locator("#archive-sort")).to_have_value("oldest")
             page.locator("#filters [data-filter='Streetwear']").click()
             expect(page.locator("#empty-state")).to_contain_text("questa sezione")
+            # The archive link must reset even an empty category and show every eligible item.
+            expect(page.locator("#archive-all")).to_be_visible()
+            page.locator("#archive-all").click()
+            expect(page.locator("#archive-heading")).to_have_text("Tutti gli articoli.")
+            expect(page.locator("#filters [data-filter='Tutti']")).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#story-grid .story-card")).to_have_count(4)
+            if width == 390:
+                original = state["articles"]
+                state["articles"] = original + [{**ARTICLES[0], "id": f"extra-{i}", "title": f"Notizia aggiuntiva {i}"} for i in range(8)]
+                page.goto(base+"index.html", wait_until="networkidle")
+                expect(page.locator("#story-grid .story-card")).to_have_count(9)
+                page.locator("#archive-all").click()
+                expect(page.locator("#story-grid .story-card")).to_have_count(12)
+                page.locator("#archive-sort").select_option("oldest")
+                expect(page.locator("#story-grid .story-card")).to_have_count(12)
+                page.locator("#archive-all").click()
+                expect(page.locator("#story-grid .story-card")).to_have_count(9)
+                state["articles"] = original
+                page.reload(wait_until="networkidle")
+                expect(page.locator("#story-grid .story-card")).to_have_count(4)
             page.locator("#search-open").click()
             expect(page.locator("#search-dialog")).to_be_visible()
             page.locator("#search-input").fill("Archivio di prova 1")

@@ -116,8 +116,19 @@
     sortControl.value=archiveSort;
     document.querySelectorAll('[data-view]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.view===archiveView)));
     const heading=$('#archive-heading');
-    if(activeFilter==='Tutti')heading.innerHTML='Le ultime <em>storie.</em>';
+    const fullArchive=activeFilter==='Tutti'&&showAll;
+    if(activeFilter==='Tutti')heading.innerHTML=fullArchive?'Tutti gli <em>articoli.</em>':'Le ultime <em>storie.</em>';
     else heading.textContent=categoryLabel(activeFilter);
+    const archiveLink=$('#archive-all');
+    archiveLink.innerHTML=fullArchive?'TORNA ALLE ULTIME USCITE <span aria-hidden="true">↑</span>':'VEDI TUTTI GLI ARTICOLI <span aria-hidden="true">↗</span>';
+    const archiveUrl=new URL('./',location.href);
+    if(!fullArchive){
+      archiveUrl.searchParams.set('tutti','1');
+      if(archiveSort==='oldest')archiveUrl.searchParams.set('ordine','oldest');
+    }
+    if(archiveView==='list')archiveUrl.searchParams.set('vista','list');
+    archiveUrl.hash='latest';
+    archiveLink.href=archiveUrl.href;
   }
   function persistArchiveState(jump=false){
     try{
@@ -167,8 +178,8 @@
     empty.hidden=list.length!==0;
     empty.textContent=loadFailed?'Archivio temporaneamente non disponibile. Riprova tra poco.':activeFilter!=='Tutti'?'Non ci sono ancora articoli in questa sezione. Seleziona un altro argomento.':'La nuova selezione editoriale è in preparazione. Le prime storie arriveranno presto.';
     count.textContent=loadFailed?'ARCHIVIO TEMPORANEAMENTE NON DISPONIBILE':visible.length+' '+(visible.length===1?'ARTICOLO':'ARTICOLI')+' · '+categoryLabel(activeFilter).toLocaleUpperCase('it');
-    $('#show-more').hidden=visible.length<=9;
-    $('#show-more').textContent=showAll?'MOSTRA MENO ↑':'MOSTRA TUTTI GLI ARTICOLI ↗';
+    $('#show-more').hidden=activeFilter==='Tutti'||visible.length<=9;
+    $('#show-more').textContent=showAll?'MOSTRA MENO ↑':'MOSTRA TUTTI IN QUESTA CATEGORIA ↗';
     $('#show-more').setAttribute('aria-expanded',String(showAll));
     document.dispatchEvent(new Event('atelier:articles-rendered'));
   }
@@ -256,7 +267,7 @@
     if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     event.preventDefault();chooseFilter(link.dataset.jumpFilter,true);
   }));
-  sortControl.addEventListener('change',()=>{archiveSort=sortControl.value;showAll=false;persistArchiveState();render();});
+  sortControl.addEventListener('change',()=>{archiveSort=sortControl.value;persistArchiveState();render();});
   document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
     archiveView=button.dataset.view;persistArchiveState();render();
   }));
