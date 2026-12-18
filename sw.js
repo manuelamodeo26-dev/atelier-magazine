@@ -1,4 +1,4 @@
-const CACHE = 'atelier-v31';
+const CACHE = 'atelier-v32';
 const CORE = ['./', './index.html', './account.html', './article.html', './community.html', './atelier-hub.html', './ghost.html', './settings.html', './style.css', './ui.css', './ui.js', './community.css', './atelier-hub.css', './ghost.css', './settings.css', './editorial-policy.js', './app.js', './account.js', './article-page.js', './community.js', './atelier-hub.js', './ghost.js', './settings.js', './supabase-config.js', './data/articles.json', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {
@@ -12,7 +12,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('atelier-') && key !== CACHE).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -32,15 +32,16 @@ self.addEventListener('fetch', event => {
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE).then(cache => cache.put(request, copy));
+            event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {}));
           }
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(request, { ignoreSearch: true });
+          const cache = await caches.open(CACHE);
+          const cached = await cache.match(request, { ignoreSearch: true });
           if (cached) return cached;
           if (request.mode === 'navigate') {
-            const home = await caches.match('./index.html');
+            const home = await cache.match('./index.html');
             if (home) return home;
           }
           return new Response('Contenuto non disponibile offline.', {
@@ -52,5 +53,5 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  event.respondWith(caches.match(request, { ignoreSearch: true }).then(cached => cached || fetch(request)));
+  event.respondWith(caches.open(CACHE).then(cache => cache.match(request, { ignoreSearch: true })).then(cached => cached || fetch(request)));
 });
