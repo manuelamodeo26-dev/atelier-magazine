@@ -9,14 +9,12 @@ import editorial_summary
 
 class EditorialSummaryTests(unittest.TestCase):
     def setUp(self):
-        editorial_summary.QUOTA_EXHAUSTED_FOR_RUN = False
-        editorial_summary.AI_PROVIDER_UNAVAILABLE_FOR_RUN = False
-        editorial_summary.AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
+        editorial_summary.reset_generation_metrics()
 
     def _response(self, level="standard"):
         count = 4
-        paragraphs = [" ".join(["moda"] * 80) for _ in range(count)]
-        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 70)
+        paragraphs = [" ".join(f"termine{i}_{j}" for j in range(80)) for i in range(count)]
+        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(f"termine2_{j}" for j in range(70))
         body = json.dumps({
             "choices": [{
                 "finish_reason": "stop",
@@ -32,8 +30,8 @@ class EditorialSummaryTests(unittest.TestCase):
 
     def _gemini_response(self, level="standard"):
         count = 4
-        paragraphs = [" ".join(["moda"] * 90) for _ in range(count)]
-        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(["moda"] * 80)
+        paragraphs = [" ".join(f"termine{i}_{j}" for j in range(90)) for i in range(count)]
+        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(f"termine2_{j}" for j in range(80))
         body = json.dumps({
             "candidates": [{
                 "content": {"parts": [{"text": json.dumps({
@@ -140,7 +138,9 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertEqual(request.get_header("Authorization"), "Bearer unit-test-key")
         payload = json.loads(request.data.decode("utf-8"))
         self.assertEqual(payload["model"], "openai/gpt-oss-120b")
-        self.assertEqual(payload["response_format"], {"type": "json_object"})
+        self.assertEqual(payload["response_format"]["type"], "json_schema")
+        self.assertTrue(payload["response_format"]["json_schema"]["strict"])
+        self.assertEqual(payload["response_format"]["json_schema"]["schema"], editorial_summary.EDITORIAL_SCHEMA)
 
     def test_respects_retry_after_for_rate_limits(self):
         response = self._response()
@@ -408,6 +408,57 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertEqual(first, ("", ""))
         self.assertEqual(second, ("", ""))
         self.assertEqual(mocked.call_count, 2)
+
+    def test_declined_source_is_not_sent_to_another_model(self):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({
+            "choices": [{"message": {"content": json.dumps({"level": "standard", "paragraphs": []})}}],
+            "usage": {"total_tokens": 1234},
+        }).encode()
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(
+            editorial_summary, "GEMINI_API_KEY", "unit-test-key"
+        ), patch.object(editorial_summary, "urlopen", return_value=response) as mocked:
+            result = editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)
+        self.assertEqual(result, ("", ""))
+        self.assertTrue(editorial_summary.SOURCE_DECLINED_FOR_ARTICLE)
+        self.assertEqual(mocked.call_count, 1)
+        self.assertEqual(editorial_summary.generation_metrics()["providers"]["groq"]["tokens_reported"], 1234)
+
+    def test_global_api_budget_counts_fallbacks_and_retries(self):
+        invalid = MagicMock()
+        invalid.__enter__.return_value.read.return_value = b'{"choices":[]}'
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(
+            editorial_summary, "GEMINI_API_KEY", ""
+        ), patch.object(editorial_summary, "MAX_API_REQUESTS_PER_RUN", 3), patch.object(
+            editorial_summary, "urlopen", return_value=invalid
+        ) as mocked:
+            for _ in range(5):
+                editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)
+            self.assertEqual(mocked.call_count, 3)
+            self.assertFalse(editorial_summary.api_budget_available())
+            self.assertEqual(editorial_summary.generation_metrics()["api_requests"], 3)
+
+    def test_quota_blocked_model_is_not_called_again_during_run(self):
+        quota = HTTPError("https://api.groq.com", 429, "Too Many Requests", {},
+                          io.BytesIO(b'{"error":{"message":"Rate limit reached for tokens per day"}}'))
+        response = self._response()
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(
+            editorial_summary, "GEMINI_API_KEY", ""
+        ), patch.object(editorial_summary, "MODEL", "openai/gpt-oss-120b"), patch.object(
+            editorial_summary, "urlopen", side_effect=[quota, response, response]
+        ) as mocked:
+            for _ in range(2):
+                result = editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)
+                self.assertTrue(result[0])
+            models = [json.loads(c.args[0].data)["model"] for c in mocked.call_args_list]
+            self.assertEqual(models, ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "openai/gpt-oss-20b"])
+
+    def test_quality_gate_rejects_repeated_passages_copying_and_unsupported_numbers(self):
+        long_sentence = "Questo articolo descrive un fatto preciso del settore e offre dettagli differenti nel contesto documentato."
+        self.assertFalse(editorial_summary._quality_check(long_sentence + " " + long_sentence, "Fonte diversa"))
+        self.assertFalse(editorial_summary._quality_check(long_sentence, long_sentence))
+        self.assertFalse(editorial_summary._quality_check("Il progetto risale al 2027.", "Il progetto risale al 2026."))
+        self.assertTrue(editorial_summary._quality_check("Il progetto debutta nel 2026.", "Nel 2026 è annunciato il progetto."))
 
 
 if __name__ == "__main__":

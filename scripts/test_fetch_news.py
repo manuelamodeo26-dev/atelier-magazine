@@ -1,4 +1,6 @@
 import json
+import tempfile
+from pathlib import Path
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
@@ -185,25 +187,30 @@ class FeedStatusTests(unittest.TestCase):
             metadata = fetch_news.fetch_page_metadata("https://news.google.com/rss/articles/redirect")
         self.assertEqual(metadata["image"], "https://publisher.example/media/cover.jpg")
 
-    def test_summary_backfill_is_balanced_with_new_stories(self):
-        selected = fetch_news.select_summary_candidates(
-            ["new-1", "new-2", "new-3"],
-            ["old-1", "old-2", "old-3"],
-            2,
-        )
-        self.assertEqual(selected, ["new-1", "old-1"])
+    def test_summary_selection_prioritizes_important_news_over_fresh_shopping_guides(self):
+        def article(title, category, date):
+            return {"title": title, "category": category, "date": date}
+        items = [
+            article("Come abbinare le sneakers: 7 look chic", "Streetwear", "2026-12-18T12:00:00Z"),
+            article("Prada presenta la nuova collezione", "Fashion", "2026-12-17T12:00:00Z"),
+            article("Il museo riapre dopo il restauro", "Art & Culture", "2026-12-16T12:00:00Z"),
+            article("Mangiare cioccolato per dormire meglio", "Fashion", "2026-12-18T12:00:00Z"),
+        ]
+        selected = fetch_news.select_summary_candidates(items, 4)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(set(a["title"] for a in selected), {items[1]["title"], items[2]["title"]})
 
-    def test_summary_backfill_prioritizes_two_archive_items_after_one_new_item(self):
-        selected = fetch_news.select_summary_candidates(
-            ["new-1", "new-2", "new-3"],
-            ["old-1", "old-2", "old-3"],
-            3,
-        )
-        self.assertEqual(selected, ["new-1", "old-1", "old-2"])
+    def test_summary_selection_does_not_fill_empty_quota(self):
+        self.assertEqual(fetch_news.select_summary_candidates([
+            {"title": "Novità", "category": "Fashion"},
+            {"title": "I 12 nuovi profumi firmati", "category": "Fashion"},
+        ], 4), [])
 
-    def test_summary_backfill_uses_available_pool_when_one_side_is_empty(self):
-        selected = fetch_news.select_summary_candidates([], ["old-1", "old-2"], 2)
-        self.assertEqual(selected, ["old-1", "old-2"])
+    def test_archive_limit_retains_published_articles_before_unselected_entries(self):
+        from editorial_selection import bounded_archive
+        published = {"title": "Articolo", "date": "2026-12-16", "editorial_status": "ready", "editorial_summary": "testo"}
+        marginal = {"title": "I migliori prodotti", "date": "2026-12-18", "editorial_status": "not_selected"}
+        self.assertEqual(bounded_archive([marginal, published], 1), [published])
 
     def test_outpump_uses_browser_user_agent(self):
         with patch.object(fetch_news, "fetch", return_value=b"<rss><channel></channel></rss>") as mocked:
@@ -231,6 +238,45 @@ class FeedStatusTests(unittest.TestCase):
         self.assertEqual(error, "")
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["url"], "https://example.com/story")
+
+    def test_pipeline_spends_no_calls_on_low_priority_or_insufficient_sources(self):
+        def article(i, title, category):
+            url = f"https://example.com/story-{i}"
+            return {"id": url, "url": url, "title": title, "category": category,
+                    "source": "example.com", "language": "it", "date": datetime.now(timezone.utc).isoformat(),
+                    "excerpt": "Descrizione breve", "image_verified": True, "editorial_status": "pending"}
+        articles = [
+            article(1, "Il museo riapre dopo il restauro", "Art & Culture"),
+            article(2, "Un museo riapre con un nuovo allestimento", "Art & Culture"),
+            article(3, "Prada presenta la nuova collezione", "Fashion"),
+            article(4, "La direzione creativa di una maison cambia", "Fashion"),
+            article(5, "Come abbinare le sneakers: 7 look chic", "Streetwear"),
+        ]
+        # All except the most highly ranked candidate have sufficient source material.
+        ordered = fetch_news.select_summary_candidates(articles, 4)
+        short_url = ordered[0]["url"]
+        paragraphs = [" ".join(f"parola{i}_{j}" for j in range(80)) for i in range(4)]
+        paragraphs[2] = "**Questa è la frase centrale che riassume il dato principale.** " + " ".join(f"parola2_{j}" for j in range(70))
+        summary = "\n\n".join(paragraphs)
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory) / "articles.json"
+            archive.write_text(json.dumps({
+                "archive_status": "active", "editorial_rebuild_version": fetch_news.EDITORIAL_REBUILD_VERSION,
+                "articles": articles
+            }), encoding="utf-8")
+            with patch.object(fetch_news, "OUT", str(archive)), patch.object(fetch_news, "FEEDS", []), patch.dict(
+                fetch_news.os.environ, {"GROQ_API_KEY": "test-key"}
+            ), patch.object(fetch_news, "fetch_article_text", side_effect=lambda url: "Breve" if url == short_url else "Testo della fonte " * 150
+            ) as source, patch.object(fetch_news, "generate_editorial_summary", return_value=(summary, "standard")) as generate:
+                fetch_news.main()
+            result = json.loads(archive.read_text(encoding="utf-8"))
+        self.assertEqual(generate.call_count, 2)
+        self.assertEqual(source.call_count, 3)
+        self.assertEqual(sum(a.get("editorial_status") == "ready" for a in result["articles"]), 2)
+        self.assertEqual(next(a for a in result["articles"] if a["url"] == short_url)["editorial_status"], "source_unavailable")
+        self.assertEqual(next(a for a in result["articles"] if a["url"].endswith("-5"))["editorial_status"], "not_selected")
+        self.assertEqual(result["editorial_generation"]["validated_articles"], 2)
+
 
 
 if __name__ == "__main__":
