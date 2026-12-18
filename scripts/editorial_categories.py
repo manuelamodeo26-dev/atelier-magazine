@@ -27,7 +27,7 @@ _SIGNALS = {
     "Fashion": (
         (5, r"haute couture|pr[eê]t[- ]?[aà][- ]?porter|fashion week|sfilat[ae]|passerell[ae]|runway|lookbook|campagna (?:pubblicitaria|moda)|design (?:di moda|della moda)|direzion[ei] creativ[ae]|direttor[ei] creativ[oi]|direttric[ei] creativ[ae]"),
         (4, r"collezion[ei] (?:di |d[ei]l |della )?(?:abit[oi]|abbigliamento|moda|cap[oi]|accessori)|outfit|guardarob[ae]|abbigliamento|vestir[ei]|indoss\w*|abbina\w*|tailoring|sartoria|menswear|womenswear"),
-        (3, r"abit[oi]|cappott[oi]|blazer|camici[ae]|pantalon[ei]|gonn[ae]|giacc[ae]|giacche|giacchett[ae]|jeans|trench|décolleté|scarpe|calzature|bors[ae]|gioiell[oi]|anell[oi]|orologi(?:o)?|accessori|profum[oi]|make[- ]?up|skincare|maglieria|tessut[oi]"),
+        (3, r"abit[oi]|cappott[oi]|blazer|camici[ae]|pantalon[ei]|gonn[ae]|giacc[ae]|giacche|giacchett[ae]|jeans|trench|décolleté|scarpe|calzature|bors[ae]|gioiell[oi]|anell[oi]|accessori|profum[oi]|make[- ]?up|skincare|maglieria|tessut[oi]"),
         (2, r"moda|fashion|maison|stilist[ai]|beauty|lusso|collezion[ei]"),
     ),
     "Streetwear": (
@@ -53,7 +53,7 @@ _SIGNALS = {
     ),
     "Art & Culture": (
         (6, r"(?:una|la|della|alla|nella|questa|nuova|grande|prima|ultima|in) mostra|mostra (?:di|dedicata|immersiva|retrospettiva|curata)|mostre|esposizion[ei] artistich[ae]|muse[oi]|galleri[ae] d['’]arte|biennal[ei]|retrospettiv[ae]|vernissage|installazion[ei] artistich[ei]|mural[ei]|collezion[ei] di (?:opere|dipinti|sculture)|partecipazione culturale|patrimonio culturale"),
-        (4, r"cinema|film|biopic|regista|fotografi[ae]|fotograf[oi]|letteratura|romanzo|teatro|festival|concert[oi]|album|musica|hip[- ]?hop|fumett[oi]|documentari[oi]|restauro|opere d['’]arte|quadri|dipint[oi]"),
+        (4, r"cinema|film|biopic|regista|fotografi[ae]|fotograf[oi]|letteratura|romanzo|teatro|festival|concert[oi]|album|musica|hip[- ]?hop|fumett[oi]|documentari[oi]|restaur\w*|opere d['’]arte|quadri|dipint[oi]"),
         (3, r"arte|artist[ai]|cultur[ae]|cultural[ei]|galleri[ae]|curator[ei]|curatric[ei]|scultur[ae]|tele|bibliotech[ae]|coreografi[ae]"),
     ),
     "Technology": (
