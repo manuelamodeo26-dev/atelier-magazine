@@ -275,6 +275,12 @@
     requestAnimationFrame(()=>searchInput.focus());
   });
   searchInput.addEventListener('input',renderSearchResults);
+  searchDialog.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&searchDialog.open){
+      event.preventDefault();
+      searchDialog.close();
+    }
+  });
   searchDialog.addEventListener('click',event=>{
     if(event.target===searchDialog)searchDialog.close();
   });
