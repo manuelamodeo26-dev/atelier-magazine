@@ -6,7 +6,8 @@
   const searchDialog=$('#search-dialog'), searchInput=$('#search-input'), searchResults=$('#search-results');
   const allowedFilters=new Set([...filters.querySelectorAll('[data-filter]')].map(button=>button.dataset.filter));
   const initialParams=new URLSearchParams(location.search);
-  let articles=[], activeFilter=allowedFilters.has(initialParams.get('tema'))?initialParams.get('tema'):'Tutti',
+  const requestedFilter=initialParams.get('tema')==='Streetwear'?'Fashion':initialParams.get('tema');
+  let articles=[], activeFilter=allowedFilters.has(requestedFilter)?requestedFilter:'Tutti',
       archiveSort=initialParams.get('ordine')==='oldest'?'oldest':'recent',
       archiveView=initialParams.get('vista')==='list'?'list':'grid',
       showAll=initialParams.get('tutti')==='1', loadFailed=false, loaded=false;
@@ -101,7 +102,8 @@
   }
   function byDate(a,b){return (Date.parse(b.date)||0)-(Date.parse(a.date)||0);}
   function visibleArticles(){
-    return articles.filter(a=>activeFilter==='Tutti'||categoryOf(a.category)===activeFilter)
+    return articles.filter(a=>activeFilter==='Tutti'||categoryOf(a.category)===activeFilter||
+      (activeFilter==='Fashion'&&categoryOf(a.category)==='Streetwear'))
       .sort((a,b)=>archiveSort==='oldest'?-byDate(a,b):byDate(a,b));
   }
   function updateArchiveControls(){
