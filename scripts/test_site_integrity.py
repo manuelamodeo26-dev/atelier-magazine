@@ -182,5 +182,36 @@ class MigrationRepositoryTests(unittest.TestCase):
             self.assertTrue(path.read_text(encoding="utf-8").strip(), path.name)
 
 
+
+class ServiceWorkerOfflineTests(unittest.TestCase):
+    def test_core_cache_includes_all_local_pages_and_styles(self):
+        source = (ROOT / "sw.js").read_text(encoding="utf-8")
+        match = re.search(r"const CORE = \[(.*?)\];", source, re.S)
+        self.assertIsNotNone(match, "Service worker: elenco CORE non trovato")
+        cached = set(re.findall(r"'([^']+)'", match.group(1)))
+        required = {"./" + path.name for pattern in ("*.html", "*.css")
+                    for path in ROOT.glob(pattern)}
+        self.assertTrue(required.issubset(cached),
+                        "Risorse non precaricate: " + ", ".join(sorted(required - cached)))
+
+    def test_core_cache_includes_all_local_application_scripts(self):
+        source = (ROOT / "sw.js").read_text(encoding="utf-8")
+        match = re.search(r"const CORE = \[(.*?)\];", source, re.S)
+        self.assertIsNotNone(match)
+        cached = set(re.findall(r"'([^']+)'", match.group(1)))
+        required = {"./" + path.name for path in ROOT.glob("*.js")
+                    if path.name != "sw.js"}
+        self.assertTrue(required.issubset(cached),
+                        "Script non precaricati: " + ", ".join(sorted(required - cached)))
+
+    def test_cache_lookup_ignores_asset_version_query_strings(self):
+        source = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertGreaterEqual(
+            source.count("caches.match(request, { ignoreSearch: true })"), 2,
+            "Le risorse con query di cache-busting devono funzionare anche offline."
+        )
+
+
 if __name__ == "__main__":
     main()
+    unittest.main(argv=["test_site_integrity.py"], exit=False)
