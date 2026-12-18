@@ -1,5 +1,5 @@
-const CACHE = 'atelier-v22';
-const CORE = ['./', './index.html', './account.html', './style.css', './app.js', './account.js', './supabase-config.js', './article.html', './article-page.js', './data/articles.json', './manifest.webmanifest', './favicon.svg', './community.html', './community.css', './community.js', './atelier-hub.html', './atelier-hub.css', './atelier-hub.js'];
+const CACHE = 'atelier-v23';
+const CORE = ['./', './index.html', './account.html', './article.html', './community.html', './atelier-hub.html', './ghost.html', './settings.html', './style.css', './community.css', './atelier-hub.css', './ghost.css', './settings.css', './app.js', './account.js', './article-page.js', './community.js', './atelier-hub.js', './ghost.js', './settings.js', './supabase-config.js', './data/articles.json', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -37,7 +37,7 @@ self.addEventListener('fetch', event => {
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(request);
+          const cached = await caches.match(request, { ignoreSearch: true });
           if (cached) return cached;
           if (request.mode === 'navigate') {
             const home = await caches.match('./index.html');
@@ -52,5 +52,5 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
+  event.respondWith(caches.match(request, { ignoreSearch: true }).then(cached => cached || fetch(request)));
 });
