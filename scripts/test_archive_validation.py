@@ -123,6 +123,15 @@ class ArchiveValidationTests(unittest.TestCase):
         _, warnings = validate_payload(self.payload())
         self.assertTrue(any("Immagini non verificate: 1/1" in warning for warning in warnings))
 
+    def test_not_selected_metadata_is_valid_but_not_publishable(self):
+        payload = self.payload()
+        for field in ("editorial_summary", "editorial_level", "editorial_word_count"):
+            payload["articles"][0].pop(field, None)
+        payload["articles"][0]["editorial_status"] = "not_selected"
+        errors, warnings = validate_payload(payload)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("non pubblicabili" in warning for warning in warnings))
+
     def test_rejects_unknown_editorial_category(self):
         payload = self.payload()
         payload["articles"][0]["category"] = "Uncategorized"
