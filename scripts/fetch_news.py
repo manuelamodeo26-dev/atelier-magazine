@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 from PIL import Image
 import editorial_summary
 from editorial_categories import classify_article, infer_category, source_category
+from editorial_selection import editorial_priority, select_summary_candidates, bounded_archive, MIN_PRIORITY
 from editorial_summary import fetch_article_text, generate_editorial_summary, is_valid_editorial_summary
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,7 +33,8 @@ FEEDS = [
 MAX_PER_FEED = 18
 MAX_ARTICLES = 180
 MAX_AGE_DAYS = 120
-MAX_SUMMARIES_PER_RUN = 12  # Keep each editorial backfill batch bounded; continue on the next scheduled run.
+MAX_SUMMARIES_PER_RUN = 2  # Maximum validated new articles; never fill with weak stories.
+MAX_CANDIDATES_PER_RUN = 4  # Bound source-fetch attempts as well as paid/API calls.
 EDITORIAL_REBUILD_VERSION = "2026-12-01-atelier-editorial-v4"
 MAX_IMAGE_BACKFILLS_PER_RUN = 18
 IMAGE_BACKFILL_RETRY_HOURS = 12
@@ -70,20 +72,6 @@ def is_relevant(article):
     return not EXCLUDED_CONTENT.search(text)
 
 
-
-
-def select_summary_candidates(new_candidates, older_candidates, limit):
-    """Balance fresh coverage with gradual improvement of the existing archive."""
-    if limit <= 0:
-        return []
-    if not new_candidates:
-        return older_candidates[:limit]
-    if not older_candidates:
-        return new_candidates[:limit]
-    selected = new_candidates[:1]
-    selected.extend(older_candidates[:limit - len(selected)])
-    remaining = new_candidates[1:] + older_candidates[len(selected) - 1:]
-    return selected + remaining[:limit - len(selected)]
 
 
 def editorial_source_material(article, fetched_text):
@@ -599,8 +587,7 @@ def load_previous():
 
         # Persist archive cleanup even when every RSS feed is temporarily down
         # or no new story arrives. Otherwise excluded legacy stories reappear.
-        cleaned = sorted(previous.values(),
-                         key=lambda item: item.get("date") or "0000", reverse=True)[:MAX_ARTICLES]
+        cleaned = bounded_archive(previous.values(), MAX_ARTICLES)
         cleaned_snapshot = json.dumps(cleaned, ensure_ascii=False, sort_keys=True)
         if cleaned_snapshot != original_snapshot:
             payload["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -639,7 +626,7 @@ def main():
     # Capture an immutable baseline before any in-place enrichment or AI work.
     # Comparing live dictionaries against themselves misses mutations.
     previous_snapshot = json.dumps(
-        sorted(previous.values(), key=lambda item: item.get("date") or "0000", reverse=True)[:MAX_ARTICLES],
+        bounded_archive(previous.values(), MAX_ARTICLES),
         ensure_ascii=False,
         sort_keys=True,
     )
@@ -676,7 +663,6 @@ def main():
     seen_urls = set(previous)
     added = 0
     duplicates = 0
-    new_article_urls = set()
     for article in fresh:
         url = canonical_url(article.get("url"))
         if not url:
@@ -697,7 +683,6 @@ def main():
                 existing["author"] = article["author"]
             continue
         seen_urls.add(url)
-        new_article_urls.add(url)
         merged[url] = article
         added += 1
     print(f"Nuovi articoli: {added}; già presenti/duplicati ignorati: {duplicates}.")
@@ -715,8 +700,7 @@ def main():
         except (TypeError, ValueError):
             continue
         recent.append(item)
-    articles = sorted(recent,
-                      key=lambda item: item.get("date") or "0000", reverse=True)[:MAX_ARTICLES]
+    articles = bounded_archive(recent, MAX_ARTICLES)
 
     new_urls = {canonical_url(item.get("url")) for item in fresh}
 
@@ -753,75 +737,89 @@ def main():
             if not article.get("author") and metadata.get("author"):
                 article["author"] = metadata["author"]
 
-    # Process existing articles even when RSS has no new entries. Publisher
-    # excerpts are metadata only and are never substituted for editorial copy.
+    # Prioritize actual editorial news before any AI request, including backlog.
+    # Previously published articles remain intact; low-priority metadata stays
+    # in the archive and can be reconsidered if a publisher enriches it.
+    now = datetime.now(timezone.utc)
+    eligible = []
+    not_selected = 0
+    for article in articles:
+        if article.get("editorial_summary"):
+            continue
+        article["category"] = classify_article(article)
+        if editorial_priority(article) < MIN_PRIORITY:
+            article["editorial_status"] = "not_selected"
+            not_selected += 1
+            continue
+        if article.get("editorial_status") == "not_selected":
+            article["editorial_status"] = "pending"
+        if summary_retry_due(article, now):
+            eligible.append(article)
+
+    editorial_summary.reset_generation_metrics()
+    generation = {"eligible": len(eligible), "not_selected": not_selected,
+                  "candidates_attempted": 0, "source_insufficient": 0,
+                  "validated_articles": 0}
     editorial_api_retry_after = prior_payload.get("editorial_api_retry_after")
     has_ai_provider = bool(os.getenv("GROQ_API_KEY", "").strip() or os.getenv("GEMINI_API_KEY", "").strip())
-    # Gemini fallback is attempted within one generation attempt. A persisted
-    # global cooldown means every configured provider has already been exhausted.
     editorial_api_ready = editorial_ai_ready(editorial_api_retry_after)
     if has_ai_provider and editorial_api_ready:
-        now = datetime.now(timezone.utc)
-        new_candidates = sorted(
-            (item for item in articles
-             if canonical_url(item.get("url")) in new_article_urls
-             and not item.get("editorial_summary")
-             and summary_retry_due(item, now)),
-            key=lambda item: item.get("date") or "0000",
-            reverse=True,
-        )
-        older_candidates = sorted(
-            (item for item in articles
-             if canonical_url(item.get("url")) not in new_article_urls
-             and not item.get("editorial_summary")
-             and summary_retry_due(item, now)),
-            key=lambda item: item.get("date") or "9999",
-            reverse=False,
-        )
-        candidates = select_summary_candidates(new_candidates, older_candidates, MAX_SUMMARIES_PER_RUN)
-        print("Sintesi AI in coda: {} (massimo {} per esecuzione).".format(len(candidates), MAX_SUMMARIES_PER_RUN))
+        candidates = select_summary_candidates(eligible, MAX_CANDIDATES_PER_RUN)
+        print("Selezione editoriale: {} candidati prioritari, {} esclusi; massimo {} pubblicazioni e {} chiamate API per esecuzione.".format(
+            len(eligible), not_selected, MAX_SUMMARIES_PER_RUN, editorial_summary.MAX_API_REQUESTS_PER_RUN))
         for article in candidates:
+            if generation["validated_articles"] >= MAX_SUMMARIES_PER_RUN or not editorial_summary.api_budget_available():
+                break
+            generation["candidates_attempted"] += 1
             fetched_text = fetch_article_text(article.get("url", ""))
             source_text, source_kind = editorial_source_material(article, fetched_text)
+            if source_kind == "insufficient":
+                generation["source_insufficient"] += 1
+                article["editorial_status"] = "source_unavailable"
+                article["editorial_attempted_at"] = now.isoformat()
+                article["editorial_retry_after"] = (now + timedelta(hours=24)).isoformat()
+                print("Fonte insufficiente: nessuna chiamata API — {}.".format(str(article.get("title") or "")[:90]))
+                continue
             if source_kind == "publisher_feed_description":
-                print("Pagina non disponibile in forma completa: uso la descrizione estesa della fonte RSS — {}.".format(
-                    str(article.get("title") or "")[:90]
-                ))
+                print("Uso la descrizione estesa della fonte RSS — {}.".format(str(article.get("title") or "")[:90]))
             summary, level = generate_editorial_summary(article, source_text)
             if summary:
                 article["editorial_summary"] = summary
                 article["editorial_level"] = level
-                article["editorial_word_count"] = len(re.findall(r"\b[\wÀ-ÖØ-öø-ÿ’'-]+\b", summary, flags=re.UNICODE))
+                article["editorial_word_count"] = editorial_summary._word_count(summary)
                 article["editorial_status"] = "ready"
                 article.pop("editorial_retry_after", None)
                 article.pop("editorial_attempted_at", None)
+                generation["validated_articles"] += 1
                 print("Sintesi editoriale generata: {}".format(article.get("title", "")[:90]))
             else:
                 attempted_at = datetime.now(timezone.utc)
                 article["editorial_attempted_at"] = attempted_at.isoformat()
-                article["editorial_status"] = (
-                    "source_unavailable" if len(source_text.strip()) < 1000
-                    else "generation_deferred"
-                )
+                article["editorial_status"] = "source_unavailable" if editorial_summary.SOURCE_DECLINED_FOR_ARTICLE else "generation_deferred"
+                if editorial_summary.SOURCE_DECLINED_FOR_ARTICLE:
+                    generation["source_insufficient"] += 1
                 global_retry_after = editorial_global_retry_after(attempted_at)
-                if editorial_summary.QUOTA_EXHAUSTED_FOR_RUN:
+                if global_retry_after:
                     article["editorial_retry_after"] = global_retry_after
                     prior_payload["editorial_api_retry_after"] = global_retry_after
-                    print("Quota AI esaurita: sospendo la coda editoriale per 24 ore.")
+                    print("Provider o quota non disponibili: sospendo la coda fino a {}.".format(global_retry_after))
                     break
-                article["editorial_retry_after"] = (attempted_at + timedelta(hours=EDITORIAL_PROVIDER_RETRY_HOURS)).isoformat()
-                if editorial_summary.AI_PROVIDER_UNAVAILABLE_FOR_RUN:
-                    prior_payload["editorial_api_retry_after"] = global_retry_after
-                    print("Provider AI non disponibile: sospendo la coda editoriale per 12 ore.")
+                if not editorial_summary.api_budget_available():
+                    print("Budget di richieste della sessione raggiunto.")
                     break
-                print("Sintesi editoriale rinviata per 12 ore: {}".format(article.get("title", "")[:90]))
-    elif has_ai_provider and not editorial_api_ready:
+                retry_hours = 24 if editorial_summary.SOURCE_DECLINED_FOR_ARTICLE else EDITORIAL_PROVIDER_RETRY_HOURS
+                article["editorial_retry_after"] = (attempted_at + timedelta(hours=retry_hours)).isoformat()
+                print("Sintesi rinviata per {} ore: {}".format(retry_hours, article.get("title", "")[:90]))
+    elif has_ai_provider:
         print("Quota AI in pausa fino a {}: evito richieste inutili.".format(editorial_api_retry_after))
     else:
-        for article in articles:
-            if not article.get("editorial_summary"):
-                article["editorial_status"] = "generation_deferred"
+        for article in eligible:
+            article["editorial_status"] = "generation_deferred"
         print("Nessun provider AI configurato: nessun estratto viene promosso ad articolo editoriale.")
+    generation.update(editorial_summary.generation_metrics())
+    print("Diagnostica editoriale: " + json.dumps(generation, ensure_ascii=False, sort_keys=True))
+    # Retain the last actual measurement when a scheduled run is on cooldown.
+    last_generation = generation if generation["candidates_attempted"] else prior_payload.get("editorial_generation", generation)
 
     # Verify images for new articles and the bounded archive backfill batch.
     new_urls = {canonical_url(item.get("url")) for item in fresh}
@@ -850,7 +848,7 @@ def main():
         try:
             with open(OUT, encoding="utf-8") as file:
                 current_payload = json.load(file)
-            if current_payload.get("feed_status") == feed_status and current_payload.get("feeds_ok") == successful_feeds:
+            if current_payload.get("feed_status") == feed_status and current_payload.get("feeds_ok") == successful_feeds and current_payload.get("editorial_generation") == last_generation:
                 print(f"Nessuna modifica: {len(articles)} articoli già archiviati.")
                 return
         except (OSError, ValueError, TypeError):
@@ -860,6 +858,7 @@ def main():
     payload = {
         "editorial_rebuild_version": EDITORIAL_REBUILD_VERSION,
         "editorial_api_retry_after": prior_payload.get("editorial_api_retry_after", ""),
+        "editorial_generation": last_generation,
         "archive_reset_at": archive_reset_at,
         "archive_status": archive_status_from_previous(prior_payload, len(articles), successful_feeds),
         "updated_at": datetime.now(timezone.utc).isoformat(),
