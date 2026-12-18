@@ -1,5 +1,5 @@
-const CACHE = 'atelier-v23';
-const CORE = ['./', './index.html', './account.html', './article.html', './community.html', './atelier-hub.html', './ghost.html', './settings.html', './style.css', './community.css', './atelier-hub.css', './ghost.css', './settings.css', './app.js', './account.js', './article-page.js', './community.js', './atelier-hub.js', './ghost.js', './settings.js', './supabase-config.js', './data/articles.json', './manifest.webmanifest', './favicon.svg'];
+const CACHE = 'atelier-v24';
+const CORE = ['./', './index.html', './account.html', './article.html', './community.html', './atelier-hub.html', './ghost.html', './settings.html', './style.css', './ui.css', './ui.js', './community.css', './atelier-hub.css', './ghost.css', './settings.css', './app.js', './account.js', './article-page.js', './community.js', './atelier-hub.js', './ghost.js', './settings.js', './supabase-config.js', './data/articles.json', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

@@ -3,7 +3,7 @@
 const content=document.getElementById('article-content');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inlineText=v=>esc(v).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
-const url=v=>{try{const u=new URL(String(v||''),location.href);return ['http:','https:'].includes(u.protocol)&&String(v||'').trim()!=='#'?u.href:'';}catch(_){return '';}};
+const url=v=>{try{const raw=String(v||'').trim();if(!raw)return '';const u=new URL(raw,location.href);return ['http:','https:'].includes(u.protocol)&&String(v||'').trim()!=='#'?u.href:'';}catch(_){return '';}};
 const cat=v=>({'Fashion':'Moda','Streetwear':'Streetwear','Design':'Design','Art & Culture':'Arte e cultura','Technology':'Tecnologia','Architecture':'Architettura','Business':'Impresa','Lifestyle':'Stili di vita','Journal':'Rivista'})[v]||v||'Rivista';
 const fallbackPhotos={
 Fashion:['photo-1529139574466-a303027c1d8b','photo-1483985988355-763728e1935b','photo-1490481651871-ab68de25d43d'],
@@ -76,15 +76,15 @@ const ogDescription=document.querySelector('meta[property="og:description"]');
 if(ogDescription)ogDescription.content=description;
 const ogUrl=document.querySelector('meta[property="og:url"]');
 if(ogUrl)ogUrl.content=location.href;
-const ogImage=document.querySelector('meta[property="og:image"]');
-if(ogImage){if(imageInfo.sourceImage)ogImage.content=image;else ogImage.remove();}
+let ogImage=document.querySelector('meta[property="og:image"]');
+if(imageInfo.sourceImage&&imageInfo.verified){if(!ogImage){ogImage=document.createElement('meta');ogImage.setAttribute('property','og:image');document.head.appendChild(ogImage);}ogImage.content=image;}else ogImage?.remove();
 document.getElementById('article-number').textContent=category.toLocaleUpperCase('it');
 document.dispatchEvent(new Event('atelier:article-rendered'));
 }
 async function init(){
 const id=new URLSearchParams(location.search).get('id');
 if(!id){fail('Apri un articolo dalla homepage o dalla ricerca.');return;}
-try{const r=await fetch('./data/articles.json',{cache:'no-store'});if(!r.ok)throw new Error('Archivio momentaneamente non raggiungibile.');const data=await r.json();const a=(data.articles||[]).find(item=>(item.id||item.url)===id);if(!a)throw new Error('Questo contenuto potrebbe essere stato rimosso o aggiornato.');if(!isPublishableArticle(a))throw new Error('Testo non pubblicato: non ha superato i controlli editoriali ATELIER.');render(a);}
+try{const r=await fetch('./data/articles.json',{cache:'no-store'});if(!r.ok)throw new Error('Archivio momentaneamente non raggiungibile.');const data=await r.json();if(data.archive_status!=='active')throw new Error('L’archivio editoriale è temporaneamente non disponibile.');const a=(data.articles||[]).find(item=>(item.id||item.url)===id);if(!a)throw new Error('Questo contenuto potrebbe essere stato rimosso o aggiornato.');if(!isPublishableArticle(a))throw new Error('Testo non pubblicato: non ha superato i controlli editoriali ATELIER.');render(a);}
 catch(e){fail(e.message||'Errore durante il caricamento.');}
 }
 function returnToArticleOrigin(){
@@ -92,7 +92,7 @@ function returnToArticleOrigin(){
   try{origin=sessionStorage.getItem('atelier-article-origin')||'';}catch(_){}
   const previous=document.referrer;
   if(previous){try{const ref=new URL(previous);if(ref.origin===location.origin&&history.length>1){history.back();return;}}catch(_){}}
-  if(origin&&origin.startsWith('/')){location.href=origin+'#latest';return;}
+  if(origin&&origin.startsWith('/')){try{const target=new URL(origin,location.origin);if(target.origin===location.origin){if(!target.hash)target.hash='latest';location.href=target.href;return;}}catch(_){}}
   location.href='./#latest';
 }
 document.addEventListener('click',event=>{if(event.target.closest?.('#article-inline-back,#article-back'))returnToArticleOrigin();});
