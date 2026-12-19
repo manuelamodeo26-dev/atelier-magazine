@@ -36,6 +36,7 @@ class SitemapTests(unittest.TestCase):
         invalid["editorial_summary"] = "Testo troppo breve."
         invalid["editorial_word_count"] = 3
         xml = build_sitemap({
+            "archive_status": "active",
             "updated_at": "2026-11-16T19:07:49Z",
             "articles": [first, second, pending, invalid],
         })
@@ -59,6 +60,7 @@ class SitemapTests(unittest.TestCase):
         empty = ready_article("")
         empty["url"] = ""
         xml = build_sitemap({
+            "archive_status": "active",
             "updated_at": "2026-11-16",
             "articles": [
                 duplicate,
@@ -73,8 +75,13 @@ class SitemapTests(unittest.TestCase):
         self.assertEqual(len(locs), 4)
         self.assertEqual(locs.count(BASE_URL + "article.html?id=same"), 1)
 
+    def test_maintenance_does_not_index_articles(self):
+        xml = build_sitemap({"archive_status": "maintenance", "articles": [ready_article("story")]})
+        self.assertNotIn("article.html?id=", xml)
+
     def test_sitemap_xml_is_well_formed_and_uses_fallback_lastmod(self):
         root = ET.fromstring(build_sitemap({
+            "archive_status": "active",
             "updated_at": "2026-11-16T19:07:49Z",
             "articles": [ready_article("story", "")],
         }))

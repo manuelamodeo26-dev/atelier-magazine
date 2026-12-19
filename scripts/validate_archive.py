@@ -93,6 +93,8 @@ def validate_payload(payload):
         editorial_status = article.get("editorial_status", "pending")
         if editorial_status not in ("pending", "ready", "source_unavailable", "generation_deferred"):
             errors.append(label + "stato editoriale non riconosciuto.")
+        if editorial_status != "ready" or not summary:
+            errors.append(label + "record non pubblicabile: conservare in coda, non nell’archivio pubblico.")
         if summary:
             if not is_valid_editorial_summary(summary, article.get("editorial_level")):
                 errors.append(label + "sintesi editoriale fuori standard.")

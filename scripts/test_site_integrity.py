@@ -208,8 +208,10 @@ class ServiceWorkerOfflineTests(unittest.TestCase):
 
     def test_cache_lookup_ignores_asset_version_query_strings(self):
         source = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("cacheKey.search = '';", source)
+        self.assertIn("cache.put(cacheKey.href, copy)", source)
         self.assertGreaterEqual(
-            source.count("caches.match(request, { ignoreSearch: true })"), 2,
+            source.count("cache.match(cacheKey.href)"), 2,
             "Le risorse con query di cache-busting devono funzionare anche offline."
         )
 

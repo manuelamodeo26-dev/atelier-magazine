@@ -20,6 +20,7 @@ from editorial_summary import fetch_article_text, generate_editorial_summary, is
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "articles.json")
+QUEUE = os.path.join(ROOT, "_editorial", "queue.json")
 FEEDS = [
     ("https://www.vogue.it/feed/rss", "Fashion"),
     ("https://www.pambianconews.com/feed/", "Fashion"),
@@ -30,9 +31,10 @@ FEEDS = [
 MAX_PER_FEED = 18
 MAX_ARTICLES = 180
 MAX_AGE_DAYS = 120
-MAX_SUMMARIES_PER_RUN = 12  # Keep each editorial backfill batch bounded; continue on the next scheduled run.
+MAX_SUMMARIES_PER_RUN = 4  # Reserve provider budget for the strongest stories.
+MAX_QUEUE = 48
 EDITORIAL_REBUILD_VERSION = "2026-12-01-atelier-editorial-v4"
-MAX_IMAGE_BACKFILLS_PER_RUN = 18
+MAX_IMAGE_BACKFILLS_PER_RUN = 12
 IMAGE_BACKFILL_RETRY_HOURS = 12
 EDITORIAL_QUOTA_RETRY_HOURS = 24
 EDITORIAL_PROVIDER_RETRY_HOURS = 6
@@ -76,7 +78,7 @@ def editorial_priority(article):
     score = 0
     if re.search(r"\b(?:mostr[ae]|muse[oi]|restauro|sfilat[ae]|fatturat[oi]|acquisizion[ei]|architettur\w*|designer|direzione creativa|retrospettiva|innovazione)\b", title, re.I):
         score += 5
-    if re.search(r"\b(?:come abbinare|come indossare|idee outfit|modelli di tendenza|consigli|shopping)\b", title, re.I):
+    if re.search(r"\b(?:come abbinare|come indossare|idee outfit|modelli di tendenza|consigli|shopping|idee per arredare|idee regalo|trucco occhi|tavola di Natale|i migliori)\b", title, re.I):
         score -= 4
     return score
 
@@ -553,105 +555,129 @@ def parse_feed(feed_url, category):
                     print(f"Feed non disponibile {candidate_url}: {exc}")
     return [], False, last_error
 
-def load_previous():
-    try:
-        with open(OUT, encoding="utf-8") as file:
-            payload = json.load(file)
-        articles = payload.get("articles", [])
-        if not isinstance(articles, list):
-            return {}
-        original_snapshot = json.dumps(articles, ensure_ascii=False, sort_keys=True)
-        reset_at = payload.get("archive_reset_at")
-        previous = {}
-        cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
-        for item in articles:
-            if not isinstance(item, dict) or item.get("language") != "it":
-                continue
-            if not is_after_archive_reset(item, reset_at):
-                continue
-            if not is_relevant(item):
-                continue
-            if item.get("editorial_status") == "ready" and not str(item.get("editorial_summary") or "").strip():
-                print("Stato editoriale incoerente: testo mancante, articolo rimesso in coda — {}.".format(
-                    str(item.get("title") or "")[:90]
-                ))
-                item["editorial_status"] = "pending"
-                item.pop("editorial_level", None)
-                item.pop("editorial_word_count", None)
-            if item.get("editorial_summary") and not is_valid_editorial_summary(
-                item.get("editorial_summary"), item.get("editorial_level")
-            ):
-                print("Sintesi editoriale non conforme: verrà rigenerata — {}.".format(
-                    str(item.get("title") or "")[:90]
-                ))
-                for key in ("editorial_summary", "editorial_level", "editorial_word_count"):
-                    item.pop(key, None)
-                # Requeue legacy summaries immediately; future failed attempts
-                # receive a cooldown in the generation loop below.
-                item.pop("editorial_attempted_at", None)
-                item.pop("editorial_retry_after", None)
-            item["category"] = classify_article(
-                item, summary=item.get("editorial_summary", "") if item.get("editorial_status") == "ready" else ""
-            )
-            url = canonical_url(item.get("url"))
-            if not url:
-                continue
-            try:
-                published = datetime.fromisoformat((item.get("date") or "").replace("Z", "+00:00"))
-                if published.tzinfo is None:
-                    published = published.replace(tzinfo=timezone.utc)
-                if published < cutoff:
-                    continue
-            except (TypeError, ValueError):
-                continue
-            previous[url] = item
+def publishable(article):
+    summary = article.get("editorial_summary")
+    return (
+        article.get("editorial_status") == "ready"
+        and is_valid_editorial_summary(summary, article.get("editorial_level"))
+        and type(article.get("editorial_word_count")) is int
+        and article["editorial_word_count"] == editorial_summary._word_count(summary)
+    )
 
-        # Persist archive cleanup even when every RSS feed is temporarily down
-        # or no new story arrives. Otherwise excluded legacy stories reappear.
-        cleaned = sorted(previous.values(),
-                         key=lambda item: item.get("date") or "0000", reverse=True)[:MAX_ARTICLES]
-        cleaned_snapshot = json.dumps(cleaned, ensure_ascii=False, sort_keys=True)
-        if cleaned_snapshot != original_snapshot:
-            payload["updated_at"] = datetime.now(timezone.utc).isoformat()
-            payload["articles"] = cleaned
-            temporary = OUT + ".tmp"
-            with open(temporary, "w", encoding="utf-8") as file:
-                json.dump(payload, file, ensure_ascii=False, indent=2)
-                file.write("\n")
-            os.replace(temporary, OUT)
-            print("Archivio ripulito: rimossi {} contenuti non pertinenti, non validi o scaduti.".format(
-                len(articles) - len(previous)
-            ))
-        return previous
-    except (OSError, ValueError, TypeError):
-        return {}
+
+def has_source_support(summary, source_text):
+    """Reject clear factual/copying anomalies; this is not full fact-checking."""
+    if not isinstance(summary, str) or not source_text:
+        return False
+    def tokens(value):
+        return re.findall(r"\w+", value.casefold(), flags=re.UNICODE)
+    # Numbers absent from the source are not eligible for automatic publication.
+    source_numbers = set(re.findall(r"\d+", source_text))
+    if not set(re.findall(r"\d+", summary)).issubset(source_numbers):
+        return False
+    paragraphs = [tuple(tokens(p)) for p in re.split(r"\n\s*\n", summary)]
+    if len(set(paragraphs)) != len(paragraphs):
+        return False
+    # Block substantial verbatim reuse rather than rewarding copied source text.
+    source_words = tokens(source_text)
+    summary_words = tokens(summary)
+    width = 18
+    spans = {tuple(source_words[i:i+width]) for i in range(len(source_words)-width+1)}
+    return not any(tuple(summary_words[i:i+width]) in spans
+                   for i in range(len(summary_words)-width+1))
+
+
+def candidate_rank(article):
+    """Prefer meaningful, recent reporting; never spend AI on shopping lists."""
+    return (editorial_priority(article), article.get("date") or "")
+
+
+def partition_archive(articles, previously_published):
+    """Keep approved texts public; new stories also require a verified photo."""
+    published, queued = [], []
+    for article in articles:
+        if publishable(article) and (article.get("image_verified") is True
+                                    or article.get("url") in previously_published):
+            published.append(article)
+        elif editorial_priority(article) >= 0:
+            queued.append(article)
+    published.sort(key=lambda item: item.get("date") or "", reverse=True)
+    queued.sort(key=candidate_rank, reverse=True)
+    return published[:MAX_ARTICLES], queued[:MAX_QUEUE]
+
+
+def read_payload(path, *, missing_ok=False):
+    """Fail closed on corrupt files rather than overwriting a healthy archive."""
+    try:
+        with open(path, encoding="utf-8") as file:
+            payload = json.load(file)
+    except FileNotFoundError:
+        if missing_ok:
+            return {}
+        raise
+    if not isinstance(payload, dict) or not isinstance(payload.get("articles"), list):
+        raise ValueError(f"Archivio non valido: {path}")
+    return payload
+
+
+def write_payload(path, payload):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    temporary = path + ".tmp"
+    with open(temporary, "w", encoding="utf-8") as file:
+        json.dump(payload, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    os.replace(temporary, path)
+
+
+def load_previous(payload=None):
+    if payload is None:
+        payload = read_payload(OUT, missing_ok=True)
+    reset_at = payload.get("archive_reset_at")
+    queue = read_payload(QUEUE, missing_ok=True)
+    queue_items = queue.get("articles", []) if queue.get("archive_reset_at") == reset_at else []
+    previous = {}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
+    # Public records win over duplicate queued records.
+    for item in queue_items + payload.get("articles", []):
+        if not isinstance(item, dict) or item.get("language") != "it":
+            continue
+        if not is_after_archive_reset(item, reset_at):
+            continue
+        already_ready = publishable(item)
+        if not already_ready and (not is_relevant(item) or editorial_priority(item) < 0):
+            continue
+        if not already_ready:
+            for key in ("editorial_summary", "editorial_level", "editorial_word_count"):
+                item.pop(key, None)
+            if item.get("editorial_status") not in ("generation_deferred", "source_unavailable"):
+                item["editorial_status"] = "pending"
+        item["category"] = classify_article(item, summary=item.get("editorial_summary", ""))
+        if item["category"] == "Streetwear":
+            item["category"] = "Fashion"
+        url = canonical_url(item.get("url"))
+        if not url:
+            continue
+        try:
+            published = datetime.fromisoformat((item.get("date") or "").replace("Z", "+00:00"))
+            if published.tzinfo is None:
+                published = published.replace(tzinfo=timezone.utc)
+            if published < cutoff:
+                continue
+        except (TypeError, ValueError):
+            continue
+        item["id"] = item["url"] = url
+        previous[url] = item
+    return previous
 
 
 def main():
-    previous = load_previous()
-    # One-time reset: rebuild every existing article in the new ATELIER editorial voice.
-    try:
-        with open(OUT, encoding="utf-8") as file:
-            prior_payload = json.load(file)
-    except (OSError, ValueError, TypeError):
-        prior_payload = {}
-    if prior_payload.get("editorial_rebuild_version") != EDITORIAL_REBUILD_VERSION:
-        prior_payload["editorial_api_retry_after"] = ""
-        reset_count = 0
-        for article in previous.values():
-            if article.get("editorial_summary"):
-                reset_count += 1
-            for key in ("editorial_summary", "editorial_level", "editorial_word_count",
-                        "editorial_attempted_at", "editorial_retry_after"):
-                article.pop(key, None)
-        print("Revisione editoriale completa avviata: {} testi precedenti da riscrivere.".format(reset_count))
-    # Capture an immutable baseline before any in-place enrichment or AI work.
-    # Comparing live dictionaries against themselves misses mutations.
-    previous_snapshot = json.dumps(
-        sorted(previous.values(), key=lambda item: item.get("date") or "0000", reverse=True)[:MAX_ARTICLES],
-        ensure_ascii=False,
-        sort_keys=True,
-    )
+    prior_payload = read_payload(OUT, missing_ok=True)
+    previous_snapshot = json.dumps(prior_payload.get("articles", []), ensure_ascii=False, sort_keys=True)
+    previously_published = {
+        canonical_url(item.get("url")) for item in prior_payload.get("articles", [])
+        if isinstance(item, dict) and publishable(item)
+    }
+    previous = load_previous(prior_payload)
     fresh = []
     successful_feeds = 0
     feed_status = []
@@ -692,8 +718,9 @@ def main():
             continue
         article["url"] = url
         article["id"] = url
-        if not is_relevant(article):
+        if not is_relevant(article) or editorial_priority(article) < 0:
             continue
+        article["editorial_status"] = "pending"
         article["category"] = classify_article(article)
         if url in seen_urls:
             duplicates += 1
@@ -724,19 +751,18 @@ def main():
         except (TypeError, ValueError):
             continue
         recent.append(item)
-    articles = sorted(recent,
-                      key=lambda item: item.get("date") or "0000", reverse=True)[:MAX_ARTICLES]
+    published_candidates, queued_candidates = partition_archive(recent, previously_published)
+    articles = published_candidates + queued_candidates
 
-    new_urls = {canonical_url(item.get("url")) for item in fresh}
 
     # Recheck every unverified archive image in bounded batches, including records
     # that already have an image URL and a complete excerpt. This prevents older
     # records from being skipped forever by metadata-only backfill filters.
     image_now = datetime.now(timezone.utc)
-    image_backfill_candidates = [
-        item for item in articles
-        if not item.get("image_verified") and image_backfill_due(item, image_now)
-    ][:MAX_IMAGE_BACKFILLS_PER_RUN]
+    image_backfill_candidates = sorted(
+        (item for item in articles if not item.get("image_verified") and image_backfill_due(item, image_now)),
+        key=lambda item: (publishable(item), *candidate_rank(item)), reverse=True
+    )[:MAX_IMAGE_BACKFILLS_PER_RUN]
     image_backfill_urls = {
         canonical_url(item.get("url")) for item in image_backfill_candidates
         if canonical_url(item.get("url"))
@@ -762,6 +788,19 @@ def main():
             if not article.get("author") and metadata.get("author"):
                 article["author"] = metadata["author"]
 
+    # Verify the bounded image batch before spending requests on editorial generation.
+    to_verify = [item for item in articles
+                 if canonical_url(item.get("url")) in image_backfill_urls
+                 and item.get("image") and not item.get("image_verified")]
+    if to_verify:
+        print(f"Verifica fotografica: {len(to_verify)} immagini da controllare.")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+            checked = list(executor.map(verify_image, to_verify))
+        checked_by_url = {item["url"]: item for item in checked}
+        articles = [checked_by_url.get(item["url"], item) for item in articles]
+        valid_images = sum(1 for item in articles if item.get("image_verified"))
+        print(f"Fotografie verificate: {valid_images}/{len(articles)} articoli.")
+
     # Process existing articles even when RSS has no new entries. Publisher
     # excerpts are metadata only and are never substituted for editorial copy.
     editorial_api_retry_after = prior_payload.get("editorial_api_retry_after")
@@ -775,6 +814,7 @@ def main():
             (item for item in articles
              if canonical_url(item.get("url")) in new_article_urls
              and not item.get("editorial_summary")
+             and item.get("image_verified") is True
              and summary_retry_due(item, now)),
             key=lambda item: item.get("date") or "0000",
             reverse=True,
@@ -783,11 +823,12 @@ def main():
             (item for item in articles
              if canonical_url(item.get("url")) not in new_article_urls
              and not item.get("editorial_summary")
+             and item.get("image_verified") is True
              and summary_retry_due(item, now)),
             key=lambda item: item.get("date") or "9999",
             reverse=False,
         )
-        candidates = sorted(new_candidates + older_candidates, key=editorial_priority, reverse=True)[:MAX_SUMMARIES_PER_RUN]
+        candidates = sorted(new_candidates + older_candidates, key=candidate_rank, reverse=True)[:MAX_SUMMARIES_PER_RUN]
         print("Sintesi AI in coda: {} (massimo {} per esecuzione).".format(len(candidates), MAX_SUMMARIES_PER_RUN))
         for article in candidates:
             fetched_text = fetch_article_text(article.get("url", ""))
@@ -797,10 +838,13 @@ def main():
                     str(article.get("title") or "")[:90]
                 ))
             summary, level = generate_editorial_summary(article, source_text)
+            if summary and not has_source_support(summary, " ".join((str(article.get("title") or ""), str(article.get("excerpt") or ""), source_text))):
+                print("Sintesi scartata: numeri non supportati, paragrafi ripetuti o testo copiato.")
+                summary = ""
             if summary:
                 article["editorial_summary"] = summary
                 article["editorial_level"] = level
-                article["editorial_word_count"] = len(re.findall(r"\b[\wÀ-ÖØ-öø-ÿ’'-]+\b", summary, flags=re.UNICODE))
+                article["editorial_word_count"] = editorial_summary._word_count(summary)
                 article["editorial_status"] = "ready"
                 article.pop("editorial_retry_after", None)
                 article.pop("editorial_attempted_at", None)
@@ -809,7 +853,7 @@ def main():
                 attempted_at = datetime.now(timezone.utc)
                 article["editorial_attempted_at"] = attempted_at.isoformat()
                 article["editorial_status"] = (
-                    "source_unavailable" if len(source_text.strip()) < 1000
+                    "source_unavailable" if len(source_text.strip()) < editorial_summary.MIN_SOURCE_CHARS
                     else "generation_deferred"
                 )
                 global_retry_after = editorial_global_retry_after(attempted_at)
@@ -821,9 +865,9 @@ def main():
                 article["editorial_retry_after"] = (attempted_at + timedelta(hours=EDITORIAL_PROVIDER_RETRY_HOURS)).isoformat()
                 if editorial_summary.AI_PROVIDER_UNAVAILABLE_FOR_RUN:
                     prior_payload["editorial_api_retry_after"] = global_retry_after
-                    print("Provider AI non disponibile: sospendo la coda editoriale per 12 ore.")
+                    print("Provider AI non disponibile: sospendo la coda editoriale per 6 ore.")
                     break
-                print("Sintesi editoriale rinviata per 12 ore: {}".format(article.get("title", "")[:90]))
+                print("Sintesi editoriale rinviata per 6 ore: {}".format(article.get("title", "")[:90]))
     elif has_ai_provider and not editorial_api_ready:
         print("Quota AI in pausa fino a {}: evito richieste inutili.".format(editorial_api_retry_after))
     else:
@@ -832,21 +876,6 @@ def main():
                 article["editorial_status"] = "generation_deferred"
         print("Nessun provider AI configurato: nessun estratto viene promosso ad articolo editoriale.")
 
-    # Verify images for new articles and the bounded archive backfill batch.
-    new_urls = {canonical_url(item.get("url")) for item in fresh}
-    to_verify = [item for item in articles
-                 if (canonical_url(item.get("url")) in new_urls
-                     or canonical_url(item.get("url")) in image_backfill_urls)
-                 and item.get("image") and not item.get("image_verified")]
-    if to_verify:
-        print(f"Verifica fotografica: {len(to_verify)} immagini da controllare.")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
-            checked = list(executor.map(verify_image, to_verify))
-        checked_by_url = {item["url"]: item for item in checked}
-        articles = [checked_by_url.get(item["url"], item) for item in articles]
-        valid_images = sum(1 for item in articles if item.get("image_verified"))
-        print(f"Fotografie verificate: {valid_images}/{len(articles)} articoli.")
-
     # Final classification uses the enriched metadata and any validated editorial
     # opening, including when a duplicate receives a better publisher description.
     for article in articles:
@@ -854,20 +883,25 @@ def main():
             article, summary=article.get("editorial_summary", "") if article.get("editorial_status") == "ready" else ""
         )
 
+    for article in articles:
+        if article["category"] == "Streetwear":
+            article["category"] = "Fashion"
+    articles, queued = partition_archive(articles, previously_published)
+    queue_payload = {"archive_reset_at": archive_reset_at, "articles": queued}
+    if read_payload(QUEUE, missing_ok=True) != queue_payload:
+        write_payload(QUEUE, queue_payload)
     current_snapshot = json.dumps(articles, ensure_ascii=False, sort_keys=True)
-    if current_snapshot == previous_snapshot:
-        try:
-            with open(OUT, encoding="utf-8") as file:
-                current_payload = json.load(file)
-            if current_payload.get("feed_status") == feed_status and current_payload.get("feeds_ok") == successful_feeds:
-                print(f"Nessuna modifica: {len(articles)} articoli già archiviati.")
-                return
-        except (OSError, ValueError, TypeError):
-            pass
-        print("Aggiorno soltanto lo stato diagnostico dei feed.")
+    if (current_snapshot == previous_snapshot
+            and prior_payload.get("feed_status") == feed_status
+            and prior_payload.get("feeds_ok") == successful_feeds
+            and prior_payload.get("editorial_api_retry_after", "") == editorial_api_retry_after
+            and prior_payload.get("editorial_queue_count") == len(queued)):
+        print(f"Nessuna modifica pubblica: {len(articles)} articoli, {len(queued)} in coda.")
+        return
 
     payload = {
         "editorial_rebuild_version": EDITORIAL_REBUILD_VERSION,
+        "editorial_queue_count": len(queued),
         "editorial_api_retry_after": prior_payload.get("editorial_api_retry_after", ""),
         "archive_reset_at": archive_reset_at,
         "archive_status": archive_status_from_previous(prior_payload, len(articles), successful_feeds),
@@ -882,12 +916,7 @@ def main():
         },
         "articles": articles,
     }
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    temporary = OUT + ".tmp"
-    with open(temporary, "w", encoding="utf-8") as file:
-        json.dump(payload, file, ensure_ascii=False, indent=2)
-        file.write("\n")
-    os.replace(temporary, OUT)
+    write_payload(OUT, payload)
     print(f"Archivio aggiornato: {len(articles)} articoli da {successful_feeds}/{len(FEEDS)} feed.")
 
 

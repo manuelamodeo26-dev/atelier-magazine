@@ -1,4 +1,4 @@
-const CACHE = 'atelier-v32';
+const CACHE = 'atelier-v33';
 const CORE = ['./', './index.html', './account.html', './article.html', './community.html', './atelier-hub.html', './ghost.html', './settings.html', './style.css', './ui.css', './ui.js', './community.css', './atelier-hub.css', './ghost.css', './settings.css', './editorial-policy.js', './app.js', './account.js', './article-page.js', './community.js', './atelier-hub.js', './ghost.js', './settings.js', './supabase-config.js', './data/articles.json', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {
@@ -23,6 +23,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const cacheKey = new URL(url);
+  cacheKey.search = '';
   const isArchive = url.pathname.endsWith('/data/articles.json');
   const isPageAsset = ['document', 'script', 'style'].includes(request.destination);
 
@@ -32,13 +34,13 @@ self.addEventListener('fetch', event => {
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
-            event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {}));
+            event.waitUntil(caches.open(CACHE).then(cache => cache.put(cacheKey.href, copy)).catch(() => {}));
           }
           return response;
         })
         .catch(async () => {
           const cache = await caches.open(CACHE);
-          const cached = await cache.match(request, { ignoreSearch: true });
+          const cached = await cache.match(cacheKey.href);
           if (cached) return cached;
           if (request.mode === 'navigate') {
             const home = await cache.match('./index.html');
@@ -53,5 +55,5 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  event.respondWith(caches.open(CACHE).then(cache => cache.match(request, { ignoreSearch: true })).then(cached => cached || fetch(request)));
+  event.respondWith(caches.open(CACHE).then(cache => cache.match(cacheKey.href)).then(cached => cached || fetch(request)));
 });

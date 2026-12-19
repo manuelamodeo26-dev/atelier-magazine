@@ -44,7 +44,7 @@ def build_sitemap(archive: dict) -> str:
     ]
     seen: set[str] = set()
 
-    for article in archive.get("articles", []):
+    for article in archive.get("articles", []) if archive.get("archive_status") == "active" else []:
         if not isinstance(article, dict) or not is_publishable_article(article):
             continue
         article_id = str(article.get("id") or article.get("url") or "").strip()
