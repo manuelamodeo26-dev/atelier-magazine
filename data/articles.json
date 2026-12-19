@@ -1,9 +1,9 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_api_retry_after": "2026-12-19T04:08:52.975294+00:00",
+  "editorial_api_retry_after": "2026-12-19T11:11:13.130778+00:00",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-18T22:08:55.196633+00:00",
+  "updated_at": "2026-12-19T05:11:13.688931+00:00",
   "feeds_ok": 5,
   "feeds_total": 5,
   "feed_status": [
@@ -22,7 +22,7 @@
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 5,
+      "articles": 7,
       "error": ""
     },
     {
@@ -41,9 +41,44 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 61
+    "verified_count": 63
   },
   "articles": [
+    {
+      "id": "https://www.ad-italia.it/article/museo-piu-grande-della-finlandia-emma-helsinki-anniversario-foto/",
+      "title": "Il Museo EMMA di Helsinki compie 20 anni: ecco perché visitarlo",
+      "excerpt": "Il più grande museo d’arte della Finlandia racconta il Paese attraverso ceramiche, tessuti, arte contemporanea e una casetta che sembra un disco volante.",
+      "author": "Valentina Lonati",
+      "category": "Art & Culture",
+      "source": "ad-italia.it",
+      "date": "2026-12-19T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/museo-piu-grande-della-finlandia-emma-helsinki-anniversario-foto/",
+      "image": "https://media-assets.ad-italia.it/photos/6b17d1cad61f0781d5d57847/16:9/w_1280,c_limit/Futuro-0918.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_attempted_at": "2026-12-19T05:11:13.130778+00:00",
+      "editorial_status": "generation_deferred",
+      "editorial_retry_after": "2026-12-19T11:11:13.130778+00:00",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
+    {
+      "id": "https://www.ad-italia.it/article/mobili-ikea-o-classici-del-design-perche-gli-appartamenti-di-carattere-abbinano-entrambi-arredamento/",
+      "title": "Mobili Ikea o classici del design? Perché gli appartamenti di carattere abbinano entrambi",
+      "excerpt": "Perché è meglio non prendere troppo sul serio la propria casa, perché i libri possono essere ordinati per colore e perché avere una libreria Ikea non significa avere poco gusto.",
+      "author": "Valerie Präkelt",
+      "category": "Design",
+      "source": "ad-italia.it",
+      "date": "2026-12-19T05:00:00+00:00",
+      "url": "https://www.ad-italia.it/article/mobili-ikea-o-classici-del-design-perche-gli-appartamenti-di-carattere-abbinano-entrambi-arredamento/",
+      "image": "https://media-assets.ad-italia.it/photos/6b0be0bdadf2e5e3e0dda74f/16:9/w_1280,c_limit/AD-PrinzPi18822_final.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp"
+    },
     {
       "id": "https://www.exibart.com/arte-contemporanea/una-mappa-luminosa-per-lantica-neapolis-gianluigi-maria-masucci-nella-basilica-di-san-paolo-maggiore/",
       "title": "Una mappa luminosa per l’antica Neapolis: Gianluigi Maria Masucci nella Basilica di San Paolo Maggiore",
@@ -200,8 +235,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-18T16:26:05.540938+00:00",
-      "image_retry_after": "2026-12-19T04:26:05.540938+00:00",
+      "image_attempted_at": "2026-12-19T05:10:54.868773+00:00",
+      "image_retry_after": "2026-12-19T17:10:54.868773+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -667,8 +702,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-18T13:24:57.944333+00:00",
-      "image_retry_after": "2026-12-19T01:24:57.944333+00:00",
+      "image_attempted_at": "2026-12-19T05:10:54.868773+00:00",
+      "image_retry_after": "2026-12-19T17:10:54.868773+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -701,8 +736,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-18T13:24:57.944333+00:00",
-      "image_retry_after": "2026-12-19T01:24:57.944333+00:00",
+      "image_attempted_at": "2026-12-19T05:10:54.868773+00:00",
+      "image_retry_after": "2026-12-19T17:10:54.868773+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -885,8 +920,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-18T13:24:57.944333+00:00",
-      "image_retry_after": "2026-12-19T01:24:57.944333+00:00",
+      "image_attempted_at": "2026-12-19T05:10:54.868773+00:00",
+      "image_retry_after": "2026-12-19T17:10:54.868773+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -1201,8 +1236,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-17T22:04:47.766679+00:00",
-      "image_retry_after": "2026-12-18T10:04:47.766679+00:00",
+      "image_attempted_at": "2026-12-19T05:10:54.868773+00:00",
+      "image_retry_after": "2026-12-19T17:10:54.868773+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
