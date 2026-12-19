@@ -54,7 +54,7 @@ class EditorialFilterTests(unittest.TestCase):
             today = datetime.now(timezone.utc).isoformat()
             original = {"archive_status": "active", "articles": [
                 {"id": "https://example.com/fashion", "url": "https://example.com/fashion",
-                 "title": "La nuova collezione", "excerpt": "Una notizia di moda.",
+                 "title": "La nuova collezione debutta a Milano", "excerpt": "Il designer presenta la collezione di moda.",
                  "source": "vogue.it", "category": "Fashion", "language": "it", "date": today},
                 {"id": "https://example.com/oroscopo", "url": "https://example.com/oroscopo",
                  "title": "Oroscopo della settimana", "excerpt": "Previsioni astrologiche.",
@@ -64,7 +64,7 @@ class EditorialFilterTests(unittest.TestCase):
             with patch.object(fetch_news, "OUT", str(archive_path)), patch.object(fetch_news, "QUEUE", str(queue_path)):
                 previous = fetch_news.load_previous()
                 self.assertEqual(len(previous), 1)
-                self.assertEqual(next(iter(previous.values()))["title"], "La nuova collezione")
+                self.assertEqual(next(iter(previous.values()))["title"], "La nuova collezione debutta a Milano")
                 self.assertEqual(json.loads(archive_path.read_text(encoding="utf-8")), original)
                 self.assertFalse(queue_path.exists())
                 with patch.object(fetch_news, "FEEDS", []), patch.object(fetch_news, "fetch_page_metadata", return_value={}), patch.dict("os.environ", {"GROQ_API_KEY": "", "GEMINI_API_KEY": ""}):
@@ -72,7 +72,7 @@ class EditorialFilterTests(unittest.TestCase):
                 self.assertEqual(json.loads(archive_path.read_text(encoding="utf-8"))["articles"], [])
                 queued = json.loads(queue_path.read_text(encoding="utf-8"))["articles"]
                 self.assertEqual(len(queued), 1)
-                self.assertEqual(queued[0]["title"], "La nuova collezione")
+                self.assertEqual(queued[0]["title"], "La nuova collezione debutta a Milano")
 
     def test_keeps_editorial_topics(self):
         samples = [

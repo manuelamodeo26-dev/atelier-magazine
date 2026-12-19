@@ -116,6 +116,130 @@ def editorial_priority(article):
     return 2 if any(pattern.search(context) for _, pattern in _PRIORITY_RULES) else 0
 
 
+# In limited-API mode, admission is independent of ranking. A generic
+# relevant story is not enough: there must be a documented news event with
+# creative, industrial, institutional or sector-wide significance.
+_SERVICE_HEADLINE = re.compile(
+    r"\b(?:come (?:scegliere|arredare|applicare|usare|vestirsi)|quando conviene|"
+    r"ecco perché visitarlo|perché visitarl[oa]|cosa indossare|cosa comprare|"
+    r"party perfetto|look perfetto|red carpet|\d+ foto|\d+ idee|"
+    r"tendenze da seguire|da copiare|da acquistare|in saldo|"
+    r"mobili ikea o|classici del design\?|arrestat[oa]|"
+    r"va all['’]asta|all['’]asta)\b", re.I
+)
+_SECTOR_CHANGE = re.compile(
+    r"\b(?:direzion[ei] creativ[ae]|direttor[ei] creativ[oi]|direttric[ei] creativ[ae]|"
+    r"fatturat[oi]|ricavi|in utile|utile netto|utile operativo|perdite operative|acquisizion[ei]|fusione societaria|"
+    r"bilanci[oi]|ceo|amministrator[ei] delegat[oi]|amministratrice delegata|"
+    r"investiment[oi]|investiam[oa]|export|importazioni|piano industriale|"
+    r"ristrutturazione aziendale|fallimento|licenziament[oi]|"
+    r"credito (?:d['’]imposta|design)|manovra|legge di bilancio|nuova legge|"
+    r"nuova normativ[ae]|riforma del settore)\b", re.I
+)
+_MARKET_CHANGE = re.compile(
+    r"\b(?:mercato|settore|filiera|antiquariato|iva|aliquota)\b", re.I
+)
+_MARKET_EVIDENCE = re.compile(
+    r"\b(?:crisi|crescita|calo|nuovi dati|primi dati|risultati|"
+    r"approvat[oa]|entra in vigore|riforma|rinnova|incassi|esportazioni|"
+    r"importazioni|investimenti)\b", re.I
+)
+_FASHION_EVENT = re.compile(
+    r"\b(?:sfilat[ae]|passerell[ae]|haute couture|fashion week|"
+    r"pr[eê]t[- ]?[aà][- ]?porter)\b", re.I
+)
+_CREATIVE_LAUNCH = re.compile(
+    r"\b(?:present\w*|debutt\w*|lanci\w*|svel\w*|inaugur\w*|"
+    r"annunci\w*|nuov[oaie]|prim[oa]|nasce|fondat[oa])\b", re.I
+)
+_FASHION_OBJECT = re.compile(
+    r"\b(?:collezion[ei]|maison|brand|marchi[oa]|stilist[ai]|designer|"
+    r"capsule|manifattur\w*|abbigliamento|moda|sartori\w*)\b", re.I
+)
+_DESIGN_EVENT = re.compile(
+    r"\b(?:design industriale|progetto architettonico|rigenerazione urbana|"
+    r"concorso di progettazione|concorso architettonico|nuov[oa] (?:edificio|museo|"
+    r"grattacielo|ponte|quartiere|materiale|tecnica|tecnologia)|"
+    r"materiali innovativi|salone del mobile|milano design week|"
+    r"premio compasso d['’]oro|compasso d['’]oro|formazione creativa)\b", re.I
+)
+_LANDMARK = re.compile(
+    r"\b(?:guggenheim|louvre|metropolitan museum|costume institute|moma|"
+    r"maxxi|triennale|biennale|tate|whitney|pompidou|uffizi|pompei|unesco|"
+    r"tefaf|art basel|documenta|salone del mobile)\b", re.I
+)
+_CULTURAL_MILESTONE = re.compile(
+    r"\b(?:mostr[ae]|retrospettiv[ae]|prima personale|apertura|riapertura|"
+    r"apre|riapre|espansione|ampliamento|restauro|cantieri|inaugur\w*|"
+    r"nuovo allestimento|anticipazioni|edizione|fiera)\b", re.I
+)
+_INSTITUTIONAL_CHANGE = re.compile(
+    r"\b(?:apertur[ae]|riapertur[ae]|apert[oa]|apre|riapre|inaugur\w*|"
+    r"espansione|ampliamento|fondazione|trasformazione)\b", re.I
+)
+_PERMANENT_VENUE = re.compile(
+    r"\b(?:spazio espositivo permanente|museo permanente|percorso permanente|"
+    r"nuovo museo|nuova sede museale)\b", re.I
+)
+_PUBLIC_RESTORATION = re.compile(
+    r"\b(?:restauro|restaurat[oaie]|cantieri|conservazione)\b", re.I
+)
+_PUBLIC_INVESTMENT = re.compile(
+    r"\b(?:pnrr|finanziat[oaie]|finanziamenti|milion[ei] di euro|miliard[oi] di euro)\b", re.I
+)
+_MAJOR_AWARD = re.compile(
+    r"\b(?:compasso d['’]oro|leone d['’]oro|pritzker|commandeur "
+    r"des arts et des lettres|legione d['’]onore|premio internazionale)\b", re.I
+)
+
+
+def importance_reason(article):
+    """High-precision, fail-closed admission using public feed metadata only."""
+    title = str(article.get("title") or "").strip()
+    lead = str(article.get("excerpt") or "")[:650]
+    context = title + " " + lead
+    if not title or not is_relevant(article) or _LOW_VALUE.search(title) or _SERVICE_HEADLINE.search(title):
+        return ""
+    category = classify_article(article)
+    if category not in ("Fashion", "Streetwear", "Business", "Design", "Architecture", "Art & Culture", "Technology"):
+        return ""
+    # An industry development belongs in the magazine even if the publisher
+    # classifies it under design or culture rather than business.
+    if _SECTOR_CHANGE.search(title) and (
+            category in ("Fashion", "Streetwear", "Business", "Design", "Architecture")
+            or _FASHION_OBJECT.search(context) or _LANDMARK.search(context)):
+        return "sviluppo industriale o strategico"
+    if _MARKET_CHANGE.search(title) and (
+            _MARKET_EVIDENCE.search(title)
+            or (re.search(r"\b(?:un anno dopo|bilancio|dati|cosa cambia)\b", title, re.I)
+                and _MARKET_EVIDENCE.search(lead))):
+        return "cambiamento documentato del settore"
+    if category in ("Fashion", "Streetwear", "Art & Culture") and (
+            _FASHION_EVENT.search(title)
+            or (_CREATIVE_LAUNCH.search(title) and _FASHION_OBJECT.search(title)
+                and _FASHION_OBJECT.search(lead)
+                and len(title_terms(title)) >= 3)):
+        return "sfilata o lancio creativo concreto"
+    if _DESIGN_EVENT.search(title) and _CREATIVE_LAUNCH.search(context) and len(title_terms(title)) >= 3:
+        return "progetto o innovazione di design/architettura"
+    if _MAJOR_AWARD.search(title):
+        return "riconoscimento di rilievo"
+    # Routine gallery exhibitions, auctions and local event announcements
+    # are not sufficient. Require a major institution/event or a tangible
+    # long-term cultural development.
+    if _LANDMARK.search(title) and _CULTURAL_MILESTONE.search(title):
+        return "evento culturale di rilievo"
+    if _INSTITUTIONAL_CHANGE.search(title) and _PERMANENT_VENUE.search(title):
+        return "apertura culturale permanente"
+    if _PUBLIC_RESTORATION.search(title) and _PUBLIC_INVESTMENT.search(lead):
+        return "restauro con investimento documentato"
+    return ""
+
+
+def is_important_story(article):
+    return bool(importance_reason(article))
+
+
 def editorial_beat(article):
     category = article.get("category") or classify_article(article)
     if category in ("Fashion", "Streetwear", "Business"):
@@ -140,7 +264,7 @@ def select_editorial_candidates(candidates, limit, published=()):
     win over a weaker candidate. Existing public stories only provide a
     bounded preference, so a small source cannot starve the whole queue.
     """
-    eligible = [a for a in candidates if is_relevant(a) and editorial_priority(a) >= 0]
+    eligible = [a for a in candidates if is_important_story(a)]
     recent = sorted(published, key=lambda a: a.get("date") or "", reverse=True)[:12]
     coverage = Counter(editorial_beat(a) for a in recent)
     picked_beats, picked_sources = Counter(), Counter()
@@ -732,10 +856,10 @@ def partition_archive(articles, previously_published):
     """Keep approved texts public; new stories also require a verified photo."""
     published, queued = [], []
     for article in articles:
-        if publishable(article) and (article.get("image_verified") is True
-                                    or article.get("url") in previously_published):
+        if publishable(article) and (article.get("url") in previously_published
+                                    or (article.get("image_verified") is True and is_important_story(article))):
             published.append(article)
-        elif editorial_priority(article) >= 0:
+        elif is_important_story(article):
             queued.append(article)
     published.sort(key=lambda item: item.get("date") or "", reverse=True)
     queued = select_editorial_candidates(queued, MAX_QUEUE, published)
@@ -773,14 +897,17 @@ def load_previous(payload=None):
     queue_items = queue.get("articles", []) if queue.get("archive_reset_at") == reset_at else []
     previous = {}
     cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
-    # Public records win over duplicate queued records.
+    # Public records win over duplicate queued records. Only previously
+    # published valid records get an exemption from the stricter admission rule.
+    public_urls = {canonical_url(item.get("url")) for item in payload.get("articles", [])
+                   if isinstance(item, dict) and publishable(item)}
     for item in queue_items + payload.get("articles", []):
         if not isinstance(item, dict) or item.get("language") != "it":
             continue
         if not is_after_archive_reset(item, reset_at):
             continue
         already_ready = publishable(item)
-        if not already_ready and (not is_relevant(item) or editorial_priority(item) < 0):
+        if not (already_ready and canonical_url(item.get("url")) in public_urls) and not is_important_story(item):
             continue
         if not already_ready:
             for key in ("editorial_summary", "editorial_level", "editorial_word_count"):
@@ -833,7 +960,7 @@ def main():
             "ok": feed_ok,
             "articles": len(items),
             "eligible_articles": sum(1 for item in items
-                                     if is_relevant(item) and editorial_priority(item) >= 0),
+                                     if is_important_story(item)),
             "error": feed_error,
         })
         if feed_ok:
@@ -859,7 +986,7 @@ def main():
             continue
         article["url"] = url
         article["id"] = url
-        if not is_relevant(article) or editorial_priority(article) < 0:
+        if not is_important_story(article):
             continue
         article["editorial_status"] = "pending"
         article["category"] = classify_article(article)
@@ -967,7 +1094,7 @@ def main():
              if canonical_url(item.get("url")) in new_article_urls
              and not item.get("editorial_summary")
              and item.get("image_verified") is True
-             and editorial_priority(item) > 0
+             and is_important_story(item)
              and summary_retry_due(item, now)),
             key=lambda item: item.get("date") or "0000",
             reverse=True,
@@ -977,7 +1104,7 @@ def main():
              if canonical_url(item.get("url")) not in new_article_urls
              and not item.get("editorial_summary")
              and item.get("image_verified") is True
-             and editorial_priority(item) > 0
+             and is_important_story(item)
              and summary_retry_due(item, now)),
             key=lambda item: item.get("date") or "9999",
             reverse=False,

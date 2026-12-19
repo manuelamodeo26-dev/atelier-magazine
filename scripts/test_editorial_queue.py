@@ -13,10 +13,12 @@ from validate_archive import validate_payload
 def record(i, *, ready=False, photo=True):
     url = f"https://example.com/story-{i}"
     a = ready_article(url, datetime.now(timezone.utc).isoformat()) if ready else {
-        "id": url, "url": url, "title": "Una nuova mostra di arte",
+        "id": url, "url": url, "title": "Il MAXXI inaugura una retrospettiva di arte contemporanea",
         "date": datetime.now(timezone.utc).isoformat(), "category": "Art & Culture",
         "source": "example.com", "language": "it", "editorial_status": "pending",
     }
+    if ready:
+        a["title"] = "Prada presenta la nuova sfilata durante la fashion week"
     a.update(url=url, image="https://example.com/photo.jpg" if photo else "",
              image_verified=photo, image_width=1200 if photo else 0,
              image_height=700 if photo else 0, image_format="jpeg" if photo else "")
@@ -39,7 +41,7 @@ class EditorialQueueTests(unittest.TestCase):
         low = record(1)
         low["title"] = "Come abbinare i vestiti: consigli"
         high = record(2)
-        high["title"] = "Nuova mostra al museo"
+        high["title"] = "Il MAXXI apre una nuova mostra di arte contemporanea"
         public, queued = f.partition_archive([low, high] + [record(i) for i in range(3, 100)], set())
         self.assertEqual(public, [])
         self.assertEqual(len(queued), f.MAX_QUEUE)
@@ -94,13 +96,69 @@ class EditorialQueueTests(unittest.TestCase):
             a["source"] = "exibart.com"
         fashion, design, shopping = record(20), record(21), record(22)
         fashion.update(title="La nuova collezione debutta in passerella", category="Fashion", source="vogue.it")
-        design.update(title="Un progetto di design industriale", category="Design", source="ad-italia.it")
+        design.update(title="Studio Rossi presenta un nuovo progetto di design industriale", category="Design", source="ad-italia.it")
         shopping.update(title="Regali di Natale: i migliori accessori in offerta", category="Fashion")
         selected = f.select_editorial_candidates(arts + [fashion, design, shopping], 4)
         self.assertIn(fashion, selected)
         self.assertIn(design, selected)
         self.assertNotIn(shopping, selected)
         self.assertTrue(any(a in arts for a in selected))
+
+    def test_only_concrete_high_impact_stories_enter_queue(self):
+        cases = [
+            ("Prada nomina una nuova direttrice creativa", "Fashion", "", True),
+            ("La nuova sfilata di un designer emergente debutta a Milano", "Fashion", "", True),
+            ("Acquisizione di un marchio: il nuovo piano industriale", "Business", "", True),
+            ("Cento milioni per le pmi: la manovra rinnova il credito design", "Design", "", True),
+            ("Il MAXXI inaugura una retrospettiva", "Art & Culture", "", True),
+            ("A Trieste apre uno spazio espositivo permanente", "Art & Culture", "", True),
+            ("La cappella ritrova i colori dopo il restauro", "Art & Culture", "Finanziati dal PNRR gli interventi sulla cappella.", True),
+            ("Nuovo progetto di rigenerazione urbana a Torino", "Architecture", "", True),
+            ("Formazione creativa: nasce una rete nazionale", "Fashion", "", True),
+            ("Museo EMMA: ecco perché visitarlo", "Art & Culture", "Una nuova mostra.", False),
+            ("Una mostra in una galleria di quartiere", "Art & Culture", "In mostra nuove opere.", False),
+            ("Taller Marmo e il party perfetto", "Fashion", "", False),
+            ("Mobili Ikea o classici del design?", "Design", "", False),
+            ("Ginger Rogers a casa: 10 foto", "Design", "", False),
+            ("La nuova collezione", "Fashion", "Una notizia di moda.", False),
+            ("IVA al 5% sulle opere d'arte: quando conviene e come si applica", "Art & Culture", "", False),
+            ("Regali di Natale: i migliori accessori in offerta", "Fashion", "", False),
+            ("Una rara scultura va all’asta", "Art & Culture", "", False),
+        ]
+        for title, category, excerpt, expected in cases:
+            with self.subTest(title=title):
+                article = {"title": title, "category": category, "excerpt": excerpt, "source": "example.com"}
+                self.assertEqual(f.is_important_story(article), expected)
+
+    def test_empty_queue_is_preferred_to_unimportant_filler(self):
+        low = record(1)
+        low["title"] = "Una mostra in una piccola galleria"
+        low["excerpt"] = "Un progetto artistico."
+        self.assertEqual(f.partition_archive([low], set()), ([], []))
+        self.assertEqual(f.select_editorial_candidates([low], 4), [])
+
+    def test_already_published_valid_article_is_preserved_but_low_priority_draft_is_not(self):
+        old = record(0, ready=True)
+        old["title"] = "Come abbinare i vestiti: consigli"
+        draft = record(1, ready=True)
+        draft["title"] = "Come arredare casa: idee regalo"
+        published, queued = f.partition_archive([old, draft], {old["url"]})
+        self.assertEqual(published, [old])
+        self.assertEqual(queued, [])
+
+    def test_rejected_feed_story_never_consumes_image_or_ai_requests(self):
+        low = record(1, photo=False)
+        low["title"] = "Una mostra in una galleria di quartiere"
+        with tempfile.TemporaryDirectory() as t:
+            out, queue = str(Path(t)/"articles.json"), str(Path(t)/"queue.json")
+            f.write_payload(out, {"archive_status": "active", "articles": [], "feeds_ok": 0, "feeds_total": 0})
+            f.write_payload(queue, {"archive_reset_at": None, "articles": [low]})
+            with patch.object(f, "OUT", out), patch.object(f, "QUEUE", queue), patch.object(f, "FEEDS", [("https://example.com/feed", "Fashion")]), patch.object(f, "parse_feed", return_value=([low],True,"")), patch.dict(os.environ, {"GROQ_API_KEY":"test-key", "GEMINI_API_KEY":""}), patch.object(f, "fetch_page_metadata") as metadata, patch.object(f, "verify_image") as verify, patch.object(f, "fetch_article_text") as source, patch.object(f, "generate_editorial_summary") as generate:
+                f.main()
+                self.assertEqual(f.read_payload(queue)["articles"], [])
+                self.assertEqual(f.read_payload(out)["feed_status"][0]["eligible_articles"], 0)
+                for mocked in (metadata, verify, source, generate):
+                    mocked.assert_not_called()
 
     def test_duplicate_title_variants_but_not_distinct_news_about_same_brand(self):
         titles = [f.title_terms("Prada presenta la nuova collezione primavera estate a Milano")]
