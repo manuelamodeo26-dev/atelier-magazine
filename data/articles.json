@@ -1,10 +1,10 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 47,
-  "editorial_api_retry_after": "2026-12-19T18:06:55.988231+00:00",
+  "editorial_queue_count": 48,
+  "editorial_api_retry_after": "2026-12-20T03:19:00.960407+00:00",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-19T18:38:53.875767+00:00",
+  "updated_at": "2026-12-19T21:19:00.996284+00:00",
   "feeds_ok": 5,
   "feeds_total": 5,
   "feed_status": [

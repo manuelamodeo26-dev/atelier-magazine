@@ -168,9 +168,9 @@
       "image_width": 2343,
       "image_height": 1589,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-18T22:02:08.603408+00:00",
+      "editorial_attempted_at": "2026-12-19T21:19:00.960407+00:00",
       "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-19T04:02:08.603408+00:00"
+      "editorial_retry_after": "2026-12-20T03:19:00.960407+00:00"
     },
     {
       "id": "https://www.exibart.com/mostre/arte-e-scienza-per-decifrare-le-tracce-del-tempo-una-mostra-alla-sapienza-di-roma/",
@@ -190,6 +190,40 @@
       "editorial_attempted_at": "2026-12-18T22:00:21.243929+00:00",
       "editorial_status": "generation_deferred",
       "editorial_retry_after": "2026-12-19T04:00:21.243929+00:00"
+    },
+    {
+      "id": "https://www.exibart.com/mercato/un-frammento-deternita-color-turchese-lippopotamo-egizio-va-allasta/",
+      "title": "Un frammento d’eternità color turchese: l’ippopotamo egizio va all’asta",
+      "excerpt": "Undici centimetri d’altezza, quasi quattromila anni di storia, una provenance blasonata a suggellare l’affare. Così il minuscolo ippopotamo turchese della collezione Guennol apre le danze del calendario aste 2027: passerà al vaglio di Sotheby’s a febbraio, a New York, con una stima importante di 1,5-2,5 milioni di dollari. Una scultura rarissima, reduce da un prestito di circa ottant’anni al Brooklyn Museum (vedi alla voce: qualità museale). «Perhaps the most loveable animal in the G.C» – annotava a mano Alastair B. Martin , che insieme alla moglie Edith Park Martin assemblò la Collezione Guennol. «The only G.C. object one would wish to pet». L’unico, scriveva, che vorrei accarezzare. Eppure, nell’universo egizio, l’ippopotamo occupava una posizione tutt’altro che innocua – o perlomeno ambivalente, sospesa fra minaccia e protezione. Era temuto per le coltivazioni e per i naviganti del Nilo per via della sua forza dirompente, e insieme per l’associazione con Seth, la divinità fautrice del caos. Da qui, il rituale di rimuovere le zampe delle statuette, per neutralizzarne simbolicamente la capacità distruttiva. «Quando cerchiamo di affrontare e dominare le nostre paure, queste possono finire per trasformarsi in una fonte di forza», osserva Alexandra Olsman, specialista di Ancient Sculpture and Works of Art di Sotheby’s. E quindi: ninfee e fiori di loto neri sparsi sul corpo compatto, come affioramenti vegetali di un paesaggio sommerso. Mentre il turchese della faïence (il termine antico era tjehnet, «ciò che risplende») rimanda alle acque torbide del Nilo, dove l’ippopotamo s’immerge e scompare. Una sorta di inversione apotropaica, in cui il pericolo non viene eliminato, ma assoggettato e restituito alla sfera del sacro. La destinazione finale? La sepoltura. Durante il Medio Regno, i piccoli mammiferi si facevano presenze tutelari, compagni del defunto nel passaggio verso l’aldilà. Leggi: frammenti d’eternità rigenerati luminosi sublimati, come la superficie vitrea della faïence. «Poche collezioni sono così significative come la Guennol, e l’ippopotamo è una delle sue antichità più affascinanti», spiega Margaret Schwartz, Vice Chairman e Global Head of European Scu",
+      "author": "Erica Roccella",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-19T20:21:39+00:00",
+      "url": "https://www.exibart.com/mercato/un-frammento-deternita-color-turchese-lippopotamo-egizio-va-allasta/",
+      "image": "https://www.exibart.com/repository/media/2026/12/ippopotamo.jpg.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "pending",
+      "image_width": 1920,
+      "image_height": 1280,
+      "image_format": "jpeg"
+    },
+    {
+      "id": "https://www.finestresullarte.info/attualita/roma-entra-nei-giardini-di-villa-torlonia-e-danneggia-opere-arrestato-25enne",
+      "title": "Roma, entra nei giardini di Villa Albani Torlonia e danneggia opere: arrestato un 25enne",
+      "excerpt": "Ieri sera un uomo di 25 anni si è introdotto nei giardini di Villa Albani Torlonia e avrebbe danneggiato diverse statue e opere della collezione. Il giudice ha convalidato l’arresto e disposto una perizia psichiatrica per valutare la capacità di intendere e di volere. Da valutare l’entità dei danni.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-19T18:52:24+00:00",
+      "url": "https://www.finestresullarte.info/attualita/roma-entra-nei-giardini-di-villa-torlonia-e-danneggia-opere-arrestato-25enne",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/villa-albani-torlonia.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "pending",
+      "image_width": 1200,
+      "image_height": 616,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.exibart.com/personaggi/orlan-riceve-il-titolo-di-commandeur-des-arts-et-des-lettres-dal-ministero-della-cultura-francese/",
@@ -807,23 +841,6 @@
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp",
-      "editorial_status": "pending"
-    },
-    {
-      "id": "https://www.finestresullarte.info/attualita/mazzo-colleoni-torna-in-accademia-carrara-con-quattro-nuovi-arcani-firmati-alessandro-pessoli",
-      "title": "Bergamo, il Mazzo Colleoni torna in Accademia Carrara con quattro nuovi arcani firmati Alessandro Pessoli",
-      "excerpt": "Dopo la mostra alla Morgan Library & Museum di New York, i Tarocchi tornano nel percorso permanente di Accademia Carrara con un nuovo allestimento e quattro carte commissionate all’artista contemporaneo Alessandro Pessoli.",
-      "author": "Redazione",
-      "category": "Art & Culture",
-      "source": "finestresullarte.info",
-      "date": "2026-12-18T14:35:14+00:00",
-      "url": "https://www.finestresullarte.info/attualita/mazzo-colleoni-torna-in-accademia-carrara-con-quattro-nuovi-arcani-firmati-alessandro-pessoli",
-      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/tarocchi-alessandro-pessoli-cover.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1200,
-      "image_height": 616,
-      "image_format": "jpeg",
       "editorial_status": "pending"
     }
   ]
