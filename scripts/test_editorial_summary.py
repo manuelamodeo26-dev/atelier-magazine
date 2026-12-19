@@ -9,9 +9,7 @@ import editorial_summary
 
 class EditorialSummaryTests(unittest.TestCase):
     def setUp(self):
-        editorial_summary.QUOTA_EXHAUSTED_FOR_RUN = False
-        editorial_summary.AI_PROVIDER_UNAVAILABLE_FOR_RUN = False
-        editorial_summary.AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
+        editorial_summary.reset_provider_state()
 
     def _response(self, level="standard"):
         count = 4
@@ -122,6 +120,40 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertTrue(editorial_summary.is_valid_editorial_summary(valid_deep, "approfondimento"))
         missing_central = valid.replace("**Questa è la frase centrale che riassume il dato principale.** ", "")
         self.assertFalse(editorial_summary.is_valid_editorial_summary(missing_central, "standard"))
+
+    def test_article_parser_prefers_article_body_over_unrelated_page_text(self):
+        parser = editorial_summary.ArticleTextParser()
+        inside = "Questo paragrafo contiene informazioni rilevanti e specifiche della notizia."
+        outside = "Questa è una promozione non pertinente presente in un'altra sezione del sito."
+        parser.feed("<p>" + outside + "</p><main><article><p>" + inside
+                    + "</p></article></main>")
+        self.assertEqual(parser.article_parts, [inside])
+        self.assertNotIn(outside, parser.article_parts)
+
+    def test_quality_gate_is_applied_before_accepting_provider_result(self):
+        quality = MagicMock(side_effect=["frasi informative ripetute", ""])
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(
+            editorial_summary, "MODEL", "openai/gpt-oss-120b"
+        ), patch.object(editorial_summary, "urlopen", side_effect=[self._response(), self._response()]) as mocked:
+            summary, _ = editorial_summary.generate_editorial_summary(
+                self._article(), "Testo della fonte " * 110, quality_check=quality
+            )
+        self.assertTrue(summary)
+        self.assertEqual(quality.call_count, 2)
+        fallback_prompt = json.loads(mocked.call_args.args[0].data)["messages"][0]["content"]
+        self.assertIn("frasi informative ripetute", fallback_prompt)
+
+    def test_model_with_daily_quota_is_not_retried_on_next_article(self):
+        error = HTTPError("https://api.groq.com", 429, "Too Many Requests", {},
+            io.BytesIO(b'{"error":{"message":"Rate limit reached for requests per day"}}'))
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(
+            editorial_summary, "MODEL", "openai/gpt-oss-120b"
+        ), patch.object(editorial_summary, "urlopen", side_effect=[error, self._response(), self._response()]) as mocked:
+            for _ in range(2):
+                result, _ = editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)
+                self.assertTrue(result)
+        self.assertEqual(mocked.call_count, 3)
+        self.assertEqual(json.loads(mocked.call_args.args[0].data)["model"], "openai/gpt-oss-20b")
 
     def test_uses_groq_chat_completions_and_json_mode(self):
         response = self._response()

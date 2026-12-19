@@ -88,6 +88,41 @@ class EditorialQueueTests(unittest.TestCase):
         self.assertFalse(f.has_source_support("Il museo apre.\n\nIl museo apre.",source))
         self.assertTrue(f.has_source_support("Una mostra raccoglie 12 lavori.",source))
 
+    def test_selection_prioritizes_core_beats_without_forcing_shopping_filler(self):
+        arts = [record(i) for i in range(10)]
+        for a in arts:
+            a["source"] = "exibart.com"
+        fashion, design, shopping = record(20), record(21), record(22)
+        fashion.update(title="La nuova collezione debutta in passerella", category="Fashion", source="vogue.it")
+        design.update(title="Un progetto di design industriale", category="Design", source="ad-italia.it")
+        shopping.update(title="Regali di Natale: i migliori accessori in offerta", category="Fashion")
+        selected = f.select_editorial_candidates(arts + [fashion, design, shopping], 4)
+        self.assertIn(fashion, selected)
+        self.assertIn(design, selected)
+        self.assertNotIn(shopping, selected)
+        self.assertTrue(any(a in arts for a in selected))
+
+    def test_duplicate_title_variants_but_not_distinct_news_about_same_brand(self):
+        titles = [f.title_terms("Prada presenta la nuova collezione primavera estate a Milano")]
+        self.assertTrue(f.likely_duplicate_title("A Milano Prada presenta la nuova collezione primavera estate", titles))
+        self.assertFalse(f.likely_duplicate_title("Prada annuncia nuovi investimenti per la manifattura italiana", titles))
+
+    def test_heritage_beat_is_not_public_category(self):
+        a = record(20)
+        a.update(title="Una mostra dedicata alla moda", source="vogue.it")
+        self.assertEqual(f.editorial_beat(a), "fashion_business")
+        self.assertEqual(a["category"], "Art & Culture")
+
+    def test_source_checks_reject_invented_decimals_repetition_and_language_errors(self):
+        source = "Il museo presenta 12 opere e 5 sculture. L'investimento è di 1,5 milioni."
+        self.assertFalse(f.has_source_support("Le opere sono 12,5.", source))
+        self.assertTrue(f.has_source_support("L'investimento ammonta a 1.5 milioni.", source))
+        paragraph = "Il museo presenta una nuova selezione delle opere della propria collezione."
+        self.assertFalse(f.has_source_support(paragraph + " " + paragraph, source))
+        self.assertFalse(f.has_source_support("I modelli comprendono capospalla voluminose.", source))
+        foreign = " ".join("The artist presents a unique installation in the gallery today".split() * 40)
+        self.assertTrue(f.editorial_quality_issue(foreign, source))
+
 
 if __name__ == "__main__":
     unittest.main()

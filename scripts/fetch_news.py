@@ -8,6 +8,7 @@ import re
 import time
 import io
 import concurrent.futures
+from collections import Counter
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -24,6 +25,7 @@ QUEUE = os.path.join(ROOT, "_editorial", "queue.json")
 FEEDS = [
     ("https://www.vogue.it/feed/rss", "Fashion"),
     ("https://www.pambianconews.com/feed/", "Fashion"),
+    ("https://www.ilsole24ore.com/rss/moda.xml", "Fashion"),
     ("https://www.ad-italia.it/feed/rss", "Design"),
     ("https://www.exibart.com/feed/", "Art & Culture"),
     ("https://www.finestresullarte.info/finestresullarte.xml", "Art & Culture"),
@@ -72,15 +74,94 @@ def is_relevant(article):
 
 
 
+# Editorial merit is separate from the public subject classification.
+# Culture remains a legitimate beat, but it does not outrank a collection,
+# a creative appointment or a design project merely because it says "museum".
+_LOW_VALUE = re.compile(
+    r"\b(?:come abbinare|come indossare|idee outfit|modelli di tendenza|consigli per|"
+    r"shopping|idee per arredare|idee regalo|regali di natale|da regalare|in offerta|"
+    r"trucco occhi|tavola di natale|i migliori|le migliori|"
+    r"matita occhi|balsamo labbra|trattamenti viso|metodo ideato da una psicologa|"
+    r"migliori sportiv[ei]|atlete che|look in stile|lo chic definitivo|il look soft tailoring|"
+    r"la tendenza 20\d{2} che|beauty tool|sodalizi più iconici|"
+    r"mercatini vintage da non perdere|la tendenza dell['’]inverno|"
+    r"tutti gli appuntamenti da non perdere)\b", re.I
+)
+_SUBSTANTIVE = (
+    (6, r"sfilat[ae]|passerell[ae]|haute couture|fashion week|direzion[ei] creativ[ae]|"
+        r"direttor[ei] creativ[oi]|direttric[ei] creativ[ae]|fatturat[oi]|ricavi|"
+        r"acquisizion[ei]|fusione|bilanci[oi]|nomina|ceo|investiment[oi]|export|importazioni"),
+    (5, r"collezion[ei]|debutt\w*|collaborazion[ei]|nuov[oa] (?:brand|maison|marchio)|"
+        r"designer|artigianalità|manifattur\w*|materiali innovativi|"
+        r"progett\w*|architettur\w*|innovazion\w*|design industriale|formazione creativa"),
+    (4, r"mostr[ae]|muse[oi]|restauro|retrospettiv[ae]|biennal[ei]|"
+        r"allestim\w*|mercato dell['’]arte|patrimonio culturale|spazio espositivo|asta|antiquariato|riconoscimento|intervista|fiera|riapre|cantieri"),
+)
+_PRIORITY_RULES = [(weight, re.compile(r"\b(?:" + pattern + r")\b", re.I))
+                   for weight, pattern in _SUBSTANTIVE]
+
+
 def editorial_priority(article):
-    """Prefer substantive industry and cultural reporting to shopping advice."""
+    """Rank substantive reporting; reject shopping/service filler before AI."""
     title = str(article.get("title") or "")
-    score = 0
-    if re.search(r"\b(?:mostr[ae]|muse[oi]|restauro|sfilat[ae]|fatturat[oi]|acquisizion[ei]|architettur\w*|designer|direzione creativa|retrospettiva|innovazione)\b", title, re.I):
-        score += 5
-    if re.search(r"\b(?:come abbinare|come indossare|idee outfit|modelli di tendenza|consigli|shopping|idee per arredare|idee regalo|trucco occhi|tavola di Natale|i migliori)\b", title, re.I):
-        score -= 4
-    return score
+    if _LOW_VALUE.search(title):
+        return -10
+    scores = [weight for weight, pattern in _PRIORITY_RULES if pattern.search(title)]
+    # Distinct signals can reinforce a story without repeated keywords inflating it.
+    if scores:
+        return max(scores) + min(2, max(0, len(scores) - 1))
+    # Generic headlines can still conceal substantive reporting. A specific
+    # context signal earns a lower priority, never an automatic top ranking.
+    context = str(article.get("excerpt") or "")[:600]
+    return 2 if any(pattern.search(context) for _, pattern in _PRIORITY_RULES) else 0
+
+
+def editorial_beat(article):
+    category = article.get("category") or classify_article(article)
+    if category in ("Fashion", "Streetwear", "Business"):
+        return "fashion_business"
+    if category in ("Design", "Architecture"):
+        return "design_architecture"
+    # Fashion heritage belongs to the fashion editorial beat even if its
+    # actual article category is Art & Culture.
+    title = str(article.get("title") or "")
+    if category == "Art & Culture" and (
+        (source_category(article) == "Fashion")
+        or re.search(r"\b(?:moda|fashion|couture|costume institute|maison|stilist[ai])\b", title, re.I)
+    ):
+        return "fashion_business"
+    return "culture" if category == "Art & Culture" else "other"
+
+
+def select_editorial_candidates(candidates, limit, published=()):
+    """Diversify comparable stories across editorial beats and publishers.
+
+    No quotas are filled with rejected material; strong reporting can still
+    win over a weaker candidate. Existing public stories only provide a
+    bounded preference, so a small source cannot starve the whole queue.
+    """
+    eligible = [a for a in candidates if is_relevant(a) and editorial_priority(a) >= 0]
+    recent = sorted(published, key=lambda a: a.get("date") or "", reverse=True)[:12]
+    coverage = Counter(editorial_beat(a) for a in recent)
+    picked_beats, picked_sources = Counter(), Counter()
+    selected = []
+    bias = {"fashion_business": 2, "design_architecture": 1, "culture": 0, "other": -1}
+
+    def score(article):
+        beat = editorial_beat(article)
+        source = article.get("source") or ""
+        return (editorial_priority(article) + bias.get(beat, 0)
+                - 0.6 * min(coverage[beat], 5)
+                - 2 * picked_beats[beat] - 0.5 * picked_sources[source],
+                editorial_priority(article), article.get("date") or "")
+
+    while eligible and len(selected) < limit:
+        best = max(eligible, key=score)
+        eligible.remove(best)
+        selected.append(best)
+        picked_beats[editorial_beat(best)] += 1
+        picked_sources[best.get("source") or ""] += 1
+    return selected
 
 
 def select_summary_candidates(new_candidates, older_candidates, limit):
@@ -95,6 +176,22 @@ def select_summary_candidates(new_candidates, older_candidates, limit):
     selected.extend(older_candidates[:limit - len(selected)])
     remaining = new_candidates[1:] + older_candidates[len(selected) - 1:]
     return selected + remaining[:limit - len(selected)]
+
+
+_TITLE_STOPWORDS = frozenset("il lo la i gli le un una uno di del della dei degli delle da dal dalla al alla per con in su tra e o che a come si è".split())
+
+
+def title_terms(title):
+    return {word for word in re.findall(r"\w+", str(title or "").casefold())
+            if len(word) >= 3 and word not in _TITLE_STOPWORDS}
+
+
+def likely_duplicate_title(title, known):
+    terms = title_terms(title)
+    if len(terms) < 5:
+        return False
+    return any(len(terms & other) >= 5 and len(terms & other) / len(terms | other) >= 0.8
+               for other in known if other)
 
 
 def editorial_source_material(article, fetched_text):
@@ -565,26 +662,61 @@ def publishable(article):
     )
 
 
-def has_source_support(summary, source_text):
-    """Reject clear factual/copying anomalies; this is not full fact-checking."""
+def editorial_quality_issue(summary, source_text):
+    """Screen for detectable factual, copying and editorial-language errors.
+
+    This is a conservative automated check, not independent fact-checking.
+    """
     if not isinstance(summary, str) or not source_text:
-        return False
+        return "materiale della fonte mancante"
     def tokens(value):
         return re.findall(r"\w+", value.casefold(), flags=re.UNICODE)
-    # Numbers absent from the source are not eligible for automatic publication.
-    source_numbers = set(re.findall(r"\d+", source_text))
-    if not set(re.findall(r"\d+", summary)).issubset(source_numbers):
-        return False
+    def numbers(value):
+        # Keep decimals together: having 12 and 5 in a source does not prove 12.5.
+        return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)*", value)}
+    if not numbers(summary).issubset(numbers(source_text)):
+        return "dati numerici non riscontrati nella fonte"
     paragraphs = [tuple(tokens(p)) for p in re.split(r"\n\s*\n", summary)]
     if len(set(paragraphs)) != len(paragraphs):
-        return False
-    # Block substantial verbatim reuse rather than rewarding copied source text.
+        return "paragrafi ripetuti"
+    sentences = [tuple(tokens(p)) for p in re.split(r"[.!?]\s+|\n+", summary)]
+    substantial = [p for p in sentences if len(p) >= 8]
+    if len(set(substantial)) != len(substantial):
+        return "frasi informative ripetute"
     source_words = tokens(source_text)
     summary_words = tokens(summary)
+    # Very conservative language gate. It detects a wholly foreign-language
+    # or word-salad response, not every possible grammatical error.
+    italian_words = {
+        "il", "lo", "la", "gli", "le", "un", "una", "di", "del", "della",
+        "delle", "dei", "degli", "nel", "nella", "nelle", "che", "per",
+        "con", "anche", "al", "alla", "dal", "dalla", "sono", "è",
+        "degli", "tra", "viene", "questo", "questa", "come", "sul", "sulla",
+    }
+    if len(summary_words) >= 300 and (
+        len(set(summary_words) & italian_words) < 10
+        or sum(word in italian_words for word in summary_words) < 24
+    ):
+        return "italiano non riconoscibile o testo privo di struttura linguistica"
+    # Detect substantial verbatim reuse and long copied passages within the text.
     width = 18
     spans = {tuple(source_words[i:i+width]) for i in range(len(source_words)-width+1)}
-    return not any(tuple(summary_words[i:i+width]) in spans
-                   for i in range(len(summary_words)-width+1))
+    seen = set()
+    for i in range(len(summary_words)-width+1):
+        window = tuple(summary_words[i:i+width])
+        if window in spans:
+            return "passaggi copiati dalla fonte"
+        if window in seen:
+            return "passaggi ripetuti nel testo"
+        seen.add(window)
+    if re.search(r"\b(?:capospalla voluminose|brocche soffiati|coppe a alzate|"
+                 r"una triplice distribuzione su tre livelli)\b", summary, re.I):
+        return "errore linguistico o ridondanza rilevata"
+    return ""
+
+
+def has_source_support(summary, source_text):
+    return not editorial_quality_issue(summary, source_text)
 
 
 def candidate_rank(article):
@@ -602,8 +734,8 @@ def partition_archive(articles, previously_published):
         elif editorial_priority(article) >= 0:
             queued.append(article)
     published.sort(key=lambda item: item.get("date") or "", reverse=True)
-    queued.sort(key=candidate_rank, reverse=True)
-    return published[:MAX_ARTICLES], queued[:MAX_QUEUE]
+    queued = select_editorial_candidates(queued, MAX_QUEUE, published)
+    return published[:MAX_ARTICLES], queued
 
 
 def read_payload(path, *, missing_ok=False):
@@ -671,6 +803,7 @@ def load_previous(payload=None):
 
 
 def main():
+    editorial_summary.reset_provider_state()
     prior_payload = read_payload(OUT, missing_ok=True)
     previous_snapshot = json.dumps(prior_payload.get("articles", []), ensure_ascii=False, sort_keys=True)
     previously_published = {
@@ -695,6 +828,8 @@ def main():
             "source": urlparse(feed_url).netloc.lower().removeprefix("www."),
             "ok": feed_ok,
             "articles": len(items),
+            "eligible_articles": sum(1 for item in items
+                                     if is_relevant(item) and editorial_priority(item) >= 0),
             "error": feed_error,
         })
         if feed_ok:
@@ -713,6 +848,7 @@ def main():
     duplicates = 0
     new_article_urls = set()
     known_titles = {re.sub(r"\W+", " ", str(item.get("title") or "").casefold()).strip() for item in previous.values()}
+    known_title_terms = [title_terms(item.get("title")) for item in previous.values()]
     for article in fresh:
         url = canonical_url(article.get("url"))
         if not url:
@@ -734,10 +870,11 @@ def main():
                 existing["author"] = article["author"]
             continue
         title_key = re.sub(r"\W+", " ", str(article.get("title") or "").casefold()).strip()
-        if title_key and title_key in known_titles:
+        if title_key and (title_key in known_titles or likely_duplicate_title(article.get("title"), known_title_terms)):
             duplicates += 1
             continue
         known_titles.add(title_key)
+        known_title_terms.append(title_terms(article.get("title")))
         seen_urls.add(url)
         new_article_urls.add(url)
         merged[url] = article
@@ -815,12 +952,14 @@ def main():
     # global cooldown means every configured provider has already been exhausted.
     editorial_api_ready = editorial_ai_ready(editorial_api_retry_after)
     if has_ai_provider and editorial_api_ready:
+        prior_payload["editorial_api_retry_after"] = ""
         now = datetime.now(timezone.utc)
         new_candidates = sorted(
             (item for item in articles
              if canonical_url(item.get("url")) in new_article_urls
              and not item.get("editorial_summary")
              and item.get("image_verified") is True
+             and editorial_priority(item) > 0
              and summary_retry_due(item, now)),
             key=lambda item: item.get("date") or "0000",
             reverse=True,
@@ -830,11 +969,14 @@ def main():
              if canonical_url(item.get("url")) not in new_article_urls
              and not item.get("editorial_summary")
              and item.get("image_verified") is True
+             and editorial_priority(item) > 0
              and summary_retry_due(item, now)),
             key=lambda item: item.get("date") or "9999",
             reverse=False,
         )
-        candidates = sorted(new_candidates + older_candidates, key=candidate_rank, reverse=True)[:MAX_SUMMARIES_PER_RUN]
+        candidates = select_editorial_candidates(
+            new_candidates + older_candidates, MAX_SUMMARIES_PER_RUN, published_candidates
+        )
         print("Sintesi AI in coda: {} (massimo {} per esecuzione).".format(len(candidates), MAX_SUMMARIES_PER_RUN))
         for article in candidates:
             fetched_text = fetch_article_text(article.get("url", ""))
@@ -843,15 +985,22 @@ def main():
                 print("Pagina non disponibile in forma completa: uso la descrizione estesa della fonte RSS — {}.".format(
                     str(article.get("title") or "")[:90]
                 ))
-            summary, level = generate_editorial_summary(article, source_text)
-            if summary and not has_source_support(summary, " ".join((str(article.get("title") or ""), str(article.get("excerpt") or ""), source_text))):
-                print("Sintesi scartata: numeri non supportati, paragrafi ripetuti o testo copiato.")
+            evidence = editorial_summary.editorial_evidence(article, source_text)
+            summary, level = generate_editorial_summary(
+                article, source_text,
+                quality_check=lambda text: editorial_quality_issue(text, evidence),
+            )
+            # Keep the publication gate independent of provider behavior.
+            if summary and (issue := editorial_quality_issue(summary, evidence)):
+                print("Sintesi scartata: " + issue)
                 summary = ""
             if summary:
                 article["editorial_summary"] = summary
                 article["editorial_level"] = level
                 article["editorial_word_count"] = editorial_summary._word_count(summary)
                 article["editorial_status"] = "ready"
+                article["editorial_source_kind"] = source_kind
+                article["editorial_quality_version"] = "2026-12-19-v1"
                 article.pop("editorial_retry_after", None)
                 article.pop("editorial_attempted_at", None)
                 print("Sintesi editoriale generata: {}".format(article.get("title", "")[:90]))
@@ -900,7 +1049,7 @@ def main():
     if (current_snapshot == previous_snapshot
             and prior_payload.get("feed_status") == feed_status
             and prior_payload.get("feeds_ok") == successful_feeds
-            and prior_payload.get("editorial_api_retry_after", "") == editorial_api_retry_after
+            and prior_payload.get("editorial_api_retry_after", "") == (editorial_api_retry_after or "")
             and prior_payload.get("editorial_queue_count") == len(queued)):
         print(f"Nessuna modifica pubblica: {len(articles)} articoli, {len(queued)} in coda.")
         return

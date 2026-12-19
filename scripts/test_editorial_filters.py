@@ -132,6 +132,11 @@ class EditorialFilterTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual(infer_category(title, excerpt, current), expected)
 
+    def test_checked_fabric_is_not_classified_as_visual_art(self):
+        self.assertEqual(infer_category(
+            "Trench a quadri e stivali Hunter", "Moda e abbigliamento", "Fashion"
+        ), "Fashion")
+
     def test_validated_summary_can_resolve_generic_headline(self):
         self.assertEqual(infer_category(
             "Il futuro prende forma", "", "Fashion",

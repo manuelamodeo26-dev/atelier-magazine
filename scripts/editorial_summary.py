@@ -20,6 +20,19 @@ MIN_SOURCE_CHARS = 1800
 QUOTA_EXHAUSTED_FOR_RUN = False
 AI_PROVIDER_UNAVAILABLE_FOR_RUN = False
 AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
+GROQ_QUOTA_MODELS = set()
+GROQ_UNAVAILABLE_MODELS = set()
+GEMINI_DEFERRED_FOR_RUN = False
+
+
+def reset_provider_state():
+    global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN, GEMINI_DEFERRED_FOR_RUN
+    QUOTA_EXHAUSTED_FOR_RUN = False
+    AI_PROVIDER_UNAVAILABLE_FOR_RUN = False
+    AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
+    GROQ_QUOTA_MODELS.clear()
+    GROQ_UNAVAILABLE_MODELS.clear()
+    GEMINI_DEFERRED_FOR_RUN = False
 
 
 class ArticleTextParser(HTMLParser):
@@ -34,6 +47,10 @@ class ArticleTextParser(HTMLParser):
         self.current_tag = None
         self.buffer = []
         self.parts = []
+        self.article_parts = []
+        self.main_parts = []
+        self.article_depth = 0
+        self.main_depth = 0
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
@@ -42,6 +59,10 @@ class ArticleTextParser(HTMLParser):
             return
         if self.ignored:
             return
+        if tag == "article":
+            self.article_depth += 1
+        if tag == "main":
+            self.main_depth += 1
         if tag in self.TEXT_TAGS and self.current_tag is None:
             self.current_tag = tag
             self.buffer = []
@@ -53,10 +74,19 @@ class ArticleTextParser(HTMLParser):
             return
         if self.ignored:
             return
+        if tag == "article":
+            self.article_depth = max(0, self.article_depth - 1)
+        if tag == "main":
+            self.main_depth = max(0, self.main_depth - 1)
         if self.current_tag == tag:
             value = re.sub(r"\s+", " ", " ".join(self.buffer)).strip()
-            if len(value) >= 45 and value not in self.parts:
-                self.parts.append(value)
+            if len(value) >= 45:
+                if value not in self.parts:
+                    self.parts.append(value)
+                if self.article_depth and value not in self.article_parts:
+                    self.article_parts.append(value)
+                if self.main_depth and value not in self.main_parts:
+                    self.main_parts.append(value)
             self.current_tag = None
             self.buffer = []
 
@@ -101,7 +131,7 @@ def fetch_article_text(url):
             return max(bodies, key=len)[:MAX_SOURCE_CHARS]
         parser = ArticleTextParser()
         parser.feed(raw)
-        return "\n".join(parser.parts)[:MAX_SOURCE_CHARS]
+        return "\n".join(parser.article_parts or parser.main_parts or parser.parts)[:MAX_SOURCE_CHARS]
     except (HTTPError, URLError, TimeoutError, ValueError, OSError):
         return ""
 
@@ -198,24 +228,25 @@ def is_valid_editorial_summary(summary, level):
     return 15 <= len(sentence) <= 220 and sentence.endswith((".", "!", "?"))
 
 
-def generate_editorial_summary(article, source_text):
-    """Return (summary, level) or empty values when evidence/API is insufficient."""
-    global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN
-    if (not API_KEY and not GEMINI_API_KEY) or QUOTA_EXHAUSTED_FOR_RUN or AI_PROVIDER_UNAVAILABLE_FOR_RUN:
-        return "", ""
-    quota_exhausted_during_attempts = False
+def editorial_evidence(article, source_text):
+    """Exactly the same bounded evidence used by generation and validation."""
     excerpt = str(article.get("excerpt") or "").strip()
     title = str(article.get("title") or "").strip()
-    source_material = source_text.strip()
-    # Do not repeat the same publisher-provided description when it is also
-    # used as the fallback source material.
-    parts = [title]
+    source_material = str(source_text or "").strip()
+    # Reserve room for the original article; avoid duplicating a long RSS excerpt.
+    parts = [title, source_material]
     if excerpt and excerpt not in source_material:
         parts.append(excerpt)
-    if source_material:
-        parts.append(source_material)
-    combined = "\n\n".join(part for part in parts if part)
-    combined = combined[:MAX_SOURCE_CHARS]
+    return "\n\n".join(part for part in parts if part)[:MAX_SOURCE_CHARS]
+
+
+def generate_editorial_summary(article, source_text, *, quality_check=None):
+    """Return (summary, level) or empty values when evidence/API is insufficient."""
+    global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN, GEMINI_DEFERRED_FOR_RUN
+    if (not API_KEY and not GEMINI_API_KEY) or QUOTA_EXHAUSTED_FOR_RUN or AI_PROVIDER_UNAVAILABLE_FOR_RUN:
+        return "", ""
+    title = str(article.get("title") or "").strip()
+    combined = editorial_evidence(article, source_text)
     if len(source_text.strip()) < MIN_SOURCE_CHARS or len(combined) < 1200:
         return "", ""
 
@@ -225,12 +256,18 @@ def generate_editorial_summary(article, source_text):
         "FORMATO OBBLIGATORIO: restituisci soltanto un oggetto JSON con level (standard oppure approfondimento) "
         "e paragraphs, ESATTAMENTE 4 stringhe. Ogni paragrafo deve contenere circa 80–88 parole, inclusa "
         "la frase evidenziata: obiettivo 320–352 parole complessive, limite assoluto 300–400. "
-        "Prima di consegnare, riconta le parole e accorcia autonomamente se superi 400. "
+        "Prima di consegnare, rileggi in silenzio: controlla grammatica, fatti, nomi e cifre contro la fonte, "
+        "elimina sovrapposizioni e riconta le parole. Correggi autonomamente ogni errore. "
         "Nel terzo paragrafo inserisci una sola frase autonoma completa, informativa e terminante con punteggiatura, "
         "racchiusa interamente tra **. Nessun altro grassetto. Nessun titolo, elenco, sottotitolo o introduzione artificiosa.\n"
         "PARAGRAFI: 1) fatto concreto, protagonisti e rilevanza; 2) dettagli verificabili; "
         "3) frase centrale in grassetto e ulteriori dettagli; 4) ultimi elementi rilevanti e conseguenze solo se documentate. "
-        "Ogni paragrafo deve aggiungere informazioni nuove. Evita ripetizioni, riempitivi e commenti generici.\n"
+        "Ogni paragrafo deve aggiungere un elemento concreto e distinto; non ripetere nel terzo "
+        "paragrafo ciò che hai già scritto nell'apertura. Evita riempitivi, giudizi promozionali, "
+        "formule come 'un dialogo tra passato e presente' o 'un vero e proprio' e conclusioni prefabbricate. "
+        "Prediligi verbi attivi, nomi precisi, frasi di lunghezza variata e lessico italiano naturale. "
+        "Correggi concordanze di genere e numero, reggenze, accenti e punteggiatura. "
+        "Le citazioni dirette devono essere letterali e attribuite; altrimenti usa il discorso indiretto.\n"
         "Usa ESCLUSIVAMENTE le informazioni presenti nel materiale fornito. Non inventare nomi, fatti, date, "
         "numeri, citazioni, intenzioni o implicazioni; non copiare periodi dalla fonte, non fare inferenze non documentate. "
         "Distingui fatti da valutazioni, attribuisci le dichiarazioni e conserva le qualificazioni necessarie. "
@@ -296,9 +333,15 @@ def generate_editorial_summary(article, source_text):
             last_failure = "frase centrale o struttura non valida"
             print("{}: frase centrale o struttura non valida.".format(provider))
             return "", ""
+        if quality_check:
+            issue = quality_check(summary)
+            if issue:
+                last_failure = issue
+                print("{}: controllo editoriale non superato ({}).".format(provider, issue))
+                return "", ""
         return summary, level
 
-    quota_exhausted_during_attempts = False
+    quota_exhausted_during_attempts = bool(GROQ_QUOTA_MODELS)
     if API_KEY:
         payload = {
             "model": MODEL,
@@ -306,13 +349,18 @@ def generate_editorial_summary(article, source_text):
             "temperature": 0.2,
             "max_completion_tokens": 2400,
             "response_format": {"type": "json_object"},
-            "reasoning_effort": "low",
-            "reasoning_format": "hidden",
         }
         fallback_models = ["openai/gpt-oss-20b"]
         models = list(dict.fromkeys([MODEL] + fallback_models))
         for model in models:
+            if model in GROQ_QUOTA_MODELS or model in GROQ_UNAVAILABLE_MODELS:
+                continue
             payload["model"] = model
+            # Reasoning settings are model-specific. Do not send unsupported
+            # parameters to a custom model or use a reasoning_format with GPT-OSS.
+            payload.pop("reasoning_effort", None)
+            if model.startswith("openai/gpt-oss-"):
+                payload["reasoning_effort"] = "low"
             payload["messages"][0]["content"] = corrected_prompt()
             request = Request(
                 API_ENDPOINT,
@@ -354,10 +402,11 @@ def generate_editorial_summary(article, source_text):
                         pass
                     if exc.code == 429:
                         quota_exhausted = any(token in detail.lower() for token in (
-                            "rate_limit", "tokens per day", "requests per day", "quota", "limit"
+                            "tokens per day", "requests per day", "daily", "per day", "quota exhausted"
                         ))
                         if quota_exhausted:
                             quota_exhausted_during_attempts = True
+                            GROQ_QUOTA_MODELS.add(model)
                             print("Groq {}: quota esaurita; passo al fallback.".format(model))
                             break
                         if attempt == 0:
@@ -369,6 +418,10 @@ def generate_editorial_summary(article, source_text):
                             print("Groq {}: HTTP 429; nuovo tentativo tra {}s.".format(model, delay))
                             time.sleep(delay)
                             continue
+                    if exc.code in (400, 404):
+                        GROQ_UNAVAILABLE_MODELS.add(model)
+                    elif exc.code in (401, 403):
+                        GROQ_UNAVAILABLE_MODELS.update(models)
                     print("Groq non disponibile (HTTP {}).".format(exc.code))
                     break
                 except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as exc:
@@ -378,14 +431,24 @@ def generate_editorial_summary(article, source_text):
     # Gemini is an independent provider: it is tried after Groq quota exhaustion
     # and also when Groq is absent or temporarily unavailable.
     gemini_quota_exhausted = False
-    if GEMINI_API_KEY:
+    if GEMINI_API_KEY and not GEMINI_DEFERRED_FOR_RUN:
         gemini_payload = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {
                 "maxOutputTokens": 4096,
                 "responseMimeType": "application/json",
+                "responseSchema": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "level": {"type": "STRING", "enum": ["standard", "approfondimento"]},
+                        "paragraphs": {"type": "ARRAY", "items": {"type": "STRING"}},
+                    },
+                    "required": ["level", "paragraphs"],
+                },
             },
         }
+        if GEMINI_MODEL.startswith("gemini-3"):
+            gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingLevel": "low"}
         for attempt in range(2):
             gemini_payload["contents"][0]["parts"][0]["text"] = corrected_prompt()
             gemini_request = Request(
@@ -429,6 +492,13 @@ def generate_editorial_summary(article, source_text):
                 except (ValueError, AttributeError, TypeError):
                     pass
                 gemini_quota_exhausted = exc.code == 429
+                if exc.code == 400 and attempt == 0:
+                    # An explicitly configured model might not support all
+                    # optional JSON-schema/thinking controls. Keep JSON mode.
+                    gemini_payload["generationConfig"].pop("responseSchema", None)
+                    gemini_payload["generationConfig"].pop("thinkingConfig", None)
+                    print("Gemini HTTP 400: nuovo tentativo con configurazione JSON di base.")
+                    continue
                 if exc.code in (500, 502, 503, 504) and attempt == 0:
                     retry_after = exc.headers.get("Retry-After") if exc.headers else None
                     try:
@@ -438,8 +508,8 @@ def generate_editorial_summary(article, source_text):
                     print("Gemini HTTP {}: nuovo tentativo tra {}s.".format(exc.code, delay))
                     time.sleep(delay)
                     continue
-                if exc.code in (400, 401, 403, 404, 408) or exc.code >= 500:
-                    AI_PROVIDER_UNAVAILABLE_FOR_RUN = True
+                if exc.code in (400, 401, 403, 404, 408, 429) or exc.code >= 500:
+                    GEMINI_DEFERRED_FOR_RUN = True
                 if exc.code in (401, 403, 404):
                     AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = True
                 print("Gemini non disponibile (HTTP {}){}.".format(
@@ -452,15 +522,19 @@ def generate_editorial_summary(article, source_text):
                     time.sleep(5)
                     continue
                 print("Gemini non disponibile: {}.".format(type(exc).__name__))
-                AI_PROVIDER_UNAVAILABLE_FOR_RUN = True
+                GEMINI_DEFERRED_FOR_RUN = True
 
     # Groq quota exhaustion alone must not start a 24-hour cooldown when
     # Gemini is configured but only encountered a transient error.
-    if gemini_quota_exhausted or (
-        quota_exhausted_during_attempts
+    groq_models = set([MODEL, "openai/gpt-oss-20b"]) if API_KEY else set()
+    groq_exhausted = not groq_models or groq_models <= (GROQ_QUOTA_MODELS | GROQ_UNAVAILABLE_MODELS)
+    if (gemini_quota_exhausted and groq_exhausted) or (
+        quota_exhausted_during_attempts and groq_exhausted
         and (not GEMINI_API_KEY or AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN)
     ):
         QUOTA_EXHAUSTED_FOR_RUN = True
         print("Quote AI esaurite: sospendo gli altri tentativi per questa esecuzione.")
+    elif groq_exhausted and (not GEMINI_API_KEY or GEMINI_DEFERRED_FOR_RUN):
+        AI_PROVIDER_UNAVAILABLE_FOR_RUN = True
     print("Sintesi AI non disponibile: Groq e Gemini non hanno prodotto un risultato valido.")
     return "", ""

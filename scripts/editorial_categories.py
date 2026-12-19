@@ -14,6 +14,7 @@ CATEGORIES = frozenset({
 SOURCE_CATEGORIES = {
     "vogue.it": "Fashion",
     "pambianconews.com": "Fashion",
+    "ilsole24ore.com": "Fashion",
     "outpump.com": "Streetwear",
     "sneakersmagazine.it": "Streetwear",
     "ad-italia.it": "Design",
@@ -27,7 +28,7 @@ _SIGNALS = {
     "Fashion": (
         (5, r"haute couture|pr[eê]t[- ]?[aà][- ]?porter|fashion week|sfilat[ae]|passerell[ae]|runway|lookbook|campagna (?:pubblicitaria|moda)|design (?:di moda|della moda)|direzion[ei] creativ[ae]|direttor[ei] creativ[oi]|direttric[ei] creativ[ae]"),
         (4, r"collezion[ei] (?:di |d[ei]l |della )?(?:abit[oi]|abbigliamento|moda|cap[oi]|accessori)|outfit|guardarob[ae]|abbigliamento|vestir[ei]|indoss\w*|abbina\w*|tailoring|sartoria|menswear|womenswear"),
-        (3, r"abit[oi]|cappott[oi]|blazer|camici[ae]|pantalon[ei]|gonn[ae]|giacc[ae]|giacche|giacchett[ae]|jeans|trench|décolleté|scarpe|calzature|bors[ae]|gioiell[oi]|anell[oi]|accessori|profum[oi]|make[- ]?up|skincare|maglieria|tessut[oi]"),
+        (3, r"abit[oi]|cappott[oi]|capispalla|capospalla|stival[ei]|blazer|camici[ae]|pantalon[ei]|gonn[ae]|giacc[ae]|giacche|giacchett[ae]|jeans|trench|décolleté|scarpe|calzature|bors[ae]|gioiell[oi]|anell[oi]|accessori|profum[oi]|make[- ]?up|skincare|maglieria|tessut[oi]"),
         (2, r"moda|fashion|maison|stilist[ai]|beauty|lusso|collezion[ei]"),
     ),
     "Streetwear": (
@@ -85,6 +86,8 @@ def _normalize(value):
 
 
 def _scores(value):
+    # A checked fabric pattern is not a painting.
+    value = re.sub(r"\b(?:a|con|stampa|motivo) quadri\b", "motivo check", value, flags=re.I)
     return {category: sum(weight for weight, pattern in groups if pattern.search(value))
             for category, groups in RULES.items()}
 
