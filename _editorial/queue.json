@@ -65,8 +65,6 @@
       "image_verified": false,
       "language": "it",
       "editorial_status": "pending",
-      "image_attempted_at": "2026-12-19T22:13:20.657663+00:00",
-      "image_retry_after": "2026-12-20T10:13:20.657663+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -154,8 +152,6 @@
       "image_verified": false,
       "language": "it",
       "editorial_status": "pending",
-      "image_attempted_at": "2026-12-19T22:13:20.657663+00:00",
-      "image_retry_after": "2026-12-20T10:13:20.657663+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""

@@ -378,6 +378,10 @@ def upgrade_image_url(value):
     try:
         parsed = urlparse(value)
         query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        # The Sole 24 Ore image CDN supplies an optional thumbnail resize.
+        # Request the publisher's original image instead of weakening minimum dimensions.
+        if (parsed.hostname or "").endswith(".res.24o.it") and re.fullmatch(r"\d+x\d+", query.get("r", "")):
+            query.pop("r")
         if "width" in query:
             query["width"] = "1600"
         if "w" in query:
@@ -458,7 +462,7 @@ def verify_image(article):
             image_format = (picture.format or "").upper()
         if max(width, height) < MIN_IMAGE_LONG_EDGE or min(width, height) < MIN_IMAGE_SHORT_EDGE:
             raise ValueError(f"Risoluzione insufficiente: {width}x{height}")
-        if image_format not in ("JPEG", "PNG", "WEBP"):
+        if image_format not in ("JPEG", "PNG", "WEBP", "AVIF"):
             raise ValueError(f"Formato non supportato: {image_format}")
         verified = {
             **article,
@@ -868,6 +872,10 @@ def main():
                 existing["excerpt"] = article["excerpt"][:2200]
             if not existing.get("author") and article.get("author"):
                 existing["author"] = article["author"]
+            # A refreshed publisher feed can restore an image discarded by a
+            # previous verification. Keep the existing retry window intact.
+            if not existing.get("image_verified") and not existing.get("image") and article.get("image"):
+                existing["image"] = article["image"]
             continue
         title_key = re.sub(r"\W+", " ", str(article.get("title") or "").casefold()).strip()
         if title_key and (title_key in known_titles or likely_duplicate_title(article.get("title"), known_title_terms)):

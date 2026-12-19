@@ -114,7 +114,7 @@ def validate_payload(payload):
                 errors.append(label + "dimensioni immagine verificate mancanti.")
             elif max(width, height) < 1000 or min(width, height) < 500:
                 errors.append(label + "risoluzione immagine verificata inferiore a 1000x500.")
-            if article.get("image_format") not in ("jpeg", "png", "webp"):
+            if article.get("image_format") not in ("jpeg", "png", "webp", "avif"):
                 errors.append(label + "formato immagine verificata non supportato.")
     if articles:
         missing_summaries = sum(

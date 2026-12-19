@@ -174,6 +174,30 @@ class FeedStatusTests(unittest.TestCase):
         self.assertIn("news.google.com", items[0]["url"])
         self.assertEqual(mocked.call_count, 7)
 
+    def test_sole24ore_image_upgrade_requests_original_without_resize(self):
+        resized = "https://i2.res.24o.it/images/photo.jpg?r=1170x507"
+        self.assertEqual(fetch_news.upgrade_image_url(resized),
+                         "https://i2.res.24o.it/images/photo.jpg")
+        self.assertEqual(fetch_news.upgrade_image_url("https://example.com/image.jpg?r=1170x507"),
+                         "https://example.com/image.jpg?r=1170x507")
+
+    def test_real_avif_is_verified_without_lowering_resolution(self):
+        from io import BytesIO
+        from PIL import Image, features
+        from unittest.mock import MagicMock
+        if not features.check("avif"):
+            self.skipTest("Pillow without AVIF decoder")
+        buffer = BytesIO()
+        Image.effect_noise((1200, 650), 100).convert("RGB").save(buffer, format="AVIF", quality=90)
+        response = MagicMock()
+        response.__enter__.return_value.headers = {"Content-Type": "image/avif"}
+        response.__enter__.return_value.read.return_value = buffer.getvalue()
+        with patch.object(fetch_news, "urlopen", return_value=response):
+            result = fetch_news.verify_image({"url": "https://example.com/article", "image": "https://example.com/cover.avif"})
+        self.assertTrue(result["image_verified"])
+        self.assertEqual(result["image_format"], "avif")
+        self.assertEqual((result["image_width"], result["image_height"]), (1200, 650))
+
     def test_page_metadata_resolves_relative_image_after_redirect(self):
         from unittest.mock import MagicMock
         response = MagicMock()
