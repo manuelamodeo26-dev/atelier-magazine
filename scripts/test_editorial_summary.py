@@ -185,6 +185,40 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertEqual(second_payload["model"], "openai/gpt-oss-20b")
         sleep.assert_not_called()
 
+    def test_structural_failure_is_explained_to_fallback_not_silently_truncated(self):
+        parts = [" ".join(["moda"] * 110) for _ in range(4)]
+        parts[2] = "**Questa è la frase centrale che riassume il dato principale.** " + parts[2]
+        invalid = MagicMock()
+        invalid.__enter__.return_value.read.return_value = json.dumps({
+            "choices": [{"message": {"content": json.dumps({"level":"standard","paragraphs":parts})}}]
+        }).encode()
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(editorial_summary, "MODEL", "openai/gpt-oss-120b"), patch.object(editorial_summary, "urlopen", side_effect=[invalid, self._response()]) as mocked:
+            summary, _ = editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)
+        self.assertEqual(editorial_summary._word_count(summary), 320)
+        fallback_prompt = json.loads(mocked.call_args.args[0].data)["messages"][0]["content"]
+        self.assertIn("lunghezza di 450 parole", fallback_prompt)
+
+    def test_gemini_retries_truncated_json_with_more_output_budget(self):
+        truncated = MagicMock()
+        truncated.__enter__.return_value.read.return_value = json.dumps({
+            "candidates": [{"finishReason":"MAX_TOKENS","content":{"parts":[{"text":"{\"level\":\"standard\""}]}}]
+        }).encode()
+        with patch.object(editorial_summary, "API_KEY", ""), patch.object(editorial_summary, "GEMINI_API_KEY", "unit-test-key"), patch.object(editorial_summary, "urlopen", side_effect=[truncated, self._gemini_response()]) as mocked:
+            summary, _ = editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)
+        self.assertEqual(editorial_summary._word_count(summary), 360)
+        request = json.loads(mocked.call_args.args[0].data)
+        self.assertGreater(request["generationConfig"]["maxOutputTokens"], 2400)
+        self.assertIn("JSON troncato", request["contents"][0]["parts"][0]["text"])
+
+    def test_explicit_insufficient_source_is_not_reasked(self):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({
+            "choices": [{"message": {"content": json.dumps({"level":"standard","paragraphs":[]})}}]
+        }).encode()
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(editorial_summary, "GEMINI_API_KEY", "unit-test-key"), patch.object(editorial_summary, "urlopen", return_value=response) as mocked:
+            self.assertEqual(editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110), ("",""))
+        self.assertEqual(mocked.call_count, 1)
+
     def test_keeps_short_in_depth_text_with_its_editorial_level(self):
         response = self._response(level="approfondimento")
         with (
