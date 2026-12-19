@@ -327,7 +327,7 @@ def fetch_page_metadata(article_url):
             parser = ImageMetaParser()
             parser.feed(response.read(350000).decode("utf-8", errors="replace"))
         return {
-            "image": upgrade_image_url(urljoin(final_url, parser.image)),
+            "image": upgrade_image_url(urljoin(final_url, parser.image)) if parser.image else "",
             "description": clean(parser.description)[:1400],
             "author": clean(parser.author)[:160],
         }
@@ -511,7 +511,7 @@ def parse_rss_items(raw, category, host, enrich_metadata=True):
     return articles
 
 
-def parse_feed(feed_url, category):
+def parse_feed(feed_url, category, *, enrich_metadata=True):
     last_error = "Errore non specificato"
     host = urlparse(feed_url).netloc.lower().removeprefix("www.")
     request_user_agent = BROWSER_USER_AGENT if host == "outpump.com" else USER_AGENT
@@ -532,7 +532,7 @@ def parse_feed(feed_url, category):
                 if candidate_type == "wordpress":
                     articles = parse_wordpress_posts(raw, category, host)
                 else:
-                    articles = parse_rss_items(raw, category, host, enrich_metadata=not is_fallback)
+                    articles = parse_rss_items(raw, category, host, enrich_metadata=enrich_metadata and not is_fallback)
 
                 if articles:
                     if is_fallback:
@@ -683,7 +683,7 @@ def main():
     feed_status = []
     archive_reset_at = prior_payload.get("archive_reset_at")
     for feed_url, category in FEEDS:
-        items, feed_ok, feed_error = parse_feed(feed_url, category)
+        items, feed_ok, feed_error = parse_feed(feed_url, category, enrich_metadata=False)
         before_reset = len(items)
         items = [item for item in items if is_after_archive_reset(item, archive_reset_at)]
         ignored_before_reset = before_reset - len(items)
@@ -712,6 +712,7 @@ def main():
     added = 0
     duplicates = 0
     new_article_urls = set()
+    known_titles = {re.sub(r"\W+", " ", str(item.get("title") or "").casefold()).strip() for item in previous.values()}
     for article in fresh:
         url = canonical_url(article.get("url"))
         if not url:
@@ -732,6 +733,11 @@ def main():
             if not existing.get("author") and article.get("author"):
                 existing["author"] = article["author"]
             continue
+        title_key = re.sub(r"\W+", " ", str(article.get("title") or "").casefold()).strip()
+        if title_key and title_key in known_titles:
+            duplicates += 1
+            continue
+        known_titles.add(title_key)
         seen_urls.add(url)
         new_article_urls.add(url)
         merged[url] = article

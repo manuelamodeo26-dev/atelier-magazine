@@ -62,6 +62,18 @@ class EditorialQueueTests(unittest.TestCase):
                 self.assertEqual(f.read_payload(queue)["articles"][0]["editorial_status"], "generation_deferred")
                 self.assertEqual(validate_payload(public)[0], [])
 
+    def test_same_title_from_another_url_is_not_imported_twice(self):
+        old = record(0, ready=True)
+        duplicate = record(1)
+        duplicate["title"] = old["title"].upper() + "!"
+        with tempfile.TemporaryDirectory() as t:
+            out, queue = str(Path(t)/"articles.json"), str(Path(t)/"queue.json")
+            f.write_payload(out, {"archive_status": "active", "articles": [old], "feeds_ok": 0, "feeds_total": 0})
+            with patch.object(f, "OUT", out), patch.object(f, "QUEUE", queue), patch.object(f, "FEEDS", [("https://example.com/feed", "Fashion")]), patch.object(f, "parse_feed", return_value=([duplicate],True,"")), patch.dict(os.environ, {"GROQ_API_KEY":"", "GEMINI_API_KEY":""}):
+                f.main()
+                self.assertEqual(len(f.read_payload(out)["articles"]), 1)
+                self.assertEqual(f.read_payload(queue)["articles"], [])
+
     def test_reset_marker_prevents_old_queue_from_reappearing(self):
         with tempfile.TemporaryDirectory() as t:
             queue = str(Path(t)/"queue.json")

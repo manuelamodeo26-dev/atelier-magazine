@@ -47,30 +47,32 @@ class EditorialFilterTests(unittest.TestCase):
         self.assertTrue(image_backfill_due(expired, now=now))
         self.assertFalse(image_backfill_due(verified, now=now))
 
-    def test_legacy_archive_is_cleaned_and_saved(self):
-        original_path = fetch_news.OUT
+    def test_legacy_archive_filters_noise_without_writing_before_validation(self):
         with tempfile.TemporaryDirectory() as directory:
             archive_path = Path(directory) / "articles.json"
-            fetch_news.OUT = str(archive_path)
+            queue_path = Path(directory) / "queue.json"
             today = datetime.now(timezone.utc).isoformat()
-            archive_path.write_text(json.dumps({
-                "articles": [
-                    {"id": "https://example.com/fashion", "url": "https://example.com/fashion",
-                     "title": "La nuova collezione", "excerpt": "Una notizia di moda.",
-                     "source": "vogue.it", "category": "Fashion", "language": "it", "date": today},
-                    {"id": "https://example.com/oroscopo", "url": "https://example.com/oroscopo",
-                     "title": "Oroscopo della settimana", "excerpt": "Previsioni astrologiche.",
-                     "source": "vogue.it", "category": "Fashion", "language": "it", "date": today},
-                ]
-            }), encoding="utf-8")
-            try:
+            original = {"archive_status": "active", "articles": [
+                {"id": "https://example.com/fashion", "url": "https://example.com/fashion",
+                 "title": "La nuova collezione", "excerpt": "Una notizia di moda.",
+                 "source": "vogue.it", "category": "Fashion", "language": "it", "date": today},
+                {"id": "https://example.com/oroscopo", "url": "https://example.com/oroscopo",
+                 "title": "Oroscopo della settimana", "excerpt": "Previsioni astrologiche.",
+                 "source": "vogue.it", "category": "Fashion", "language": "it", "date": today},
+            ]}
+            archive_path.write_text(json.dumps(original), encoding="utf-8")
+            with patch.object(fetch_news, "OUT", str(archive_path)), patch.object(fetch_news, "QUEUE", str(queue_path)):
                 previous = fetch_news.load_previous()
-                saved = json.loads(archive_path.read_text(encoding="utf-8"))
                 self.assertEqual(len(previous), 1)
-                self.assertEqual(len(saved["articles"]), 1)
-                self.assertEqual(saved["articles"][0]["title"], "La nuova collezione")
-            finally:
-                fetch_news.OUT = original_path
+                self.assertEqual(next(iter(previous.values()))["title"], "La nuova collezione")
+                self.assertEqual(json.loads(archive_path.read_text(encoding="utf-8")), original)
+                self.assertFalse(queue_path.exists())
+                with patch.object(fetch_news, "FEEDS", []), patch.object(fetch_news, "fetch_page_metadata", return_value={}), patch.dict("os.environ", {"GROQ_API_KEY": "", "GEMINI_API_KEY": ""}):
+                    fetch_news.main()
+                self.assertEqual(json.loads(archive_path.read_text(encoding="utf-8"))["articles"], [])
+                queued = json.loads(queue_path.read_text(encoding="utf-8"))["articles"]
+                self.assertEqual(len(queued), 1)
+                self.assertEqual(queued[0]["title"], "La nuova collezione")
 
     def test_keeps_editorial_topics(self):
         samples = [

@@ -9,6 +9,7 @@ on:
       - "scripts/editorial_categories.py"
       - "scripts/editorial_summary.py"
       - "scripts/test_fetch_news.py"
+      - "scripts/test_editorial_queue.py"
       - "scripts/validate_archive.py"
       - "scripts/generate_sitemap.py"
   schedule:
@@ -20,7 +21,7 @@ permissions:
 
 concurrency:
   group: atelier-news
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update-archive:
@@ -30,6 +31,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -48,6 +51,11 @@ jobs:
           python scripts/generate_sitemap.py
       - name: Commit updated archive
         run: |
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "Il ramo principale è cambiato: non sovrascrivo le modifiche concorrenti."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/articles.json sitemap.xml _editorial/queue.json
