@@ -111,7 +111,9 @@
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp",
-      "editorial_status": "pending"
+      "editorial_status": "generation_deferred",
+      "editorial_attempted_at": "2026-12-19T18:35:29.851026+00:00",
+      "editorial_retry_after": "2026-12-20T00:35:29.851026+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/milano-idee-dei-grandi-pittori-prendono-forma-sulla-carta-in-mostra-disegni-dal-cinquecento-al-settecento",
@@ -128,9 +130,9 @@
       "image_width": 1200,
       "image_height": 616,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-18T22:08:52.975294+00:00",
+      "editorial_attempted_at": "2026-12-19T18:37:11.607869+00:00",
       "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-19T04:08:52.975294+00:00"
+      "editorial_retry_after": "2026-12-20T00:37:11.607869+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/arte-antica/cappella-salviati-san-marco-firenze-ritrova-suoi-colori-dopo-il-restauro",
@@ -147,28 +149,9 @@
       "image_width": 1200,
       "image_height": 616,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-18T22:08:29.607958+00:00",
+      "editorial_attempted_at": "2026-12-19T18:38:51.731000+00:00",
       "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-19T04:08:29.607958+00:00"
-    },
-    {
-      "id": "https://www.finestresullarte.info/musei/sarsina-ritrova-il-suo-passato-museo-archeologico-nazionale-si-prepara-al-rilancio",
-      "title": "Sarsina ritrova il suo passato: il Museo Archeologico Nazionale si prepara al suo rilancio",
-      "excerpt": "Dopo quasi due anni di chiusura, il Museo archeologico nazionale inaugura un nuovo allestimento. Tra le prossime sfide il restauro di una statua di culto orientale, le celebrazioni del 2027 e nuovi progetti per il pubblico.",
-      "author": "Redazione",
-      "category": "Art & Culture",
-      "source": "finestresullarte.info",
-      "date": "2026-12-18T11:40:40+00:00",
-      "url": "https://www.finestresullarte.info/musei/sarsina-ritrova-il-suo-passato-museo-archeologico-nazionale-si-prepara-al-rilancio",
-      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/museo-archeologico-nazionale-di-sarsina-7.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 2048,
-      "image_height": 1365,
-      "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-18T22:05:32.005398+00:00",
-      "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-19T04:05:32.005398+00:00"
+      "editorial_retry_after": "2026-12-20T00:38:51.731000+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/mostre/willy-ronis-a-genova-mostra-palazzo-ducale-stampe-originali",

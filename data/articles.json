@@ -1,10 +1,10 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 48,
+  "editorial_queue_count": 47,
   "editorial_api_retry_after": "2026-12-19T18:06:55.988231+00:00",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-19T18:31:59.182410+00:00",
+  "updated_at": "2026-12-19T18:38:53.875767+00:00",
   "feeds_ok": 5,
   "feeds_total": 5,
   "feed_status": [
@@ -42,7 +42,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 7
+    "verified_count": 8
   },
   "articles": [
     {
@@ -84,6 +84,26 @@
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp"
+    },
+    {
+      "id": "https://www.finestresullarte.info/musei/sarsina-ritrova-il-suo-passato-museo-archeologico-nazionale-si-prepara-al-rilancio",
+      "title": "Sarsina ritrova il suo passato: il Museo Archeologico Nazionale si prepara al suo rilancio",
+      "excerpt": "Dopo quasi due anni di chiusura, il Museo archeologico nazionale inaugura un nuovo allestimento. Tra le prossime sfide il restauro di una statua di culto orientale, le celebrazioni del 2027 e nuovi progetti per il pubblico.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T11:40:40+00:00",
+      "url": "https://www.finestresullarte.info/musei/sarsina-ritrova-il-suo-passato-museo-archeologico-nazionale-si-prepara-al-rilancio",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/museo-archeologico-nazionale-di-sarsina-7.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 2048,
+      "image_height": 1365,
+      "image_format": "jpeg",
+      "editorial_status": "ready",
+      "editorial_summary": "Il Museo Archeologico Nazionale di Sarsina ha riaperto il 23 giugno 2026 dopo quasi due anni di chiusura, iniziata a settembre 2024. Il restauro, finanziato dal Ministero della Cultura con 1,5 milioni di euro, ha riguardato l’intero edificio su tre livelli, migliorando la sicurezza sismica grazie all’ingegnere Massimo Mariani. La struttura, un amalgama di edifici cinquecenteschi, scolastici e degli anni Ottanta, è ora rinforzata con cerchiature e tiranti, garantendo maggiore protezione per visitatori, personale e collezioni.\n\nIl nuovo allestimento, curato dallo studio Balletti&Sabbatini, adotta un linguaggio contemporaneo ed essenziale, con colori grigio‑azzurri al piano terra e toni caldi ai piani superiori. La biglietteria è stata spostata per creare un’accoglienza più ampia, mentre i controsoffitti tecnici hanno permesso l’aggiornamento degli impianti di illuminazione e sicurezza, realizzati da Carolina De Camillis e Riccardo Fibbi secondo criteri di efficienza energetica. Il percorso è bilingue, italiano‑inglese, e i codici cromatici distinguono i diversi tipi di reperti.\n\n**Il museo sta avviando una raccolta fondi con Art Bonus per restaurare la statua di Zeus Serapide, proveniente da un gruppo scultoreo di culto orientale scoperto negli scavi di Sarsina.** Il museo ipotizza che questi culti siano arrivati con i marinai della flotta di Classe tra I e II secolo d.C., e che la statua sia stata distrutta deliberatamente nel IV secolo durante la diffusione del cristianesimo.\n\nLe attività continuano anche fuori dalle mura: dal 27 agosto 2025 la sala di Rufus è stata riaperta, accogliendo circa 400 visitatori nell’autunno 2025 con il ciclo di conferenze “Tornando al Museo”. Il nuovo direttore Marco Brunetti, nominato a ottobre, ha incontrato il sindaco Enrico Cangini per definire progetti di mediazione culturale, laboratori e la partecipazione al Plautus Festival. Il museo prevede inoltre iniziative per il 2027, anniversario dei primi scavi della necropoli di Pian di Bezzo, con conferenze, eventi e nuove acquisizioni.",
+      "editorial_level": "standard",
+      "editorial_word_count": 307
     },
     {
       "id": "https://www.ad-italia.it/article/appartamento-chiavari-cementine-depoca-giulia-grillo-architetto/",
