@@ -56,7 +56,7 @@
     const imageInfo=imageFor(article), image=imageInfo.url;
     const category=categoryOf(article.category);
     const visual=image
-      ?'<div class="article-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(article.title||'Immagine editoriale ATELIER')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.article-image\').classList.add(\'image-unavailable\');this.remove()"><span class="image-verified '+(imageInfo.verified?'':'image-illustrative')+'">'+(imageInfo.verified?'IMMAGINE VERIFICATA TECNICAMENTE':imageInfo.sourceImage?'IMMAGINE DELLA FONTE · NON VERIFICATA':'IMMAGINE ILLUSTRATIVA')+'</span></div>'
+      ?'<div class="article-image"><img src="'+escapeHTML(image)+'" alt="'+escapeHTML(article.title||'Immagine editoriale ATELIER')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.article-image\').classList.add(\'image-unavailable\');this.remove()">'+(imageInfo.verified?'':'<span class="image-verified image-illustrative">'+(imageInfo.sourceImage?'IMMAGINE DELLA FONTE · NON VERIFICATA':'IMMAGINE ILLUSTRATIVA')+'</span>')+'</div>'
       :'<div class="story-placeholder '+(index%3===0?'placeholder-red':index%3===1?'placeholder-cream':'placeholder-black')+'"><span>'+escapeHTML(categoryLabel(category).toLocaleUpperCase('it'))+'<br>ATELIER</span><b>A/'+String(index+1).padStart(2,'0')+'</b></div>';
     const preview=String(article.editorial_summary||'').replace(/\*\*/g,'').trim();
     const teaser=preview?(preview.length>155?preview.slice(0,152).replace(/\s+\S*$/,'').trimEnd()+'…':preview):'La fonte non mette a disposizione un estratto editoriale.';
