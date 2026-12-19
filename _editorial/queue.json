@@ -16,7 +16,9 @@
       "image_width": 819,
       "image_height": 1024,
       "image_format": "jpeg",
-      "editorial_status": "pending"
+      "editorial_status": "generation_deferred",
+      "editorial_attempted_at": "2026-12-19T18:29:16.899528+00:00",
+      "editorial_retry_after": "2026-12-20T00:29:16.899528+00:00"
     },
     {
       "id": "https://www.exibart.com/mostre/larte-di-fabio-mauri-ci-costringe-a-fare-i-conti-con-la-storia-la-mostra-al-maxxi-laquila/",
@@ -33,7 +35,9 @@
       "image_width": 2772,
       "image_height": 3600,
       "image_format": "jpeg",
-      "editorial_status": "pending"
+      "editorial_status": "generation_deferred",
+      "editorial_attempted_at": "2026-12-19T18:30:49.674002+00:00",
+      "editorial_retry_after": "2026-12-20T00:30:49.674002+00:00"
     },
     {
       "id": "https://www.exibart.com/mostre/chi-sogna-nellera-dellintelligenza-artificiale-la-mostra-di-sfia-braga-a-napoli/",
@@ -47,9 +51,9 @@
       "image": "https://www.exibart.com/repository/media/2026/12/sofia-braga-mostra-thorel-6.jpg",
       "image_verified": true,
       "language": "it",
-      "editorial_attempted_at": "2026-12-19T12:06:55.988231+00:00",
+      "editorial_attempted_at": "2026-12-19T18:31:12.082064+00:00",
       "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-19T18:06:55.988231+00:00",
+      "editorial_retry_after": "2026-12-20T00:31:12.082064+00:00",
       "image_width": 1000,
       "image_height": 1250,
       "image_format": "jpeg"
@@ -85,9 +89,9 @@
       "image": "https://media-assets.ad-italia.it/photos/6b17d1cad61f0781d5d57847/16:9/w_1280,c_limit/Futuro-0918.jpg",
       "image_verified": true,
       "language": "it",
-      "editorial_attempted_at": "2026-12-19T05:11:13.130778+00:00",
+      "editorial_attempted_at": "2026-12-19T18:31:59.136479+00:00",
       "editorial_status": "generation_deferred",
-      "editorial_retry_after": "2026-12-19T11:11:13.130778+00:00",
+      "editorial_retry_after": "2026-12-20T00:31:59.136479+00:00",
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp"
@@ -203,6 +207,42 @@
       "editorial_attempted_at": "2026-12-18T22:00:21.243929+00:00",
       "editorial_status": "generation_deferred",
       "editorial_retry_after": "2026-12-19T04:00:21.243929+00:00"
+    },
+    {
+      "id": "https://www.exibart.com/personaggi/orlan-riceve-il-titolo-di-commandeur-des-arts-et-des-lettres-dal-ministero-della-cultura-francese/",
+      "title": "ORLAN riceve il titolo di Commandeur des Arts et des Lettres dal Ministero della Cultura francese",
+      "excerpt": "Al Ministero della Cultura francese, Catherine Pégard ha consegnato a ORLAN le insegne di Commandeur de l’Ordre des Arts et des Lettres. Un riconoscimento che celebra oltre sessant’anni di ricerca sul corpo, sull’identità e sulla libertà di reinventare la propria immagine. Ci sono riconoscimenti che arrivano a coronamento di una carriera e altri che, quasi inevitabilmente, finiscono per assumere il valore di una conferma storica. Quello conferito il 10 dicembre 2026, a ORLAN appartiene probabilmente a questa seconda categoria. Nella sede del Ministère de la Culture di Parigi , l’artista francese ha ricevuto dalle mani della Ministra della Cultura Catherine Pégard le insegne di Commandeur de l’Ordre des Arts et des Lettres, uno dei più importanti riconoscimenti attribuiti dalla Francia a personalità che abbiano segnato in maniera significativa il campo delle arti e della cultura. ORLAN Per chi conosce la ricerca di ORLAN, tuttavia, l’immagine possiede qualcosa di singolare. Un’istituzione riconosce ufficialmente un’artista che per tutta la vita ha interrogato le istituzioni, le categorie, i canoni e persino le forme attraverso le quali una società decide chi siamo e come dobbiamo apparire. È forse proprio questo paradosso a rendere la notizia particolarmente significativa. ORLAN, nata a Saint-Étienne nel 1947, ha costruito fin dagli anni Sessanta una delle ricerche più radicali dell’arte contemporanea internazionale. Performance, fotografia, scultura, video, chirurgia, biotecnologie, realtà aumentata, robotica e intelligenza artificiale sono entrati nel suo lavoro senza mai diventare un fine. ORLAN non è un’artista della tecnologia, così come non è semplicemente un’artista del corpo. La materia sulla quale lavora da oltre mezzo secolo è piuttosto l’identità. E il corpo ne costituisce il terreno più immediato e insieme più problematico. ORLAN, Strip-tease occasionnel à l’aide des draps du trousseau (1974 – 1975; 18 fotografie in bianco e nero scattate nel 1974 e riassemblate nel 1975, 44 x 60 cm) Per secoli il volto è stato considerato la garanzia visibile dell’identità. Un volto ci permette di riconoscere qualcuno, di associargli un nome, una storia, una responsa",
+      "author": "Giuseppe Simone Modeo",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-19T18:15:20+00:00",
+      "url": "https://www.exibart.com/personaggi/orlan-riceve-il-titolo-di-commandeur-des-arts-et-des-lettres-dal-ministero-della-cultura-francese/",
+      "image": "",
+      "image_verified": false,
+      "language": "it",
+      "editorial_status": "pending",
+      "image_attempted_at": "2026-12-19T18:28:13.651768+00:00",
+      "image_retry_after": "2026-12-20T06:28:13.651768+00:00",
+      "image_width": 0,
+      "image_height": 0,
+      "image_format": ""
+    },
+    {
+      "id": "https://www.exibart.com/mostre/light-years-away-davide-tranchina-e-le-geografie-dellinvisibile/",
+      "title": "Light-years away: Davide Tranchina e le geografie dell’invisibile",
+      "excerpt": "Davide Tranchina appartiene a una generazione di fotografi che si è formata nel passaggio tra analogico e digitale, sviluppando di conseguenza una personale riflessione sull’ambiguità dell’immagine stessa. L’immagine fotografica può trasformarsi e acquisire facilmente nuove forme, che possono essere plasmate anche da temi apparentemente invisibili come l’infinito, la distanza e l’energia. Tranchina imposta il suo lavoro attraverso nuovi processi di costruzione che a volte prevedono l’esclusione della stessa macchina fotografica. Dopo essere stato recentemente protagonista anche alla Quadriennale di Roma, Tranchina porta da CAMERA gli ultimi vent’anni della sua ricerca artistica con la mostra Light-years away , realizzata in collaborazione con la Galleria Studio G7 di Bologna e curata da Walter Guadagnini . Se contemporaneamente, da CAMERA , è in mostra la grande retrospettiva su Letizia Battaglia (ne abbiamo parlato qui ), con oltre 200 scatti che documentano la realtà sociale e umana, Davide Tranchina esplora una dimensione complementare al confine della percezione, mettendo in dubbio il rapporto tra fotografia e realtà. Davide Tranchina, The Kármán Line #8, 2018 © Davide Tranchina L’illusione della realtà è dissimulata attraverso paesaggi che ricordano i Cieli dipinti da Ezio Gribaudo (1929–2022) nella loro composizione tra cielo e terra. Parliamo di cieli immaginifici in cui la luce diventa mezzo espressivo e le sfumature e le sovrapposizioni dei colori sembrano descrivere specifiche sensazioni, tra l’astrazione e l’infinito della loro portata, che sembra uscire dalla cornice per la sua forza, creando delle geografie della luce. Si tratta della serie Apparent Horizons, in cui gli orizzonti apparenti evocati da Davide Tranchina sono impressioni realizzate su pellicola Polaroid, che non possono non far pensare alle grandi campiture di Mark Rothko (1903–1970) o ai minimali ma suggestivi Seascapes di Hiroshi Sugimoto (1948). Nella serie 40 Notti a Montecristo (2012–2014), Davide Tranchina realizza maestosi ritratti notturni illuminati dalle stelle, che confluiscono in visioni metafisiche nate dall’incontro tra sperimentazione e immaginazione, dopo un’esperienza",
+      "author": "Cristina Meli",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-19T17:00:56+00:00",
+      "url": "https://www.exibart.com/mostre/light-years-away-davide-tranchina-e-le-geografie-dellinvisibile/",
+      "image": "https://www.exibart.com/repository/media/2026/12/01.-Davide-Tranchina-The-Ka%CC%81rma%CC%81n-Line-8-2018-1-856x1024.jpeg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "pending",
+      "image_width": 856,
+      "image_height": 1024,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.finestresullarte.info/arte-contemporanea/marzabotto-bologna-artista-antti-laitinen-modifica-paesaggio-per-raccontare-antica-kainua",
@@ -592,8 +632,8 @@
       "image": "",
       "image_verified": false,
       "language": "it",
-      "image_attempted_at": "2026-12-19T05:10:54.868773+00:00",
-      "image_retry_after": "2026-12-19T17:10:54.868773+00:00",
+      "image_attempted_at": "2026-12-19T18:28:13.651768+00:00",
+      "image_retry_after": "2026-12-20T06:28:13.651768+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": "",
@@ -801,40 +841,6 @@
       "image_width": 1200,
       "image_height": 616,
       "image_format": "jpeg",
-      "editorial_status": "pending"
-    },
-    {
-      "id": "https://www.vogue.it/article/accessori-moda-tendenza-inverno-2026-2027-look-feste",
-      "title": "Accessori moda inverno 2026 2027: 7 tendenze per personalizzare i look delle feste",
-      "excerpt": "Dalle spille maxi ai calzini rossi: 7 accessori moda di tendenza dell'inverno 2026 2027 e i consigli di styling per personalizzare i look di Natale e Capodanno",
-      "author": "Selene Oliva",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2026-12-18T14:30:00+00:00",
-      "url": "https://www.vogue.it/article/accessori-moda-tendenza-inverno-2026-2027-look-feste",
-      "image": "https://compass-media.vogue.it/photos/6b24fac46e4946fc6ce27a01/16:9/w_1280,c_limit/accessori%20moda%20autunno%20inverno%202026%202027.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "webp",
-      "editorial_status": "pending"
-    },
-    {
-      "id": "https://www.vogue.it/article/novita-moda-autunno-inverno-2026-2027",
-      "title": "Novità moda d'autunno: la collaborazione tra adidas e Sugar è la nostra ultima “fashion obsession”",
-      "excerpt": "I nostri “amori a prima vista” autunnali sono sogni da mettere nel carrello. Come gioielli onirici, maglie calde e belle collaborazioni",
-      "author": "Alice Abbiadati",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2026-12-18T14:16:09+00:00",
-      "url": "https://www.vogue.it/article/novita-moda-autunno-inverno-2026-2027",
-      "image": "https://compass-media.vogue.it/photos/6b254fbd7c7ce24427425efc/16:9/w_1280,c_limit/sugar-adidas-dog-christmass-044-piotr-niepsuj_HIGH.jpg",
-      "image_verified": true,
-      "language": "it",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "webp",
       "editorial_status": "pending"
     }
   ]

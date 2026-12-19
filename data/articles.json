@@ -1,9 +1,10 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
+  "editorial_queue_count": 48,
   "editorial_api_retry_after": "2026-12-19T18:06:55.988231+00:00",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-19T17:03:27.723187+00:00",
+  "updated_at": "2026-12-19T18:31:59.182410+00:00",
   "feeds_ok": 5,
   "feeds_total": 5,
   "feed_status": [
@@ -220,12 +221,11 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-19T05:10:54.868773+00:00",
-      "image_retry_after": "2026-12-19T17:10:54.868773+00:00",
+      "image_attempted_at": "2026-12-19T18:28:13.651768+00:00",
+      "image_retry_after": "2026-12-20T06:28:13.651768+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
     }
-  ],
-  "editorial_queue_count": 48
+  ]
 }
