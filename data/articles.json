@@ -1,41 +1,53 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 34,
+  "editorial_queue_count": 40,
   "editorial_api_retry_after": "2026-12-20T03:19:00.960407+00:00",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-19T21:19:00.996284+00:00",
-  "feeds_ok": 5,
-  "feeds_total": 5,
+  "updated_at": "2026-12-19T22:13:22.746216+00:00",
+  "feeds_ok": 6,
+  "feeds_total": 6,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
       "articles": 8,
+      "eligible_articles": 1,
       "error": ""
     },
     {
       "source": "pambianconews.com",
       "ok": true,
       "articles": 0,
+      "eligible_articles": 0,
+      "error": ""
+    },
+    {
+      "source": "ilsole24ore.com",
+      "ok": true,
+      "articles": 2,
+      "eligible_articles": 2,
       "error": ""
     },
     {
       "source": "ad-italia.it",
       "ok": true,
       "articles": 7,
+      "eligible_articles": 5,
       "error": ""
     },
     {
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
+      "eligible_articles": 12,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
       "articles": 17,
+      "eligible_articles": 17,
       "error": ""
     }
   ],
