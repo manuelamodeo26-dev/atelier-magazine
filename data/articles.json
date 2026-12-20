@@ -1,17 +1,17 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 9,
+  "editorial_queue_count": 6,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-20T05:02:23.067755+00:00",
+  "updated_at": "2026-12-20T12:15:48.577312+00:00",
   "feeds_ok": 6,
   "feeds_total": 6,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 8,
+      "articles": 6,
       "eligible_articles": 0,
       "error": ""
     },
@@ -32,7 +32,7 @@
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 7,
+      "articles": 10,
       "eligible_articles": 0,
       "error": ""
     },
@@ -40,21 +40,21 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 4,
+      "eligible_articles": 3,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
       "articles": 17,
-      "eligible_articles": 4,
+      "eligible_articles": 3,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 11
+    "verified_count": 14
   },
   "articles": [
     {
@@ -76,6 +76,50 @@
       "editorial_summary": "Il Guggenheim Abu Dhabi ha aperto l'11 dicembre dopo vent'anni di lavori e un investimento di un miliardo di dollari, trasformando l'isola di Saadiyat da deserto a polo culturale che ospita anche il Louvre Abu Dhabi e il più grande museo di storia naturale del Medio Oriente. Il nuovo complesso, disegnato da Frank Gehry, è stato celebrato da migliaia di droni luminosi, star del cinema e direttori di musei internazionali, segnando l'arrivo di un importante punto di riferimento per l'arte del Golfo.\n\nNel frattempo, la sede newyorkese del Guggenheim ha licenziato 36 dipendenti, pari al 14 % del personale, pochi giorni prima dell'inaugurazione emiratina. Si tratta del quarto ciclo di tagli iniziato durante la pandemia, dopo riduzioni nel 2020, 2023 e febbraio 2025. Il fondo di dotazione, stimato a 127 milioni di dollari alla fine del 2025, è considerato esiguo rispetto alle esigenze operative, mentre il museo ha pagato 4,4 milioni per uscire anticipatamente da un contratto di locazione a Lower Manhattan.\n\n**Il progetto di Abu Dhabi ha assorbito circa 90 milioni di dollari, corrispondenti al 12 % dei ricavi operativi del Guggenheim dal 2018, ma non ha risolto il deficit di cassa registrato negli ultimi quattro anni.** La direttrice Mariët Westermann ha riconosciuto la necessità di una prima vera campagna di raccolta fondi per il capitale, pur rifiutando di fornire cifre precise, e ha sottolineato l'importanza di stabilizzare la situazione finanziaria dell'istituzione.\n\nLe conseguenze di questi tagli si riflettono su una riduzione del 40 % del budget espositivo di New York e Venezia, sceso da 17 milioni di dollari nel 2014 a poco meno di 10 milioni. Il museo ha inoltre introdotto nuovi membri nel consiglio di amministrazione, tra cui Katrin Henkel e Peter H. Kahng, e ha assunto Melissa Chiu per dirigere le attività quotidiane, nel tentativo di rafforzare la governance mentre la sede di Abu Dhabi continua a crescere fino al 2037.",
       "editorial_level": "standard",
       "editorial_word_count": 313,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.ilsole24ore.com/art/cento-milioni-le-pmi-domande-28-gennaio-manovra-rinnova-credito-design-AJo2nMqC",
+      "title": "Cento milioni per le pmi: domande dal 28 gennaio. La manovra rinnova il credito design",
+      "excerpt": "I fondi stanziati a marzo con la legge annuale per le Pmi per sostenere gli investimenti delle piccole aziende della filiera moda. In legge di Bilancio 2027 50 milioni per il credito di ideazione estetica e design al 10%",
+      "author": "di Marta Casadei",
+      "category": "Design",
+      "source": "ilsole24ore.com",
+      "date": "2026-12-18T16:09:25+00:00",
+      "url": "https://www.ilsole24ore.com/art/cento-milioni-le-pmi-domande-28-gennaio-manovra-rinnova-credito-design-AJo2nMqC",
+      "image": "https://i2.res.24o.it/images2010/S24/Documenti/2026/12/19/Immagini/Ritagli/LP_24183515-U00243077082wbF-1440x752@IlSole24Ore-Web.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1440,
+      "image_height": 752,
+      "image_format": "avif",
+      "editorial_summary": "Il 15 dicembre il Ministero per i Beni e le Attività Culturali (Mimit) ha pubblicato il decreto direttoriale che attiva il contributo da cento milioni di euro destinato alle piccole e medie imprese della filiera moda italiana. Il fondo, prelevato dal Fondo per la crescita sostenibile, nasce dalla legge 34/2026 dell’11 marzo e mira a contrastare la crisi di consumi che ha colpito i brand di lusso negli ultimi tre anni. L’iniziativa è considerata cruciale per mantenere la competitività del Made in Italy.\n\nLe domande potranno essere inviate dalle ore 12 del 28 gennaio 2027 fino alle ore 12 del 1° aprile 2027 tramite la piattaforma digitale di Invitalia; ogni impresa può presentare una sola domanda, singola o congiunta. Gli incentivi, a fondo perduto o sotto forma di finanziamenti agevolati, coprono fino al 75 % delle spese ammissibili e finanziano progetti compresi tra uno e venti milioni di euro per creazione, ampliamento, riconversione o ristrutturazione di unità produttive. Inoltre, fino al 40 % dell’investimento può essere destinato a innovazione di processo e organizzativa, e fino al 20 % a formazione del personale.\n\n**Il credito d’imposta per ideazione estetica e design, rinnovato nella legge di Bilancio 2027, prevede un tetto di 50 milioni di euro, con una detrazione del 10 % e un limite massimo di due milioni per azienda.** Questa misura, sostenuta da Fondazione Altagamma e dalla Camera nazionale della moda, integra il contributo principale e si aggiunge ai 38 milioni provenienti dal credito per la microelettronica (Dl 104/2023). L’emendamento ha ricevuto l’ok della ragioniera dello Stato Daria Perrotta, aumentando le probabilità di inserimento nel testo definitivo.\n\nIl settore moda rappresenta il 5 % del PIL italiano e genera circa 40 miliardi di euro di saldo positivo, pari al 40 % dell’avanzo commerciale al netto del deficit energetico. Tuttavia, il 2026 segna il terzo anno consecutivo di calo dei ricavi, con un fatturato complessivo di 91,2 miliardi di euro (‑1,6 % rispetto al 2025) e un export di 85,3 miliardi (‑1,5 %). Con circa 60 mila imprese, la maggior parte piccola o media, il nuovo finanziamento e il credito design sono gli unici strumenti documentati per invertire questa tendenza.",
+      "editorial_level": "standard",
+      "editorial_word_count": 357,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.finestresullarte.info/mercato/antiquariato-in-crisi-e-opere-bloccate-sfide-mercato-italiano",
+      "title": "Antiquariato in crisi e opere bloccate: le sfide del mercato italiano",
+      "excerpt": "In quindici anni gli antiquari sono passati da oltre 2.200 a circa 650-700. Alvise Di Canossa, vicepresidente del Gruppo Apollo, ripercorre il lavoro delle associazioni per rendere più competitivo il mercato e indica i problemi ancora aperti: esportazioni, norme europee e opere custodite nei caveau stranieri.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T15:55:59+00:00",
+      "url": "https://www.finestresullarte.info/mercato/antiquariato-in-crisi-e-opere-bloccate-sfide-mercato-italiano",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2025/fn/modenantiquaria-verdini-antiques.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1500,
+      "image_height": 1000,
+      "image_format": "jpeg",
+      "editorial_status": "ready",
+      "editorial_summary": "Negli ultimi quindici anni il numero di antiquari italiani è sceso da oltre 2.200 a circa 650‑700, secondo l’intervento di Alvise Di Canossa, vicepresidente del Gruppo Apollo, al convegno “Arte e fisco” del 15 dicembre alla Fondazione Luigi Rovati di Milano. Questo dato evidenzia la fragilità di un settore che, pur essendo cruciale per la circolazione delle opere d’arte, è stato penalizzato da condizioni fiscali e normative complesse. La riduzione dell’IVA al 5% è stata presentata come risultato di un lavoro iniziato anni prima, ma non basta a risolvere tutti i problemi.\n\nIl Gruppo Apollo, nato tra il 2015 e il 2016 su iniziativa di Clarice Pecori Giraldi e Giuseppe Calabi, riunisce case d’asta, gallerie, antiquari, collezionisti e imprese di logistica. Dal 2022 ha assunto forma associativa, con l’obiettivo di mettere in dialogo categorie professionali che operavano in silenzio. Il gruppo ha sostenuto l’introduzione dell’IVA al 5% e la legge “L’Italia in scena” entrata in vigore ad aprile 2026, ma ha anche richiesto un’analisi più ampia che includa l’antiquariato e l’arte antica.\n\n**Il limite di 70 anni per le opere sottoposte a controllo, aumentato a 50.000 euro di valore, rischia di bloccare l’esportazione di pezzi che oggi non dovrebbero essere fermati.** Il 2027 la data di riferimento arriverà al 1957, con conseguenze per opere dell’Arte Povera. Di Canossa ha chiesto un limite mobile per aggiornare progressivamente il riferimento temporale, evitando che la soglia rimanga congelata a una data specifica.\n\nNel 2020, durante la pandemia, l’intera filiera di movimentazione delle opere si è fermata, spingendo Di Canossa a scrivere una lettera al ministro. La filiera movimenta ogni anno circa due milioni di pezzi d’arte, con un valore assicurato compreso tra 30 e 35 miliardi di euro. Il Gruppo Apollo collabora con Federculture sul tema dell’Art Bonus e sulla riqualificazione delle normative sulle notifiche, cercando interpretazioni più aperte e compatibili con le esigenze della circolazione delle opere.",
+      "editorial_level": "standard",
+      "editorial_word_count": 318,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-19-v1"
     },
@@ -162,6 +206,28 @@
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp"
+    },
+    {
+      "id": "https://www.ilsole24ore.com/art/kliger-luxexperience-yoox-utile-2028-ora-investiamo-far-tornare-forte-brand-AJWsLdmC",
+      "title": "Kliger (LuxExperience): «Yoox in utile nel 2028. Ora investiamo per far tornare forte il brand»",
+      "excerpt": "Il gruppo è nato nel 2025 dopo l’acquisizione del gruppo Ynap (ex Richemont) da parte di Mytheresa, piattaforma tedesca di lusso multimarca quotata al Nyse e dopo una ristrutturazione iniziale - che ha portato a 145 uscite in Yoox in Italia - sta studiando il rilancio della piattaforma",
+      "author": "di Marta Casadei",
+      "category": "Business",
+      "source": "ilsole24ore.com",
+      "date": "2026-12-18T12:56:12+00:00",
+      "url": "https://www.ilsole24ore.com/art/kliger-luxexperience-yoox-utile-2028-ora-investiamo-far-tornare-forte-brand-AJWsLdmC",
+      "image": "https://i2.res.24o.it/images2010/S24/Documenti/2026/12/16/Immagini/Ritagli/Imagoeconomica_2495480-Collage-U63534031168uoA-U43347462448xvO-1440x752@IlSole24Ore-Web.JPEG",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1440,
+      "image_height": 752,
+      "image_format": "avif",
+      "editorial_summary": "Il gruppo LuxExperience, quotato al Nyse e nato il primo maggio 2025 in seguito all'acquisizione dell'ex gruppo Ynap da parte di Mytheresa, registra un avvio positivo nel nuovo esercizio. Sotto la guida dell'amministratore delegato Michael Kliger, la società ha chiuso il primo trimestre dell'anno fiscale 2027 con ricavi netti pari a 614,1 milioni di euro, segnando una progressione dell'8,5% a cambi costanti. Il margine adjusted ebitda sale al 2,1% attestandosi a 12,7 milioni di euro, trainato dal posizionamento selettivo nell'alta gamma dei mercati di Europa e Stati Uniti.\n\nLa divisione del lusso a prezzo pieno evidenzia una solida tenuta. Net-a-Porter e Mr Porter hanno registrato nel trimestre una spesa media per acquirente superiore a 900 euro, oltrepassando i valori di Mytheresa. Inoltre, i clienti più assidui generano il 49,1% del valore delle vendite lorde per le due piattaforme acquisite, pur rappresentando appena il 4,3% del pubblico. La sovrapposizione tra la clientela di Mytheresa e quella di Net-a-Porter rimane contenuta al 10%, consentendo al gruppo di valorizzare assortimenti curati e partnership esclusive senza dispersioni interne.\n\nPer la piattaforma off-price Yoox è in corso una decisa trasformazione gestionale orientata al ritorno alla redditività. **L'obiettivo dichiarato da Michael Kliger per Yoox consiste nel ritorno alla profittabilità operativa entro l'anno fiscale 2028.** Il catalogo del portale digitale ha visto scendere i marchi proposti da 4.600 a 2.700 nel confronto annuale, mentre il volume dello stock si è ridotto del 20%. Sul fronte dei conti, la perdita di adjusted ebitda è stata dimezzata a 6 milioni di euro, sostenuta dall'incremento del 20% delle vendite conseguite nel continente europeo.\n\nSul piano occupazionale in Italia, dopo le trattative con sindacati e Mimit che avevano sospeso 211 licenziamenti, l'azienda ha definito 145 uscite volontarie con pacchetti compensativi. Attualmente Yoox impiega circa 700 lavoratori, mentre l'intero gruppo LuxExperience conta un migliaio di addetti sul territorio nazionale, distribuiti fra studi fotografici e il polo logistico di Landriano. Kliger collega le future assunzioni e gli incrementi retributivi al ritorno in attivo del business, guardando con fiducia al prossimo biennio grazie ai flussi di ricchezza che alimentano la domanda negli Stati Uniti.",
+      "editorial_level": "standard",
+      "editorial_word_count": 358,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
     },
     {
       "id": "https://www.finestresullarte.info/musei/sarsina-ritrova-il-suo-passato-museo-archeologico-nazionale-si-prepara-al-rilancio",
@@ -319,8 +385,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-19T18:28:13.651768+00:00",
-      "image_retry_after": "2026-12-20T06:28:13.651768+00:00",
+      "image_attempted_at": "2026-12-20T12:14:13.650969+00:00",
+      "image_retry_after": "2026-12-21T00:14:13.650969+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
