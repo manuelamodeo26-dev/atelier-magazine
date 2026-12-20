@@ -1,10 +1,10 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 6,
+  "editorial_queue_count": 2,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-20T12:15:48.577312+00:00",
+  "updated_at": "2026-12-20T21:38:22.325117+00:00",
   "feeds_ok": 6,
   "feeds_total": 6,
   "feed_status": [
@@ -40,7 +40,7 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 3,
+      "eligible_articles": 2,
       "error": ""
     },
     {
@@ -54,7 +54,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 14
+    "verified_count": 18
   },
   "articles": [
     {
@@ -80,6 +80,50 @@
       "editorial_quality_version": "2026-12-19-v1"
     },
     {
+      "id": "https://www.exibart.com/mostre/larte-di-fabio-mauri-ci-costringe-a-fare-i-conti-con-la-storia-la-mostra-al-maxxi-laquila/",
+      "title": "L’arte di Fabio Mauri ci costringe a fare i conti con la storia: la mostra al MAXXI L’Aquila",
+      "excerpt": "Iniziamo subito col dire che a L’Aquila una mostra dedicata a Fabio Mauri era necessaria e dovuta. Perché Mauri, alla città abruzzese, ha dato molto, moltissimo. Dal 1979 al 1999 ha insegnato infatti Estetica della Sperimentazione all’Accademia di Belle Arti e in questi lunghi anni il portato delle sue parole e delle sue opere ha acceso scintille che ancora divampano nella città e nella memoria degli studenti che hanno avuto la fortuna di partecipare alle sue lezioni. A celebrare dunque il centenario della nascita di Fabio Mauri, caduto precisamente l’1 aprile 2026, è stato il MAXXI L’Aquila , che gli ha dedicato una retrospettiva visitabile fino al 24 gennaio 2027. Una mostra importante, come dicevamo, curata da Maurizio Cattelan e Marta Papini , in cui vengono riproposte alcune delle opere più interessanti dell’artista, pensate e realizzate proprio nei due decenni della sua attività di docenza. Fabio Mauri, Gli anni dell’Aquila, veduta della mostra, ph. Roberto Marossi Fabio Mauri al MAXXI L’Aquila: un percorso tra storia e ideologia Con un allestimento originale, che non segue una scansione cronologica ma asseconda lo sguardo dei due curatori, il lavoro di Mauri si dispiega attraverso tutte le sale del museo di Palazzo Ardinghelli, creando un percorso senza soluzione di continuità, che permette allo spettatore di avvicinarsi alle inquietudini che hanno animato la ricerca dell’artista. La politica, l’ideologia fascista: tutto, in queste opere, genera disagio in chi osserva, costretto, sala dopo sala, a rimettere in discussione i dogmi della storia e quelli individuali. Fabio Mauri, Gli anni dell’Aquila, veduta della mostra, ph. Roberto Marossi Protagonista dell’arte dello scorso secolo, Mauri ha tuttavia mantenuto una posizione defilata rispetto agli altri autori, portando avanti con un rigore quasi maniacale la sua ricerca e approfondendone i vari temi. Le atroci esperienze della Seconda guerra mondiale, vissute a Bologna, diventano fondamentali per affrontare e in parte comprendere il dramma collettivo di quegli anni. Fabio Mauri, Gli anni dell’Aquila, veduta della mostra, ph. Roberto Marossi Mauri non aveva paura di essere mal visto e le sue installazioni e",
+      "author": "Sabrina Vedovotto",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-19T14:00:04+00:00",
+      "url": "https://www.exibart.com/mostre/larte-di-fabio-mauri-ci-costringe-a-fare-i-conti-con-la-storia-la-mostra-al-maxxi-laquila/",
+      "image": "https://www.exibart.com/repository/media/2026/12/Fabio-Mauri_Gli-anni-dellAquila_Installation-view_21_ph-Roberto-Marossi.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 2772,
+      "image_height": 3600,
+      "image_format": "jpeg",
+      "editorial_status": "ready",
+      "editorial_summary": "Per celebrare il centenario della nascita dell’artista, caduto il primo aprile 2026, il MAXXI L’Aquila presenta una retrospettiva visitabile fino al 24 gennaio 2027. La rassegna rende omaggio a Fabio Mauri, figura che ha segnato la città abruzzese insegnando Estetica della Sperimentazione all’Accademia di Belle Arti dal 1979 al 1999. Curata da Maurizio Cattelan e Marta Papini, l’esposizione riunisce opere concepite e realizzate proprio durante il ventennio di docenza, valorizzando l'eredità intellettuale condivisa con gli allievi che presero parte alle sue lezioni universitarie.\n\nL’allestimento a Palazzo Ardinghelli rifiuta la successione cronologica per assecondare la visione curatoriale, dispiegandosi in tutte le sale per mostrare l’indagine sul fascismo e sulle ferite della Seconda guerra mondiale vissute a Bologna. Mauri conservò una posizione defilata rispetto agli altri autori del Novecento, affrontando con rigore quasi maniacale la tragedia della dittatura e la persecuzione degli ebrei. Le sue installazioni costringono chi osserva a rimettere in discussione dogmi personali e collettivi, trasformando il senso di disagio in un percorso critico senza alcuna interruzione.\n\nDurante le giornate inaugurali è stata riproposta a trent’anni di distanza la celebre azione ideata per la prima volta nel 1971. **La performance Che cosa è il fascismo rievoca i Ludi Juveniles a cui Mauri partecipò dodicenne a Firenze nel 1938 durante la visita di Adolf Hitler.** Sopra un grande tappeto con una svastica al centro, ginnasti in movimento inscenano l'ostentazione di potenza dei regimi totalitari, pronti a sacrificare l'intera gioventù in nome dell'ideologia mediante una precisa manipolazione di gesti e comportamenti.\n\nLa rievocazione svoltasi in una scuola cittadina ha destato negli spettatori sentimenti di dolore, inadeguatezza e forte turbamento di fronte al riaffiorare di nuovi fascismi contemporanei. La medesima tensione emotiva attraversa le sale del museo attraverso lavori fondamentali quali Muro / Barca, Zerbini e Io sono un ariano, considerati il fulcro dell'intero progetto espositivo aquilano. Con queste creazioni paradossali e dirette, la retrospettiva consegna una testimonianza visiva indimenticabile, capace di mostrare la violenza storica senza concedere sconti o distrazioni all'osservatore che visita gli spazi dedicati.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 333,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.exibart.com/arte-contemporanea/a-trieste-ha-aperto-uno-spazio-espositivo-permanente-dedicato-a-gillo-dorfles/",
+      "title": "A Trieste ha aperto uno spazio espositivo permanente dedicato a Gillo Dorfles",
+      "excerpt": "A otto anni dalla sua scomparsa, Trieste dedica uno spazio espositivo permanente a uno dei suoi cittadini più illustri, Gillo Dorfles . Inaugurata negli spazi in via Luigi Ricci 1 e incentrata sulla sua produzione artistica, la mostra L’orecchio di Dio. Lo sguardo di Gillo riunisce quaranta opere tra dipinti, grafiche e sculture in ceramica, documentando una ricerca che dagli anni Trenta si è protratta fino ai Duemila. Promossa dall’ Associazione Gillo Dorfles , con il contributo delle Fondazioni Casali e della Fondazione CRTrieste, l’iniziativa nasce con l’intento di approfondire un aspetto meno conosciuto dell’attività di uno dei maggiori intellettuali italiani del Novecento, ricordato soprattutto per il suo contributo alla critica d’arte e all’estetica. L’orecchio di Dio, la mostra permanente di Gillo Dorfles a Trieste Il titolo dell’esposizione rimanda a una poesia inedita composta da Dorfles nel 1935 e a un omonimo acrilico su tela del 1996, l’opera di maggiori dimensioni presente nel nuovo spazio. A distanza di oltre sessant’anni, la stessa suggestione trova dunque espressione attraverso due linguaggi differenti, testimoniando la continuità di un immaginario che ha attraversato la produzione letteraria e artistica dell’autore. Il percorso permette di ripercorrere l’evoluzione del suo linguaggio figurativo, caratterizzato dalla ricorrenza di forme biomorfe, presenze fantastiche, elementi geometrici e riferimenti alla dimensione simbolica e spirituale. Una ricerca maturata anche attraverso l’interesse per l’antroposofia di Rudolf Steiner e la conoscenza della cultura mitteleuropea. Presentata da Marianna Accerboni, Giuliana Carbi e Lorenzo Michelli , la mostra segna il ritorno delle opere di Dorfles nella città che aveva ospitato una sua esposizione nel 2019. Il nuovo spazio sarà visitabile su appuntamento, scrivendo all’indirizzo prenotazioni.dorfles@gmail.com, e in occasione di aperture straordinarie. Gillo Dorfles, tra pratica artistica e riflessione teorica Nato a Trieste nel 1910, quando la città apparteneva ancora all’Impero austro-ungarico, Dorfles si laureò in Medicina, specializzandosi in Psichiatria, coltivando parallelamente gli studi filosofici e",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-18T19:00:23+00:00",
+      "url": "https://www.exibart.com/arte-contemporanea/a-trieste-ha-aperto-uno-spazio-espositivo-permanente-dedicato-a-gillo-dorfles/",
+      "image": "https://www.exibart.com/repository/media/2026/12/gillo-dorfles1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 3007,
+      "image_height": 1903,
+      "image_format": "jpeg",
+      "editorial_status": "ready",
+      "editorial_summary": "A otto anni dalla sua scomparsa, Trieste rende omaggio a Gillo Dorfles inaugurando una sede espositiva permanente in via Luigi Ricci 1. La rassegna intitolata L’orecchio di Dio. Lo sguardo di Gillo raccoglie quaranta creazioni comprendenti dipinti, grafiche e sculture in ceramica realizzate dagli anni Trenta fino ai Duemila. Promossa dall’Associazione Gillo Dorfles, l’iniziativa conta sul sostegno delle Fondazioni Casali e della Fondazione CRTrieste. L’obiettivo primario consiste nell'approfondire la pratica visiva di questo illustre intellettuale, noto al vasto pubblico soprattutto per le ricerche dedicate all'estetica e alla teoria artistica contemporanea.\n\nIl percorso documenta la trasformazione espressiva dell'autore, evidenziando motivi geometrici, matrici biomorfe e figure fantastiche collegate alla sfera spirituale. Tali interessi risentono strettamente dell'antroposofia di Rudolf Steiner e del legame con la civiltà mitteleuropea. Il titolo scelto richiama direttamente un testo poetico inedito scritto nel 1935 e un acrilico su tela risalente al 1996, che costituisce l'opera di ampiezza maggiore conservata nella sede. Curata e presentata da Marianna Accerboni, Giuliana Carbi e Lorenzo Michelli, la collezione segna una nuova tappa pubblica nella città giuliana, che aveva già proposto una rassegna nel 2019.\n\nNato nel capoluogo giuliano nel 1910 durante l'amministrazione austro-ungarica, l'autore conseguì la laurea in Medicina con specializzazione in Psichiatria, unendo l'indagine filosofica all'esercizio pittorico. **Nel 1948 egli fondò il Movimento Arte Concreta insieme a Bruno Munari, Atanasio Soldati e Gianni Monnet.** All'interno del gruppo milanese egli definì orientamenti formali attraverso saggi programmatici e lavori plastici. Come docente universitario di Estetica estese la propria disamina all'architettura, al disegno industriale e al consumo di massa, esaminando l'evoluzione dei gusti sociali in volumi celebri come Il Kitsch e Horror pleni.\n\nLa produzione artistica personale tornò al centro dell'attenzione critica nel 1986, quando la galleria milanese Studio Marconi allestì una mostra a lui interamente dedicata. Nel corso degli anni successivi diverse istituzioni hanno celebrato la sua opera, tra cui la grande retrospettiva curata da Achille Bonito Oliva al museo MACRO di Roma nel 2015 e l'esposizione Vitriol allestita presso la Triennale di Milano nel 2017. L'attuale sede espositiva di Trieste accoglie il pubblico tramite prenotazione via posta elettronica all'indirizzo dedicato oppure durante specifiche giornate di apertura straordinaria deliberate dagli organizzatori.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 358,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
       "id": "https://www.ilsole24ore.com/art/cento-milioni-le-pmi-domande-28-gennaio-manovra-rinnova-credito-design-AJo2nMqC",
       "title": "Cento milioni per le pmi: domande dal 28 gennaio. La manovra rinnova il credito design",
       "excerpt": "I fondi stanziati a marzo con la legge annuale per le Pmi per sostenere gli investimenti delle piccole aziende della filiera moda. In legge di Bilancio 2027 50 milioni per il credito di ideazione estetica e design al 10%",
@@ -98,6 +142,28 @@
       "editorial_summary": "Il 15 dicembre il Ministero per i Beni e le Attività Culturali (Mimit) ha pubblicato il decreto direttoriale che attiva il contributo da cento milioni di euro destinato alle piccole e medie imprese della filiera moda italiana. Il fondo, prelevato dal Fondo per la crescita sostenibile, nasce dalla legge 34/2026 dell’11 marzo e mira a contrastare la crisi di consumi che ha colpito i brand di lusso negli ultimi tre anni. L’iniziativa è considerata cruciale per mantenere la competitività del Made in Italy.\n\nLe domande potranno essere inviate dalle ore 12 del 28 gennaio 2027 fino alle ore 12 del 1° aprile 2027 tramite la piattaforma digitale di Invitalia; ogni impresa può presentare una sola domanda, singola o congiunta. Gli incentivi, a fondo perduto o sotto forma di finanziamenti agevolati, coprono fino al 75 % delle spese ammissibili e finanziano progetti compresi tra uno e venti milioni di euro per creazione, ampliamento, riconversione o ristrutturazione di unità produttive. Inoltre, fino al 40 % dell’investimento può essere destinato a innovazione di processo e organizzativa, e fino al 20 % a formazione del personale.\n\n**Il credito d’imposta per ideazione estetica e design, rinnovato nella legge di Bilancio 2027, prevede un tetto di 50 milioni di euro, con una detrazione del 10 % e un limite massimo di due milioni per azienda.** Questa misura, sostenuta da Fondazione Altagamma e dalla Camera nazionale della moda, integra il contributo principale e si aggiunge ai 38 milioni provenienti dal credito per la microelettronica (Dl 104/2023). L’emendamento ha ricevuto l’ok della ragioniera dello Stato Daria Perrotta, aumentando le probabilità di inserimento nel testo definitivo.\n\nIl settore moda rappresenta il 5 % del PIL italiano e genera circa 40 miliardi di euro di saldo positivo, pari al 40 % dell’avanzo commerciale al netto del deficit energetico. Tuttavia, il 2026 segna il terzo anno consecutivo di calo dei ricavi, con un fatturato complessivo di 91,2 miliardi di euro (‑1,6 % rispetto al 2025) e un export di 85,3 miliardi (‑1,5 %). Con circa 60 mila imprese, la maggior parte piccola o media, il nuovo finanziamento e il credito design sono gli unici strumenti documentati per invertire questa tendenza.",
       "editorial_level": "standard",
       "editorial_word_count": 357,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.finestresullarte.info/focus/iva-al-5-per-cento-un-anno-dopo-cosa-si-e-detto-al-convegno-arte-e-fisco",
+      "title": "IVA al 5% sull'arte, un anno dopo: cosa si è detto al covegno Arte & Fisco",
+      "excerpt": "A più di un anno dall’introduzione dell’aliquota ridotta, i primi dati indicano una crescita degli incassi e delle importazioni. Ma al convegno “Arte & Fisco”, tenutosi martedì 15 dicembre alla Fondazione Luigi Rovati di Milano, sono emersi anche i nodi ancora da sciogliere: dalla definizione di collezionista alla circolazione internazionale delle opere. Ecco cosa è stato detto.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T16:06:42+00:00",
+      "url": "https://www.finestresullarte.info/focus/iva-al-5-per-cento-un-anno-dopo-cosa-si-e-detto-al-convegno-arte-e-fisco",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/3798/arte-e-fisco-2-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1440,
+      "image_height": 739,
+      "image_format": "jpeg",
+      "editorial_status": "ready",
+      "editorial_summary": "A oltre dodici mesi dall’introduzione dell’IVA ridotta al cinque per cento sulle opere d’arte, la Fondazione Luigi Rovati di Milano ha ospitato il convegno Arte e Fisco. L’incontro, promosso da Federculture, Studio Effeffe e Partners e Associazione Gruppo Apollo con il contributo di Finestre sull’Arte, ha analizzato l’impatto della misura sul settore nazionale. Secondo i rappresentanti istituzionali e i promotori, la nuova aliquota sostiene l’intera filiera culturale, dalle gallerie ai restauratori, incentivando gli investimenti internazionali e la competitività del collezionismo.\n\nDurante l’apertura istituzionale, Giovanna Forlanelli Rovati ha segnalato i vantaggi della norma evidenziando un recente acquisto a TEFAF e l’incontro con una delegazione di Abu Dhabi. Il presidente di Federculture Andrea Cancellato ha poi ricordato come la quota italiana nel mercato globale fosse inferiore all’un per cento nel 2025. Per l’assessore milanese Tommaso Sacchi il provvedimento supera svantaggi storici per Milano, i cui musei civici hanno superato 2,2 milioni di visitatori, mentre l’assessora Francesca Caruso ha valorizzato il ruolo delle rassegne regionali.\n\n**Un’indagine svolta nell’aprile 2026 da Gruppo Apollo e Angamc su centoventitré galleristi ha rilevato un incremento degli incassi per il cinquantatré per cento degli intervistati.** Nel medesimo campione l’aumento medio dichiarato si è attestato intorno al venti per cento. Tale andamento riflette la stima generale presentata da Cancellato sui dati di Federculture, che indica una tenuta del comparto italiano rispetto alla flessione registrata a livello mondiale. Tuttavia, restano aperte varie questioni operative che richiedono un confronto continuativo tra gli operatori.\n\nIl quadro normativo recepisce la direttiva europea 2022/542 mediante il decreto legge 95 del 30 giugno 2025, illustrato dall’avvocato Marco Menozzi. L’esperto ha ricordato la scelta alternativa tra il cinque per cento sull’intero corrispettivo e il regime del margine ordinario al ventidue per cento, vantaggioso solo sotto il ventisei virgola quattro per cento di margine lordo. Permangono criticità interpretative poiché l’Agenzia delle Entrate mantiene posizioni restrittive, ad esempio per le fonderie d’arte, e manca ancora una definizione legislativa univoca del collezionista privato.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 326,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-19-v1"
     },
@@ -206,6 +272,28 @@
       "image_width": 1280,
       "image_height": 720,
       "image_format": "webp"
+    },
+    {
+      "id": "https://www.finestresullarte.info/arte-antica/cappella-salviati-san-marco-firenze-ritrova-suoi-colori-dopo-il-restauro",
+      "title": "La Cappella Salviati di San Marco a Firenze ritrova i suoi colori dopo il restauro",
+      "excerpt": "Finanziati con 1,64 milioni di euro del PNRR, gli interventi hanno interessato la cappella progettata da Giambologna, con gli affreschi di Alessandro Allori e le decorazioni di Bernardino Poccetti, e il miglioramento sismico della basilica fiorentina.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-18T13:09:15+00:00",
+      "url": "https://www.finestresullarte.info/arte-antica/cappella-salviati-san-marco-firenze-ritrova-suoi-colori-dopo-il-restauro",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/cappella-salviati-volta-della-cappella-cover.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1200,
+      "image_height": 616,
+      "image_format": "jpeg",
+      "editorial_status": "ready",
+      "editorial_summary": "Nella basilica fiorentina di San Marco si sono conclusi il restauro della Cappella Salviati e gli interventi di miglioramento sismico dell'edificio, presentati mercoledì 16 dicembre 2026. L'operazione ha richiesto un finanziamento complessivo di 1.640.000 euro provenienti dai fondi PNRR NextGenerationEU. Di questa somma totale, 640.000 euro hanno finanziato il recupero conservativo dello spazio sacro, mentre un milione di euro ha coperto le opere strutturali della basilica. All'incontro ufficiale hanno partecipato la soprintendente Antonella Ranaldi, l'assessore comunale Giovanni Bettarini e il rettore Manuel Russo.\n\nLa cappella fu commissionata intorno al 1580 dalla famiglia Salviati all'artista Giambologna, concepita come una struttura autonoma fornita originariamente di un varco indipendente su via Larga, l'attuale via Cavour. L'ambiente custodisce le spoglie del domenicano sant'Antonino, già priore e poi arcivescovo cittadino, mentre la cripta ospita le sepolture di esponenti della famiglia committente. L'apparato comprende bassorilievi bronzei di Giambologna con episodi della vita del religioso, una volta decorata da Alessandro Allori e affreschi nel vestibolo eseguiti sia da Bernardino Poccetti sia dal Passignano.\n\n**Il restauro ha riguardato affreschi, decorazioni e partiti architettonici per recuperare la piena leggibilità compromessa dalle trasformazioni degli ultimi due secoli.** Le attività di adeguamento antisismico hanno invece coinvolto la cappella, le coperture superiori e la facciata, curata dalla Soprintendenza già venti anni fa. La direzione scientifica è appartenuta a Hosea Scelza con Alberto Felici, Paola Ricco e Jennifer Celani. La progettazione è spettata a BCD Progetti ed Englobe, mentre la materiale esecuzione è andata a DP Restauro e Cooperativa Archeologia.\n\nIl cantiere rientra in un piano ministeriale relativo a nove complessi del Fondo Edifici di Culto, stipulato nel luglio 2023 con Prefettura e Provveditorato. Il programma prevede sabato 19 dicembre una visita guidata condotta da Scelza e Felici a San Marco, oltre ad aperture straordinarie di Santa Maria del Carmine e San Gaggio. Infine, la Soprintendenza ha annunciato per marzo 2027 il convegno intitolato Una stagione di grandi restauri, pensato per esporre i dati tecnici e scientifici delle opere sostenute dal PNRR.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 332,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
     },
     {
       "id": "https://www.ilsole24ore.com/art/kliger-luxexperience-yoox-utile-2028-ora-investiamo-far-tornare-forte-brand-AJWsLdmC",
@@ -364,8 +452,8 @@
       "editorial_word_count": 392,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-20T04:58:38.599793+00:00",
-      "image_retry_after": "2026-12-20T16:58:38.599793+00:00",
+      "image_attempted_at": "2026-12-20T21:36:12.227124+00:00",
+      "image_retry_after": "2026-12-21T09:36:12.227124+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
