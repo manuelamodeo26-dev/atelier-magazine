@@ -1,10 +1,10 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 2,
+  "editorial_queue_count": 1,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-20T21:38:22.325117+00:00",
+  "updated_at": "2026-12-21T05:40:58.643031+00:00",
   "feeds_ok": 6,
   "feeds_total": 6,
   "feed_status": [
@@ -32,7 +32,7 @@
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 10,
+      "articles": 16,
       "eligible_articles": 0,
       "error": ""
     },
@@ -40,7 +40,7 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 2,
+      "eligible_articles": 1,
       "error": ""
     },
     {
@@ -54,7 +54,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 18
+    "verified_count": 19
   },
   "articles": [
     {
@@ -208,6 +208,28 @@
       "editorial_summary": "Il Parco Archeologico di Pompei inaugura un ciclo di visite guidate gratuite per mostrare al pubblico i restauri dell'Insula Occidentalis. Dal 22 dicembre 2026, residenti e viaggiatori possono scoprire da vicino le opere di tutela all'interno della Casa di Marco Fabio Rufo e della Casa di Maio Castricio. Queste due importanti dimore appartengono a uno dei complessi residenziali più scenografici della città antica. L'iniziativa permette di comprendere le attività di salvaguardia del patrimonio archeologico, svelando le mansioni necessarie alla restituzione definitiva degli spazi.\n\nIl calendario prevede tappe programmate per il 22 e il 29 dicembre 2026, proseguendo poi il 5 e il 12 gennaio 2027. Gli operatori di Opera Laboratori guidano piccoli gruppi composti al massimo da quindici persone, misura resa indispensabile dai notevoli dislivelli presenti nell'area di scavo. Per partecipare al percorso occorre prenotare il proprio posto tramite la piattaforma digitale Vivaticket, mentre ulteriori date saranno comunicate in seguito. Il piano generale include consolidamenti strutturali, messa in sicurezza e valorizzazione di apparati decorativi, pavimentazioni e antichi paramenti murari.\n\nLa Casa di Marco Fabio Rufo spicca per una monumentale struttura disposta su quattro distinti livelli collegati da corridoi, scale e passaggi interni. **La dimora sorge direttamente sul precipizio delle antiche fortificazioni pompeiane, mostrando ampie finestre con infissi lignei e probabilmente in vetro aperte verso il Golfo.** L'edificio, che per impianto architettonico evoca i palazzi imperiali romani, appartenne forse a un magistrato locale o a un influente liberto. Gabriel Zuchtriegel paragona l'accesso dalla strada alla discesa di Alice nel celebre romanzo di Lewis Carroll.\n\nGli ambienti dell'Insula Occidentalis custodiscono inoltre drammatiche testimonianze legate all'eruzione del Vesuvio avvenuta nel 79 d.C., documentate da calchi rimasti nei luoghi di ritrovamento. Tre vittime cercarono rifugio lungo le scale della residenza di Fabio Rufo, mentre altre tre emersero negli scavi condotti nel 1961 all'interno della Casa di Castricio. Reperti analoghi furono scoperti nel 1974 presso la Casa del Bracciale d'Oro. Tali presenze storiche ricordano i cittadini rimasti intrappolati nelle stanze domestiche durante il tentativo disperato di sfuggire alla repentina catastrofe naturale.",
       "editorial_level": "approfondimento",
       "editorial_word_count": 337,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.exibart.com/mercato/tefaf-maastricht-2027-le-prime-anticipazioni-sulla-40esima-edizione/",
+      "title": "TEFAF Maastricht 2027, le prime anticipazioni sulla 40esima edizione",
+      "excerpt": "Quarant’anni sono un buon momento per guardarsi indietro, ma anche per capire in quale direzione si sta andando. È da questa doppia prospettiva che si avvicina la prossima edizione di TEFAF Maastricht , la fiera delle meraviglie che nel marzo 2027 festeggerà quarant’anni negli spazi del MECC. In numeri: oltre 277 gallerie e mercanti provenienti da 27 Paesi, attesi dall’11 marzo per le giornate di anteprima e dal 13 al 18 marzo per l’apertura al pubblico. Con un panorama multiforme che attraversa 7000 anni di storia, dagli Old Masters al presente, passando per antichità, arti decorative, gioielleria e design. TEFAF Maastricht, per intenderci, è quel posto dove scoprire a pochi passi uno scheletro di dinosauro e poi un vecchio maestro che si credeva perduto, e ora è tornato sul mercato e sotto gli occhi dei visitatori. Tra i nomi in elenco, Colnaghi, Agnews, De Jonckheere, Dickinson, Richard Green, Axel Vervoordt, White Cube, Skarstedt, Flavio Gianassi, Xavier Hufkens, Galerie Chenel, Repetto Gallery, Galerie Canesso e Thaddaeus Ropac (queste ultime due, con sede anche a Milano). Realtà diverse per storia e specializzazione, accomunate da una presenza consolidata sulla scena internazionale. Anche quest’anno la partecipazione italiana è significativa, con quasi 20 stand. Tra gli altri, Altomani & Sons, Antonacci Lapiccirella Fine Art, Berardi Galleria d’Arte, Bottegantica, Brun Fine Art, Buccellati, Caretto & Occhinegro, Galleria Continua, Fondantico di Tiziana Sassoli, Galleria d’Arte Maggiore g.a.m., ML Fine Art, Osart Gallery, Walter Padovani, Piva&C, Richard Saltoun Gallery, Matteo Salamon, Caterina Tognon, Tornabuoni Art, Galleria Carlo Virgilio & C, Voena, Galleria Abscondita (quest’ultima, selezionata per Showcase). Una presenza che restituisce la varietà delle competenze italiane, tra pittura antica, arte moderna e contemporanea, arti decorative, gioielleria e ricerca storico-artistica. E un panorama che si inserisce nel confronto con alcune delle principali realtà internazionali presenti a Maastricht, dalle francesi Galerie Lelong e Mennour alle britanniche Alison Jacques e Waddington Custot , fino alla svizzera Landau Fine Art e alla tedesca Galerie Karst",
+      "author": "redazione",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-18T15:00:21+00:00",
+      "url": "https://www.exibart.com/mercato/tefaf-maastricht-2027-le-prime-anticipazioni-sulla-40esima-edizione/",
+      "image": "https://www.exibart.com/repository/media/2026/12/cover-tefaf-2026-1068x712-1024x683.jpg",
+      "image_verified": true,
+      "language": "it",
+      "image_width": 1024,
+      "image_height": 683,
+      "image_format": "jpeg",
+      "editorial_status": "ready",
+      "editorial_summary": "Nel marzo 2027 TEFAF Maastricht celebrerà la sua quarantesima edizione negli ambienti espositivi del MECC, riunendo oltre 277 mercanti e gallerie provenienti da 27 Paesi. Le giornate inaugurali di anteprima cominceranno l'11 marzo, mentre l'apertura generale al pubblico si svolgerà dal 13 al 18 marzo. Il percorso espositivo abbraccerà settemila anni di storia dell'arte, spaziando dai reperti antichi e maestri storici fino al design e alle opere contemporanee, con partecipanti illustri come Colnaghi, Axel Vervoordt, Dickinson, White Cube, Galerie Chenel e Thaddaeus Ropac.\n\nLa rappresentanza italiana vanterà quasi venti stand dedicati alla pittura antica, alla scultura, alle arti decorative, alla gioielleria e al contemporaneo. Tra i mercanti nazionali figurano Altomani & Sons, Antonacci Lapiccirella Fine Art, Bottegantica, Buccellati, Fondantico di Tiziana Sassoli, Caretto & Occhinegro, Brun Fine Art e Galleria Continua. A loro si affiancano Tornabuoni Art, Galleria Carlo Virgilio & C, Voena, Caterina Tognon e Matteo Salamon. Queste insegne dialogheranno con prestigiose realtà estere quali la francese Mennour, le britanniche Alison Jacques e Waddington Custot e la tedesca Galerie Karsten Greve.\n\n**La sezione Showcase, ideata nel 2008 per offrire visibilità internazionale ai progetti emergenti, accoglierà nove espositori selezionati tra cui l'italiana Galleria Abscondita.** Insieme allo spazio italiano presenzieranno Galerie Duponchel, Jonathan F. Kugel, Loeve&Co, Nagas, Nuun Jewels, Den Otter Fine Art, Marco Pesarese Fine Art e Vardaxoglou. L'iniziativa vedrà inoltre l'assegnazione per il terzo anno del J.P. Morgan Private Bank Showcase Prize, riconoscimento ideato per premiare il talento e il contributo concreto assicurato da un gallerista emergente alla comunità di questa fiera internazionale.\n\nSette gallerie animeranno invece la sezione Focus, introdotta nel 2024 per consentire approfondimenti monografici su singoli creativi o precisi nuclei tematici: Galerie Van den Bruinhorst, Ceysson & Bénétière, Daguet-Bresson, Edel Assanti, Repetto Gallery, Richard Saltoun Gallery e Galerie Maria Wettergren. Fondata nel 1988 e focalizzata in origine su belle arti e pittura antica, la rassegna tutela rigore attributivo e provenienza storica. Il Managing Director Maarten ten Holder ha sottolineato che gli espositori rappresentano da sempre il cuore di TEFAF, ricordando il quarantesimo anniversario come snodo evolutivo del mercato globale.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 341,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-19-v1"
     },
@@ -473,8 +495,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-20T12:14:13.650969+00:00",
-      "image_retry_after": "2026-12-21T00:14:13.650969+00:00",
+      "image_attempted_at": "2026-12-21T05:39:35.047016+00:00",
+      "image_retry_after": "2026-12-21T17:39:35.047016+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
