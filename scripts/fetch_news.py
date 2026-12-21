@@ -38,6 +38,7 @@ MAX_ARTICLES = 180
 MAX_AGE_DAYS = 120
 MAX_SUMMARIES_PER_RUN = 4  # Reserve provider budget for the strongest stories.
 MAX_QUEUE = 48
+INTERNATIONAL_SOURCES = frozenset({"dezeen.com", "archdaily.com", "fashionista.com"})
 EDITORIAL_REBUILD_VERSION = "2026-12-01-atelier-editorial-v4"
 MAX_IMAGE_BACKFILLS_PER_RUN = 12
 IMAGE_BACKFILL_RETRY_HOURS = 12
@@ -106,7 +107,10 @@ _PRIORITY_RULES = [(weight, re.compile(r"\b(?:" + pattern + r")\b", re.I))
 
 def editorial_priority(article):
     """Rank substantive reporting; reject shopping/service filler before AI."""
-    title = str(article.get("title") or "")
+    title = source_headline(article)
+    if article.get("source_language") == "en" or article.get("source") in INTERNATIONAL_SOURCES:
+        reason = international_importance(article)
+        return 6 if reason in ("sviluppo industriale o strategico", "sfilata o lancio creativo concreto") else 5 if reason else -10
     if _LOW_VALUE.search(title):
         return -10
     scores = [weight for weight, pattern in _PRIORITY_RULES if pattern.search(title)]
@@ -164,7 +168,9 @@ _DESIGN_EVENT = re.compile(
     r"concorso di progettazione|concorso architettonico|nuov[oa] (?:edificio|museo|"
     r"grattacielo|ponte|quartiere|materiale|tecnica|tecnologia)|"
     r"materiali innovativi|salone del mobile|milano design week|"
-    r"premio compasso d['’]oro|compasso d['’]oro|formazione creativa)\b", re.I
+    r"premio compasso d['’]oro|compasso d['’]oro|formazione creativa|"
+    r"collezione di (?:arredi|mobili|lampade|ceramiche)|nuov[oa] (?:sistema di illuminazione|sedia|poltrona)|"
+    r"progettazione circolare|materiali riciclati)\b", re.I
 )
 _LANDMARK = re.compile(
     r"\b(?:guggenheim|louvre|metropolitan museum|costume institute|moma|"
@@ -198,7 +204,9 @@ _MAJOR_AWARD = re.compile(
 
 def importance_reason(article):
     """High-precision, fail-closed admission using public feed metadata only."""
-    title = str(article.get("title") or "").strip()
+    title = source_headline(article)
+    if article.get("source_language") == "en" or article.get("source") in INTERNATIONAL_SOURCES:
+        return international_importance(article)
     lead = str(article.get("excerpt") or "")[:650]
     context = title + " " + lead
     if not title or not is_relevant(article) or _LOW_VALUE.search(title) or _SERVICE_HEADLINE.search(title):
@@ -208,7 +216,7 @@ def importance_reason(article):
         return ""
     # An industry development belongs in the magazine even if the publisher
     # classifies it under design or culture rather than business.
-    if _SECTOR_CHANGE.search(title) and (
+    if (_SECTOR_CHANGE.search(title) or re.search(r"\b\d+\s+milion[ei]\s+per\s+le\s+pmi\b", title, re.I)) and (
             category in ("Fashion", "Streetwear", "Business", "Design", "Architecture")
             or _FASHION_OBJECT.search(context) or _LANDMARK.search(context)):
         return "sviluppo industriale o strategico"
@@ -236,6 +244,56 @@ def importance_reason(article):
         return "apertura culturale permanente"
     if _PUBLIC_RESTORATION.search(title) and _PUBLIC_INVESTMENT.search(lead):
         return "restauro con investimento documentato"
+    return ""
+
+
+def source_headline(article):
+    return str(article.get("source_title") or article.get("title") or "").strip()
+
+
+# International feeds need their own admission signals. Require an actual
+# creative/industrial event, not an English keyword or generic house tour.
+_EN_SERVICE = re.compile(r"\b(?:how to|best |top \d+|gift guide|shop(?:ping)? |"
+                         r"things to|look[s]? to|celebrity style|red carpet|house tour|"
+                         r"interior inspiration|decorating ideas|\d+ ways|\d+ trends|fashion week trends|sales? and deals)\b", re.I)
+_EN_INDUSTRY = re.compile(r"\b(?:acquisition|acquires?|merger|appoints?|steps down|"
+                          r"creative director|chief executive|revenue|earnings|profits?|"
+                          r"bankruptcy|layoffs|investment|funding|factory|supply chain)\b", re.I)
+_EN_ACTION = re.compile(r"\b(?:unveil\w*|launch\w*|debut\w*|present\w*|"
+                        r"complete\w*|open\w*|inaugurat\w*|win\w*|announce\w*|"
+                        r"develop\w*|introduc\w*|designs?|transform\w*|"
+                        r"convert\w*|restore\w*)\b", re.I)
+_EN_DESIGN = re.compile(r"\b(?:furniture collection|product design|industrial design|"
+                        r"lighting collection|chair|lighting system|recycled material|"
+                        r"bio-based material|biomaterial|material innovation|design week|"
+                        r"circular design|fabrication|manufacturing)\b", re.I)
+_EN_ARCHITECTURE = re.compile(r"\b(?:museum|library|school|housing project|social housing|"
+                              r"public space|public building|cultural centre|cultural center|"
+                              r"community centre|community center|bridge|station|"
+                              r"urban regeneration|masterplan|skyscraper|adaptive reuse)\b", re.I)
+_EN_FASHION = re.compile(r"\b(?:fashion week|runway|haute couture|fashion show|"
+                          r"fashion collection|ready.to.wear|creative director)\b", re.I)
+_EN_AWARD = re.compile(r"\b(?:pritzker|riba royal gold medal|compasso d['’]oro|"
+                         r"golden lion|architect of the year)\b", re.I)
+
+
+def international_importance(article):
+    title = source_headline(article)
+    lead = str(article.get("excerpt") or "")[:650]
+    category = classify_article(article)
+    if _EN_SERVICE.search(title) or not is_relevant(article):
+        return ""
+    if category in ("Fashion", "Streetwear", "Business", "Design", "Architecture") and _EN_INDUSTRY.search(title):
+        return "sviluppo industriale o strategico"
+    if _EN_AWARD.search(title):
+        return "riconoscimento di rilievo"
+    if _EN_FASHION.search(title) and (category in ("Fashion", "Streetwear") or article.get("source") == "fashionista.com"):
+        return "sfilata o lancio creativo concreto"
+    if _EN_ACTION.search(title) and (_EN_DESIGN.search(title) or
+            (_EN_DESIGN.search(lead) and category == "Design")):
+        return "progetto o innovazione di design/architettura"
+    if _EN_ACTION.search(title) and _EN_ARCHITECTURE.search(title + " " + lead) and category in ("Design", "Architecture"):
+        return "progetto o innovazione di design/architettura"
     return ""
 
 
@@ -273,8 +331,9 @@ def select_editorial_candidates(candidates, limit, published=()):
     picked_beats, picked_sources = Counter(), Counter()
     selected = []
     bias = {"fashion_business": 2, "design_architecture": 1, "culture": 0, "other": -1}
-    targets = {"Fashion": 0.40, "Design": 0.25, "Business": 0.15,
-               "Art & Culture": 0.10, "Architecture": 0.10}
+    targets = {"Fashion": 0.35, "Design": 0.25, "Business": 0.15,
+               "Art & Culture": 0.10, "Architecture": 0.15}
+    source_coverage = Counter(a.get("source") or "" for a in recent)
     category_coverage = Counter(a.get("category") or classify_article(a) for a in recent)
     picked_categories = Counter()
 
@@ -282,15 +341,16 @@ def select_editorial_candidates(candidates, limit, published=()):
         category = article.get("category") or classify_article(article)
         total = len(recent) + len(selected)
         deficit = targets.get(category, 0) * (total + 1) - category_coverage[category] - picked_categories[category]
-        return max(-2.0, min(2.0, deficit * 0.8))
+        return max(-3.0, min(3.0, deficit * 1.0))
 
     def score(article):
         beat = editorial_beat(article)
         source = article.get("source") or ""
         return (editorial_priority(article) + bias.get(beat, 0)
                 + category_adjustment(article)
-                - 0.6 * min(coverage[beat], 5)
-                - 2 * picked_beats[beat] - 0.5 * picked_sources[source],
+                - 0.7 * min(coverage[beat], 6)
+                - 1.5 * picked_beats[beat] - 1.0 * picked_sources[source]
+                - 0.25 * min(source_coverage[source], 4),
                 editorial_priority(article), article.get("date") or "")
 
     while eligible and len(selected) < limit:
@@ -331,6 +391,31 @@ def likely_duplicate_title(title, known):
         return False
     return any(len(terms & other) >= 5 and len(terms & other) / len(terms | other) >= 0.8
                for other in known if other)
+
+
+def same_calendar_announcement(a, b):
+    """Deduplicate bilingual coverage of the same joint Paris schedule announcement.
+
+    Require both men's and couture calendars, and publication dates within a week.
+    This must not collapse distinct fashion shows or separate seasonal calendars.
+    """
+    def joint_schedule(article):
+        title = source_headline(article)
+        lead = str(article.get("excerpt") or "")[:650]
+        context = title + " " + lead
+        return (re.search(r"\b(?:calendar[si]?|schedule[s]?|calendari[oi]?)\b", title, re.I)
+                and re.search(r"\b(?:paris|parigi)\b", title, re.I)
+                and re.search(r"\bcouture\b", context, re.I)
+                and re.search(r"\b(?:uomo|maschil[ei]|men(?:['’]s)?|menswear)\b", context, re.I))
+    if not joint_schedule(a) or not joint_schedule(b):
+        return False
+    try:
+        dates = [datetime.fromisoformat(str(x.get("date", "")).replace("Z", "+00:00")) for x in (a, b)]
+        if any(date.tzinfo is None for date in dates):
+            return False
+        return abs(dates[0] - dates[1]) <= timedelta(days=7)
+    except (ValueError, TypeError):
+        return False
 
 
 def editorial_source_material(article, fetched_text):
@@ -696,6 +781,9 @@ def parse_wordpress_posts(raw, category, host):
             "image_verified": False,
             "language": "it",
         }
+        if host in INTERNATIONAL_SOURCES:
+            article["source_language"] = "en"
+            article["source_title"] = article["title"]
         if is_relevant(article):
             articles.append(article)
     return articles
@@ -726,6 +814,9 @@ def parse_rss_items(raw, category, host, enrich_metadata=True):
             "image_verified": False,
             "language": "it",
         }
+        if host in INTERNATIONAL_SOURCES:
+            article["source_language"] = "en"
+            article["source_title"] = article["title"]
         if is_relevant(article):
             articles.append(article)
 
@@ -800,6 +891,9 @@ def publishable(article):
     return (
         article.get("editorial_status") == "ready"
         and is_valid_editorial_summary(summary, article.get("editorial_level"))
+        and (article.get("source_language") != "en" or
+             (article.get("editorial_title") == article.get("title") and
+              editorial_summary.valid_italian_headline(article.get("title"), article.get("source_title"))))
         and type(article.get("editorial_word_count")) is int
         and article["editorial_word_count"] == editorial_summary._word_count(summary)
     )
@@ -828,6 +922,17 @@ def editorial_quality_issue(summary, source_text):
         return "frasi informative ripetute"
     source_words = tokens(source_text)
     summary_words = tokens(summary)
+    normalized_source = " ".join(source_words)
+    for quote in re.findall(r'«([^»]+)»|“([^”]+)”|"([^"\n]+)"', summary):
+        words = tokens(next((part for part in quote if part), ""))
+        if len(words) >= 5 and " ".join(words) not in normalized_source:
+            return "citazione diretta non riscontrata nella fonte"
+    # Close paraphrases repeated verbatim with only a few substitutions are
+    # a reliable signal of padding; ordinary shared names are not enough.
+    informative = [set(sentence) for sentence in substantial if len(set(sentence)) >= 12]
+    for i, current in enumerate(informative):
+        if any(len(current & earlier) / len(current | earlier) >= 0.88 for earlier in informative[:i]):
+            return "frasi informative quasi identiche"
     # Very conservative language gate. It detects a wholly foreign-language
     # or word-salad response, not every possible grammatical error.
     italian_words = {
@@ -874,7 +979,7 @@ def partition_archive(articles, previously_published):
         if publishable(article) and (article.get("url") in previously_published
                                     or (article.get("image_verified") is True and is_important_story(article))):
             published.append(article)
-        elif is_important_story(article):
+        elif not article.get("editorial_duplicate") and is_important_story(article):
             queued.append(article)
     published.sort(key=lambda item: item.get("date") or "", reverse=True)
     queued = select_editorial_candidates(queued, MAX_QUEUE, published)
@@ -916,14 +1021,20 @@ def load_previous(payload=None):
     # published valid records get an exemption from the stricter admission rule.
     public_urls = {canonical_url(item.get("url")) for item in payload.get("articles", [])
                    if isinstance(item, dict) and publishable(item)}
+    public_records = [item for item in payload.get("articles", [])
+                      if isinstance(item, dict) and publishable(item)]
     for item in queue_items + payload.get("articles", []):
         if not isinstance(item, dict) or item.get("language") != "it":
             continue
         if not is_after_archive_reset(item, reset_at):
             continue
         already_ready = publishable(item)
-        if not (already_ready and canonical_url(item.get("url")) in public_urls) and not is_important_story(item):
-            continue
+        if not already_ready and item.get("source") in INTERNATIONAL_SOURCES:
+            item.setdefault("source_language", "en")
+            item.setdefault("source_title", item.get("title", ""))
+        if not (already_ready and canonical_url(item.get("url")) in public_urls):
+            if not is_important_story(item) or any(same_calendar_announcement(item, p) for p in public_records):
+                continue
         if not already_ready:
             for key in ("editorial_summary", "editorial_level", "editorial_word_count"):
                 item.pop(key, None)
@@ -993,8 +1104,10 @@ def main():
     added = 0
     duplicates = 0
     new_article_urls = set()
-    known_titles = {re.sub(r"\W+", " ", str(item.get("title") or "").casefold()).strip() for item in previous.values()}
-    known_title_terms = [title_terms(item.get("title")) for item in previous.values()]
+    known_titles = {re.sub(r"\W+", " ", str(title).casefold()).strip()
+                    for item in previous.values() for title in (item.get("title"), source_headline(item)) if title}
+    known_title_terms = [title_terms(title) for item in previous.values()
+                         for title in (item.get("title"), source_headline(item)) if title]
     for article in fresh:
         url = canonical_url(article.get("url"))
         if not url:
@@ -1018,6 +1131,9 @@ def main():
             # previous verification. Keep the existing retry window intact.
             if not existing.get("image_verified") and not existing.get("image") and article.get("image"):
                 existing["image"] = article["image"]
+            continue
+        if any(same_calendar_announcement(article, item) for item in merged.values()):
+            duplicates += 1
             continue
         title_key = re.sub(r"\W+", " ", str(article.get("title") or "").casefold()).strip()
         if title_key and (title_key in known_titles or likely_duplicate_title(article.get("title"), known_title_terms)):
@@ -1052,10 +1168,13 @@ def main():
     # that already have an image URL and a complete excerpt. This prevents older
     # records from being skipped forever by metadata-only backfill filters.
     image_now = datetime.now(timezone.utc)
-    image_backfill_candidates = sorted(
-        (item for item in articles if not item.get("image_verified") and image_backfill_due(item, image_now)),
-        key=lambda item: (publishable(item), *candidate_rank(item)), reverse=True
-    )[:MAX_IMAGE_BACKFILLS_PER_RUN]
+    image_due = [item for item in articles if not item.get("image_verified") and image_backfill_due(item, image_now)]
+    ready_images = sorted((item for item in image_due if publishable(item)), key=candidate_rank, reverse=True)
+    image_backfill_candidates = ready_images[:MAX_IMAGE_BACKFILLS_PER_RUN]
+    image_backfill_candidates += select_editorial_candidates(
+        [item for item in image_due if not publishable(item)],
+        MAX_IMAGE_BACKFILLS_PER_RUN - len(image_backfill_candidates), published_candidates
+    )
     image_backfill_urls = {
         canonical_url(item.get("url")) for item in image_backfill_candidates
         if canonical_url(item.get("url"))
@@ -1144,13 +1263,25 @@ def main():
             if summary and (issue := editorial_quality_issue(summary, evidence)):
                 print("Sintesi scartata: " + issue)
                 summary = ""
+            if summary and article.get("source_language") == "en":
+                translated = article.get("editorial_title")
+                if not editorial_summary.valid_italian_headline(translated, article.get("source_title")):
+                    summary = ""
+                elif any(likely_duplicate_title(translated, [title_terms(item.get("title"))])
+                         or str(translated).strip().casefold() == str(item.get("title", "")).strip().casefold()
+                         for item in published_candidates if item.get("url") != article.get("url")):
+                    print("Notizia internazionale già coperta: scarto il duplicato.")
+                    article["editorial_duplicate"] = True
+                    summary = ""
+                else:
+                    article["title"] = translated
             if summary:
                 article["editorial_summary"] = summary
                 article["editorial_level"] = level
                 article["editorial_word_count"] = editorial_summary._word_count(summary)
                 article["editorial_status"] = "ready"
                 article["editorial_source_kind"] = source_kind
-                article["editorial_quality_version"] = "2026-12-19-v1"
+                article["editorial_quality_version"] = "2026-12-21-v2"
                 article.pop("editorial_retry_after", None)
                 article.pop("editorial_attempted_at", None)
                 print("Sintesi editoriale generata: {}".format(article.get("title", "")[:90]))

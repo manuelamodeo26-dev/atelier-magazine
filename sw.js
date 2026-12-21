@@ -1,4 +1,4 @@
-const CACHE = 'atelier-v33';
+const CACHE = 'atelier-v34';
 const CORE = ['./', './index.html', './account.html', './article.html', './community.html', './atelier-hub.html', './ghost.html', './settings.html', './style.css', './ui.css', './ui.js', './community.css', './atelier-hub.css', './ghost.css', './settings.css', './editorial-policy.js', './app.js', './account.js', './article-page.js', './community.js', './atelier-hub.js', './ghost.js', './settings.js', './supabase-config.js', './data/articles.json', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {

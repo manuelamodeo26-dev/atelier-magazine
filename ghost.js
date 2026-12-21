@@ -12,8 +12,18 @@ const modes={
 };
 let db=null,user=null,isAdmin=false,busy=false,resultText='',timer=null,cooldownUntil=0,requestSequence=0;
 function status(message,error=false){const el=$('#ghost-status');el.textContent=message;el.dataset.error=String(error)}
-function counts(){for(const [id,max] of [['content',12000],['context',4000]]){$('#ghost-'+id+'-count').textContent=$('#ghost-'+id).value.length.toLocaleString('it-IT')+' / '+max.toLocaleString('it-IT')}}
-function mode(){const current=modes[$('#ghost-task').value]||modes.review_content;$('#ghost-task-hint').textContent=current[0];$('#ghost-content-label').textContent=current[1];$('#ghost-content').placeholder=current[2]}
+function editorialPreflight(){
+ const note=$('#ghost-editorial-preflight');if(!note)return;
+ note.hidden=$('#ghost-task').value!=='editorial_review';
+ if(note.hidden)return;
+ const value=$('#ghost-content').value.trim(),words=(value.match(/[\p{L}\p{N}_’'-]+/gu)||[]).length;
+ const paragraphs=value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+ const marks=paragraphs.flatMap((p,index)=>[...p.matchAll(/\*\*([^*]+)\*\*/g)].map(m=>({index,sentence:m[1]})));
+ const highlight=marks.length===1&&marks[0].index===2&&/[.!?]$/.test(marks[0].sentence.trim());
+ note.textContent=value?'Controllo locale: '+words+' parole (300–400) · '+paragraphs.length+' paragrafi (4–5) · frase centrale '+(highlight?'presente':'da controllare')+'. La correttezza dei fatti richiede la fonte.':'Incolla la bozza per controllarne struttura e lunghezza prima dell’analisi AI.';
+}
+function counts(){for(const [id,max] of [['content',12000],['context',4000]]){$('#ghost-'+id+'-count').textContent=$('#ghost-'+id).value.length.toLocaleString('it-IT')+' / '+max.toLocaleString('it-IT')}editorialPreflight()}
+function mode(){const current=modes[$('#ghost-task').value]||modes.review_content;$('#ghost-task-hint').textContent=current[0];$('#ghost-content-label').textContent=current[1];$('#ghost-content').placeholder=current[2];editorialPreflight()}
 function controls(){const remaining=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));$('#ghost-submit').disabled=busy||remaining>0;$('#ghost-submit').textContent=busy?'ANALISI IN CORSO…':remaining?'RIPROVA TRA '+remaining+' s':'ANALIZZA CON GHOST ↗';$('#ghost-reset').disabled=busy;$('#ghost-task').disabled=busy;$('#ghost-content').readOnly=busy;$('#ghost-context').readOnly=busy}
 async function errorInfo(error){let message=error?.message||'Ghost non è riuscito a completare la richiesta.',retry=0;const response=error?.context;if(response&&typeof response.clone==='function'){try{const payload=await response.clone().json();if(typeof payload?.error==='string')message=payload.error;if(payload?.setup_required)message='Il servizio AI non è ancora configurato. Contatta l’amministrazione.';if(response.status===429)retry=Math.min(86400,Math.max(0,Number(payload?.retry_after_seconds)||0))}catch(_){}}return {message,retry}}
 function showAnalysis(analysis,task){const risks={low:'BASSO',medium:'MEDIO',high:'ALTO'};const risk=risks[analysis.risk]||'NON VALUTATO';$('#ghost-risk').textContent='RISCHIO / ATTENZIONE: '+risk;$('#ghost-summary').textContent=analysis.summary;$('#ghost-findings-label').textContent=(modes[task]||modes.review_content)[3];const list=$('#ghost-findings');list.replaceChildren();analysis.findings.forEach(value=>{const li=document.createElement('li');li.textContent=value;list.appendChild(li)});$('#ghost-recommendation').textContent=analysis.recommendation;$('#ghost-review').textContent=analysis.requires_human_review?'Revisione umana consigliata prima di una decisione.':'Verifica comunque il risultato prima di intervenire.';resultText=['ATELIER Ghost — '+$('#ghost-task').selectedOptions[0].textContent,'Attenzione: '+risk,'Sintesi',analysis.summary,'Osservazioni',...analysis.findings.map(v=>'• '+v),'Prossimi passi',analysis.recommendation,$('#ghost-review').textContent].join('\n\n');$('#ghost-copy-status').textContent='';$('#ghost-result').hidden=false;$('#ghost-result').focus({preventScroll:true});$('#ghost-result').scrollIntoView({block:'start',behavior:'auto'})}

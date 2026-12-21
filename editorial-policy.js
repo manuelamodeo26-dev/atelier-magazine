@@ -3,6 +3,8 @@
   'use strict';
   function isPublishableArticle(article){
     if(!article||article.editorial_status!=='ready'||!['standard','approfondimento'].includes(article.editorial_level))return false;
+    if(article.source_language==='en'&&(typeof article.source_title!=='string'||!article.source_title.trim()||typeof article.title!=='string'||article.editorial_title!==article.title||
+      article.source_title.trim().toLowerCase()===article.title.trim().toLowerCase()))return false;
     const summary=String(article.editorial_summary||'').trim();
     const words=(summary.match(/[\p{L}\p{N}_’'-]+/gu)||[]).length;
     if(words<300||words>400||article.editorial_word_count!==words)return false;

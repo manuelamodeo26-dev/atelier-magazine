@@ -59,7 +59,7 @@ ATELIER prova prima l'API Chat Completions di Groq con `openai/gpt-oss-120b` e, 
 - Ogni sintesi contiene una sola frase centrale in grassetto nel terzo paragrafo; i testi che non rispettano lo standard non vengono pubblicati.
 - Le sintesi vengono mostrate separatamente dalla descrizione originale dell'editore.
 - Se la fonte è troppo breve, il modello non risponde, il limite è raggiunto o il secret manca, la scheda non supera il filtro editoriale pubblico: il testo originale non sostituisce la sintesi.
-- Vengono elaborate al massimo dodici schede per esecuzione, dando priorità alle notizie nuove e poi recuperando gradualmente l'archivio. Se i limiti di entrambi i modelli sono raggiunti, il processo sospende le richieste AI per quella esecuzione.
+- Vengono elaborate al massimo quattro sintesi per esecuzione; la coda ammette solo notizie concrete e rilevanti, diversificando moda, impresa, design, architettura e cultura. Le fonti internazionali sono selezionate con regole bilingui: prima di pubblicarle sono obbligatori un titolo italiano e un testo originale italiano. Se i limiti di entrambi i modelli sono raggiunti, il processo sospende le richieste AI per quella esecuzione.
 - Le sintesi sono conservate in `data/articles.json`; il testo integrale della pagina sorgente non viene salvato.
 
 ### Configurazione facoltativa dell'AI

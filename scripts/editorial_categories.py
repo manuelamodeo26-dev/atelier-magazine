@@ -20,14 +20,17 @@ SOURCE_CATEGORIES = {
     "ad-italia.it": "Design",
     "exibart.com": "Art & Culture",
     "finestresullarte.info": "Art & Culture",
+    "dezeen.com": "Design",
+    "archdaily.com": "Architecture",
+    "fashionista.com": "Fashion",
 }
 
 # Each group scores once, irrespective of how often a word is repeated.
 # Multiword and specific subject signals receive more weight than generic ones.
 _SIGNALS = {
     "Fashion": (
-        (5, r"haute couture|pr[eê]t[- ]?[aà][- ]?porter|fashion week|sfilat[ae]|passerell[ae]|runway|lookbook|campagna (?:pubblicitaria|moda)|design (?:di moda|della moda)|direzion[ei] creativ[ae]|direttor[ei] creativ[oi]|direttric[ei] creativ[ae]"),
-        (4, r"collezion[ei] (?:di |d[ei]l |della )?(?:abit[oi]|abbigliamento|moda|cap[oi]|accessori)|outfit|guardarob[ae]|abbigliamento|vestir[ei]|indoss\w*|abbina\w*|tailoring|sartoria|menswear|womenswear"),
+        (5, r"fashion show|runway show|creative director|fashion week|haute couture|pr[eê]t[- ]?[aà][- ]?porter|fashion week|sfilat[ae]|passerell[ae]|runway|lookbook|campagna (?:pubblicitaria|moda)|design (?:di moda|della moda)|direzion[ei] creativ[ae]|direttor[ei] creativ[oi]|direttric[ei] creativ[ae]"),
+        (4, r"fashion collection|clothing collection|ready.to.wear|collezion[ei] (?:di |d[ei]l |della )?(?:abit[oi]|abbigliamento|moda|cap[oi]|accessori)|outfit|guardarob[ae]|abbigliamento|vestir[ei]|indoss\w*|abbina\w*|tailoring|sartoria|menswear|womenswear"),
         (3, r"abit[oi]|cappott[oi]|capispalla|capospalla|stival[ei]|blazer|camici[ae]|pantalon[ei]|gonn[ae]|giacc[ae]|giacche|giacchett[ae]|jeans|trench|décolleté|scarpe|calzature|bors[ae]|gioiell[oi]|anell[oi]|accessori|profum[oi]|make[- ]?up|skincare|maglieria|tessut[oi]"),
         (2, r"moda|fashion|maison|stilist[ai]|beauty|lusso|collezion[ei]"),
     ),
@@ -36,19 +39,19 @@ _SIGNALS = {
         (3, r"street fashion|sneakerhead\w*|skate shoes"),
     ),
     "Business": (
-        (7, r"fatturat[oi]|ricavi|utile netto|utili netti|risultati finanziari|bilanci[oi]|ebitda|margine operativo|mercato azionario|quotazione in borsa|revenue|net profit"),
-        (6, r"acquisizion[ei] (?:di |del |della |dell['’])?(?:brand|marchi[oi]|azienda|societ[aà]|gruppo)|acquisisc\w* (?:il |la |un |una |l['’])?(?:brand|marchi[oi]|azienda|societ[aà]|gruppo)|fusione societaria|amministrator[ei] delegat[oi]|amministratrice delegata|ceo|chief executive|licenziament[oi]|fallimento|ristrutturazione aziendale"),
+        (7, r"revenue|earnings|operating profit|financial results|fatturat[oi]|ricavi|utile netto|utili netti|risultati finanziari|bilanci[oi]|ebitda|margine operativo|mercato azionario|quotazione in borsa|revenue|net profit"),
+        (6, r"acquisition|merger|chief executive|appoints? (?:a |new )?(?:ceo|chief executive)|layoffs|bankruptcy|acquisizion[ei] (?:di |del |della |dell['’])?(?:brand|marchi[oi]|azienda|societ[aà]|gruppo)|acquisisc\w* (?:il |la |un |una |l['’])?(?:brand|marchi[oi]|azienda|societ[aà]|gruppo)|fusione societaria|amministrator[ei] delegat[oi]|amministratrice delegata|ceo|chief executive|licenziament[oi]|fallimento|ristrutturazione aziendale"),
         (5, r"\d+(?:[.,]\d+)?\s*(?:mln|milion[ei]|miliard[oi])(?:\s+(?:di )?euro|\s*€|\s+(?:nel|in|al)\s+q[1-4])|q[1-4]|vendite|crescita delle vendite|export|importazioni"),
-        (4, r"mercato del lusso|strategia commerciale|piano industriale|espansione commerciale|rete (?:di vendita|distributiva)|apertura di (?:nuovi |nuove )?(?:negozi|store|boutique)|retail|distribuzione commerciale|investiment[oi] aziendal[ei]"),
+        (4, r"funding for|finanziamenti? (?:per|alle)|pmi (?:della filiera|del settore)|mercato del lusso|strategia commerciale|piano industriale|espansione commerciale|rete (?:di vendita|distributiva)|apertura di (?:nuovi |nuove )?(?:negozi|store|boutique)|retail|distribuzione commerciale|investiment[oi] aziendal[ei]"),
     ),
     "Architecture": (
-        (6, r"architettur\w*|urbanistic\w*|rigenerazione urbana|pianificazione urbana|grattaciel[oi]|infrastruttur[ae]|nuov[oa] (?:edifici(?:o)?|ponte|quartiere)|progetto architettonico|facciat[ae]|struttura portante|masterplan"),
-        (5, r"edifici(?:o)?|costruzion[ei] (?:di |del |della )?(?:edifici|museo|ponte|quartiere)|ampliamento (?:del|della|di un) (?:edificio|museo|palazzo)|(?:museo|hotel|edificio|grattacielo) progettato|progetta (?:un |una |il )?(?:museo|edificio|ponte|quartiere)|villa progettata"),
+        (6, r"architecture|architects?|urban regeneration|urban planning|skyscrapers?|public infrastructure|architettur\w*|urbanistic\w*|rigenerazione urbana|pianificazione urbana|grattaciel[oi]|infrastruttur[ae]|nuov[oa] (?:edifici(?:o)?|ponte|quartiere)|progetto architettonico|facciat[ae]|struttura portante|masterplan"),
+        (5, r"buildings?|housing project|museum extension|footbridge|masterplan|edifici(?:o)?|costruzion[ei] (?:di |del |della )?(?:edifici|museo|ponte|quartiere)|ampliamento (?:del|della|di un) (?:edificio|museo|palazzo)|(?:museo|hotel|edificio|grattacielo) progettato|progetta (?:un |una |il )?(?:museo|edificio|ponte|quartiere)|villa progettata"),
         (3, r"cantier[ei]|palazz[oi]|impianto urbano|piazza pubblica"),
     ),
     "Design": (
-        (6, r"design industriale|industrial design|interior design|design d['’]interni|arred\w*|mobilio|progettazione di (?:oggetti|mobili|prodotti)|design degli oggetti|collezion[ei] di (?:mobili|ceramiche|oggetti|lampade|arredi)"),
-        (4, r"appartament[oi]|interni|camera da letto|poltron[ae]|divan[oi]|sedie|sedia|lampad[ae]|illuminazione|allestire la tavola|tavola di natale|centrotavola|ristrutturare casa|decorazione d['’]interni"),
+        (6, r"product design|furniture design|interior design|furniture collection|lighting design|design industriale|industrial design|interior design|design d['’]interni|arred\w*|mobilio|progettazione di (?:oggetti|mobili|prodotti)|design degli oggetti|collezion[ei] di (?:mobili|ceramiche|oggetti|lampade|arredi)"),
+        (4, r"furniture|chairs?|lighting|ceramics|apartment|interiors|appartament[oi]|interni|camera da letto|poltron[ae]|divan[oi]|sedie|sedia|lampad[ae]|illuminazione|allestire la tavola|tavola di natale|centrotavola|ristrutturare casa|decorazione d['’]interni"),
         (3, r"design|oggett[oi]|ceramic[ae]|arredi|a casa|home tour"),
         (2, r"materiali|progettazione|showroom|mobili"),
     ),
@@ -58,7 +61,7 @@ _SIGNALS = {
         (3, r"arte|artist[ai]|cultur[ae]|cultural[ei]|galleri[ae]|curator[ei]|curatric[ei]|scultur[ae]|tele|bibliotech[ae]|coreografi[ae]"),
     ),
     "Technology": (
-        (6, r"intelligenza artificiale|(?:l['’]|dell['’])(?-i:AI|IA)|(?-i:AI|IA) (?:generativa|applicata|nel design|nella moda|cambia|trasforma|rivoluziona|crea)|machine learning|realt[aà] (?:virtuale|aumentata)|blockchain|robotic[ao]|algoritm[oi]|videogioch[io]|gaming|software|stampa 3d|3d printing"),
+        (6, r"artificial intelligence|intelligenza artificiale|(?:l['’]|dell['’])(?-i:AI|IA)|(?-i:AI|IA) (?:generativa|applicata|nel design|nella moda|cambia|trasforma|rivoluziona|crea)|machine learning|realt[aà] (?:virtuale|aumentata)|blockchain|robotic[ao]|algoritm[oi]|videogioch[io]|gaming|software|stampa 3d|3d printing"),
         (4, r"tecnologi[ae]|tecnologic[oaie]|dispositiv[oi] indossabil[ei]|piattaforma digitale|innovazione digitale|strumenti digitali|materiali intelligenti"),
         (2, r"digitale|digitali|virtuale|virtuali"),
     ),
@@ -120,5 +123,5 @@ def infer_category(title, excerpt, current="Fashion", *, summary=""):
 
 def classify_article(article, *, summary=""):
     """Classify a record using its actual content and original publisher fallback."""
-    return infer_category(article.get("title"), article.get("excerpt"),
+    return infer_category(article.get("source_title") or article.get("title"), article.get("excerpt"),
                           source_category(article), summary=summary)

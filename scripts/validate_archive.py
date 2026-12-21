@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
-from editorial_summary import is_valid_editorial_summary, _word_count
+from editorial_summary import is_valid_editorial_summary, _word_count, valid_italian_headline
 from editorial_categories import CATEGORIES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,6 +83,10 @@ def validate_payload(payload):
         seen.add(url)
         if article.get("id") and url and article["id"] != url:
             errors.append(label + "ID e URL non coincidono.")
+        if article.get("source_language") == "en" and (
+                article.get("editorial_title") != article.get("title") or
+                not valid_italian_headline(article.get("title"), article.get("source_title"))):
+            errors.append(label + "titolo italiano obbligatorio per fonti internazionali.")
         if article.get("language") != "it":
             errors.append(label + "lingua diversa dall’italiano.")
         try:

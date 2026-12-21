@@ -332,3 +332,6 @@
  #story-grid.is-list-view .story-card .story-meta {font-size:9px;letter-spacing:0;}
  #story-grid.is-list-view .story-card-actions {margin-top:0!important;}
 }
+
+/* Image status belongs to metadata, not on top of a thumbnail. */
+#story-grid .card-image-note {color:var(--muted);font-weight:400;letter-spacing:0;}

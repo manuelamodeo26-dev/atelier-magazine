@@ -231,7 +231,7 @@ def is_valid_editorial_summary(summary, level):
 def editorial_evidence(article, source_text):
     """Exactly the same bounded evidence used by generation and validation."""
     excerpt = str(article.get("excerpt") or "").strip()
-    title = str(article.get("title") or "").strip()
+    title = str(article.get("source_title") or article.get("title") or "").strip()
     source_material = str(source_text or "").strip()
     # Reserve room for the original article; avoid duplicating a long RSS excerpt.
     parts = [title, source_material]
@@ -240,12 +240,29 @@ def editorial_evidence(article, source_text):
     return "\n\n".join(part for part in parts if part)[:MAX_SOURCE_CHARS]
 
 
+def valid_italian_headline(headline, original):
+    """Minimum admission check for translated titles, not a language guarantee."""
+    if not isinstance(headline, str) or not isinstance(original, str) or not original.strip():
+        return False
+    if not 15 <= len(headline.strip()) <= 160 or not 4 <= _word_count(headline) <= 25:
+        return False
+    if re.search(r"[\n\r<>*#]", headline) or headline.casefold().strip() == original.casefold().strip():
+        return False
+    words = set(re.findall(r"\w+", headline.casefold()))
+    italian = {"il", "lo", "la", "i", "gli", "le", "un", "una", "di", "da", "del", "della",
+               "dei", "delle", "per", "nel", "nella", "al", "alla", "con", "e", "a",
+               "presenta", "annuncia", "inaugura", "progetta", "apre", "nuovo", "nuova",
+               "nomina", "completa", "lancia", "rivela", "vince", "svela", "realizza", "trasforma"}
+    italian -= {"a"}
+    return bool(words & italian)
+
+
 def generate_editorial_summary(article, source_text, *, quality_check=None):
     """Return (summary, level) or empty values when evidence/API is insufficient."""
     global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN, GEMINI_DEFERRED_FOR_RUN
     if (not API_KEY and not GEMINI_API_KEY) or QUOTA_EXHAUSTED_FOR_RUN or AI_PROVIDER_UNAVAILABLE_FOR_RUN:
         return "", ""
-    title = str(article.get("title") or "").strip()
+    title = str(article.get("source_title") or article.get("title") or "").strip()
     combined = editorial_evidence(article, source_text)
     if len(source_text.strip()) < MIN_SOURCE_CHARS or len(combined) < 1200:
         return "", ""
@@ -277,6 +294,12 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
         "FONTE: " + str(article.get("source") or "") + "\n"
         "MATERIALE DISPONIBILE:\n" + combined
     )
+    needs_headline = article.get("source_language") == "en"
+    if needs_headline:
+        prompt += ("\nTRADUZIONE: aggiungi al JSON il campo headline con un titolo originale in italiano "
+                   "di 4–25 parole (massimo 160 caratteri). Deve sintetizzare lo stesso fatto "
+                   "senza aggiungere dati, numeri o protagonisti. Non tradurre i nomi propri. "
+                   "Per citazioni in lingua straniera usa il discorso indiretto in italiano.")
     last_failure = ""
 
     def corrected_prompt():
@@ -333,12 +356,25 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
             last_failure = "frase centrale o struttura non valida"
             print("{}: frase centrale o struttura non valida.".format(provider))
             return "", ""
+        if needs_headline:
+            headline = data.get("headline")
+            if not valid_italian_headline(headline, title):
+                last_failure = "titolo italiano mancante o non valido"
+                return "", ""
+            # Reject additional numbers in a translated headline.
+            def nums(value):
+                return set(re.findall(r"\d+(?:[.,]\d+)*", value.replace(",", ".")))
+            if not nums(headline).issubset(nums(combined)):
+                last_failure = "titolo con cifre non riscontrate nella fonte"
+                return "", ""
         if quality_check:
             issue = quality_check(summary)
             if issue:
                 last_failure = issue
                 print("{}: controllo editoriale non superato ({}).".format(provider, issue))
                 return "", ""
+        if needs_headline:
+            article["editorial_title"] = headline.strip()
         return summary, level
 
     quota_exhausted_during_attempts = bool(GROQ_QUOTA_MODELS)
@@ -447,6 +483,10 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                 },
             },
         }
+        if needs_headline:
+            schema = gemini_payload["generationConfig"]["responseSchema"]
+            schema["properties"]["headline"] = {"type": "STRING"}
+            schema["required"].append("headline")
         if GEMINI_MODEL.startswith("gemini-3"):
             gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingLevel": "low"}
         for attempt in range(2):
