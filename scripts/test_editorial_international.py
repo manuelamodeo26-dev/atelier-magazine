@@ -75,3 +75,24 @@ class InternationalEditorialTests(unittest.TestCase):
     def test_unbacked_direct_quote_is_rejected(self):
         source = "La fonte documenta la presentazione della mostra nel museo."
         self.assertIn("citazione", news.editorial_quality_issue("L'artista ha dichiarato «Il progetto cambierà tutta la società contemporanea».", source))
+
+    def test_roundup_is_excluded_and_school_project_is_architecture(self):
+        article = {"title":"This week we launched our review of 2026","excerpt":"Best projects include public schools and chairs.","source":"dezeen.com","category":"Design"}
+        self.assertFalse(news.is_important_story(article))
+        campus = {"title":"Alvisi Kirimoto and Perkins&Will Design First Phase of ABF African SOUP School in Uganda","excerpt":"The integrated campus brings together public facilities.","source":"archdaily.com","category":"Design"}
+        self.assertEqual(classify_article(campus), "Architecture")
+        self.assertTrue(news.is_important_story(campus))
+
+    def test_same_funding_is_not_queued_twice(self):
+        a = {"title":"Moda, 100 milioni per le PMI della filiera: domande dal 28 gennaio","date":"2026-12-21T11:00:00+00:00"}
+        b = {"title":"Il Mimit stanzia 100 milioni per le Pmi della filiera moda","date":"2026-12-21T10:00:00+00:00"}
+        self.assertTrue(news.same_editorial_event(a,b))
+        self.assertFalse(news.same_editorial_event(a,{**b,"title":b["title"].replace("100","120")}))
+
+    def test_high_resolution_cdn_requests_stay_on_original_publisher_asset(self):
+        self.assertEqual(news.upgrade_image_url("https://images.adsttc.com/media/images/id/medium_jpg/example.jpg"),
+                         "https://images.adsttc.com/media/images/id/large_jpg/example.jpg")
+        self.assertEqual(news.upgrade_image_url("https://static-2026.dezeen.com/uploads/photo-411x411.jpg"),
+                         "https://static-2026.dezeen.com/uploads/photo.jpg")
+        self.assertEqual(news.upgrade_image_url("https://example.com/photo-411x411.jpg"),
+                         "https://example.com/photo-411x411.jpg")

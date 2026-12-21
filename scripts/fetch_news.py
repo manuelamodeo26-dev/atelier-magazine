@@ -254,7 +254,7 @@ def source_headline(article):
 # International feeds need their own admission signals. Require an actual
 # creative/industrial event, not an English keyword or generic house tour.
 _EN_SERVICE = re.compile(r"\b(?:how to|best |top \d+|gift guide|shop(?:ping)? |"
-                         r"things to|look[s]? to|celebrity style|red carpet|house tour|"
+                         r"things to|look[s]? to|celebrity style|red carpet|house tour|this week|year in review|review of 20\d{2}|round[- ]?up|recap|"
                          r"interior inspiration|decorating ideas|\d+ ways|\d+ trends|fashion week trends|sales? and deals)\b", re.I)
 _EN_INDUSTRY = re.compile(r"\b(?:acquisition|acquires?|merger|appoints?|steps down|"
                           r"creative director|chief executive|revenue|earnings|profits?|"
@@ -416,6 +416,26 @@ def same_calendar_announcement(a, b):
         return abs(dates[0] - dates[1]) <= timedelta(days=7)
     except (ValueError, TypeError):
         return False
+
+
+def same_fashion_funding_announcement(a, b):
+    def amount(article):
+        title = source_headline(article)
+        if not (re.search(r"\bpmi\b", title, re.I) and re.search(r"\bmoda\b", title, re.I)):
+            return None
+        match = re.search(r"\b(\d+)\s+milion[ei]\b", title, re.I)
+        return match.group(1) if match else None
+    if not amount(a) or amount(a) != amount(b):
+        return False
+    try:
+        dates = [datetime.fromisoformat(str(x.get("date", "")).replace("Z", "+00:00")) for x in (a, b)]
+        return all(date.tzinfo for date in dates) and abs(dates[0] - dates[1]) <= timedelta(days=3)
+    except (ValueError, TypeError):
+        return False
+
+
+def same_editorial_event(a, b):
+    return same_calendar_announcement(a, b) or same_fashion_funding_announcement(a, b)
 
 
 def editorial_source_material(article, fetched_text):
@@ -602,6 +622,12 @@ def upgrade_image_url(value):
     try:
         parsed = urlparse(value)
         query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        path = parsed.path
+        host = parsed.hostname or ""
+        if host == "images.adsttc.com":
+            path = re.sub(r"/(?:medium|small|thumb)_jpg/", "/large_jpg/", path)
+        elif host.endswith(".dezeen.com"):
+            path = re.sub(r"-\d{2,4}x\d{2,4}(?=\.(?:jpg|jpeg|png|webp)$)", "", path, flags=re.I)
         # The Sole 24 Ore image CDN supplies an optional thumbnail resize.
         # Request the publisher's original image instead of weakening minimum dimensions.
         if (parsed.hostname or "").endswith(".res.24o.it") and re.fullmatch(r"\d+x\d+", query.get("r", "")):
@@ -614,7 +640,7 @@ def upgrade_image_url(value):
             query["quality"] = "88"
         if "q" in query:
             query["q"] = "88"
-        return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params,
+        return urlunparse((parsed.scheme, parsed.netloc, path, parsed.params,
                            urlencode(query), ""))
     except (TypeError, ValueError):
         return value
@@ -661,7 +687,7 @@ def fetch_page_metadata(article_url):
 
 
 def verify_image(article):
-    image_url = canonical_url(article.get("image"))
+    image_url = upgrade_image_url(article.get("image"))
     if not image_url or not image_url.startswith("https://"):
         return {**article, "image": "", "image_verified": False}
     try:
@@ -1033,7 +1059,7 @@ def load_previous(payload=None):
             item.setdefault("source_language", "en")
             item.setdefault("source_title", item.get("title", ""))
         if not (already_ready and canonical_url(item.get("url")) in public_urls):
-            if not is_important_story(item) or any(same_calendar_announcement(item, p) for p in public_records):
+            if not is_important_story(item) or any(same_editorial_event(item, p) for p in public_records):
                 continue
         if not already_ready:
             for key in ("editorial_summary", "editorial_level", "editorial_word_count"):
@@ -1132,7 +1158,7 @@ def main():
             if not existing.get("image_verified") and not existing.get("image") and article.get("image"):
                 existing["image"] = article["image"]
             continue
-        if any(same_calendar_announcement(article, item) for item in merged.values()):
+        if any(same_editorial_event(article, item) for item in merged.values()):
             duplicates += 1
             continue
         title_key = re.sub(r"\W+", " ", str(article.get("title") or "").casefold()).strip()

@@ -45,8 +45,8 @@ _SIGNALS = {
         (4, r"funding for|finanziamenti? (?:per|alle)|pmi (?:della filiera|del settore)|mercato del lusso|strategia commerciale|piano industriale|espansione commerciale|rete (?:di vendita|distributiva)|apertura di (?:nuovi |nuove )?(?:negozi|store|boutique)|retail|distribuzione commerciale|investiment[oi] aziendal[ei]"),
     ),
     "Architecture": (
-        (6, r"architecture|architects?|urban regeneration|urban planning|skyscrapers?|public infrastructure|architettur\w*|urbanistic\w*|rigenerazione urbana|pianificazione urbana|grattaciel[oi]|infrastruttur[ae]|nuov[oa] (?:edifici(?:o)?|ponte|quartiere)|progetto architettonico|facciat[ae]|struttura portante|masterplan"),
-        (5, r"buildings?|housing project|museum extension|footbridge|masterplan|edifici(?:o)?|costruzion[ei] (?:di |del |della )?(?:edifici|museo|ponte|quartiere)|ampliamento (?:del|della|di un) (?:edificio|museo|palazzo)|(?:museo|hotel|edificio|grattacielo) progettato|progetta (?:un |una |il )?(?:museo|edificio|ponte|quartiere)|villa progettata"),
+        (6, r"architecture|architects?|architetti|urban regeneration|urban planning|skyscrapers?|public infrastructure|architettur\w*|urbanistic\w*|rigenerazione urbana|pianificazione urbana|grattaciel[oi]|infrastruttur[ae]|nuov[oa] (?:edifici(?:o)?|ponte|quartiere)|progetto architettonico|facciat[ae]|struttura portante|masterplan"),
+        (5, r"buildings?|housing project|housing|(?:public )?library|school(?: campus)?|museum extension|footbridge|masterplan|edifici(?:o)?|costruzion[ei] (?:di |del |della )?(?:edifici|museo|ponte|quartiere)|ampliamento (?:del|della|di un) (?:edificio|museo|palazzo)|(?:museo|hotel|edificio|grattacielo) progettato|progetta (?:un |una |il )?(?:museo|edificio|ponte|quartiere)|villa progettata"),
         (3, r"cantier[ei]|palazz[oi]|impianto urbano|piazza pubblica"),
     ),
     "Design": (
