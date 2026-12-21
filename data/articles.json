@@ -1,38 +1,38 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 1,
+  "editorial_queue_count": 2,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-21T05:40:58.643031+00:00",
+  "updated_at": "2026-12-21T13:53:56.770907+00:00",
   "feeds_ok": 6,
   "feeds_total": 6,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 6,
+      "articles": 15,
       "eligible_articles": 0,
       "error": ""
     },
     {
       "source": "pambianconews.com",
       "ok": true,
-      "articles": 0,
-      "eligible_articles": 0,
+      "articles": 7,
+      "eligible_articles": 3,
       "error": ""
     },
     {
       "source": "ilsole24ore.com",
       "ok": true,
-      "articles": 2,
+      "articles": 3,
       "eligible_articles": 2,
       "error": ""
     },
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 16,
+      "articles": 17,
       "eligible_articles": 0,
       "error": ""
     },
@@ -40,23 +40,67 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 1,
+      "eligible_articles": 0,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
       "articles": 17,
-      "eligible_articles": 3,
+      "eligible_articles": 2,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 19
+    "verified_count": 21
   },
   "articles": [
+    {
+      "id": "https://www.pambianconews.com/2026/12/21/aeffe-annullati-12-licenziamenti-illegittimi-prorogato-il-termine-per-il-piano-di-risanamento-503885/",
+      "title": "Aeffe, annullati 12 licenziamenti “illegittimi”. Prorogato il termine per il piano di risanamento",
+      "excerpt": "Il tribunale di Rimini dà ragione a 21 ex dipendenti di Aeffe . Con tre distinte sentenze di primo grado, quindi impugnabili, il giudice del lavoro Lucio Ardigò ha accolto i ricorsi presentati contro il licenziamento collettivo avviato dal gruppo italiano, casa madre di Alberta Ferretti , Moschino e Pollini , nell’ambito del processo di riorganizzazione e contenimento del costo del lavoro. Inoltre, nella giornata odierna, il gruppo ha comunicato che il tribunale di Bologna ha accolto l’istanza presentata da Aeffe e dalla controllata Pollini, prorogando sino all’8 febbraio il termine per il deposito del piano e della proposta definitiva. La società ha poi fatto sapere che Oxy Capital Italia ha ricevuto da Invitalia comunicazione della propria intenzione di non intervenire nell’operazione tramite il Fondo Salvaguardia Imprese, il cui coinvolgimento era previsto esclusivamente con riferimento all’acquisto del compendio aziendale Pollini. Tornando, invece, alla questione relativa agli ex dipendenti, la decisione distingue i lavoratori in base alla data di assunzione. I 12 dipendenti entrati in azienda prima del Jobs Act, cioè prima del 7 marzo 2015, dovranno essere reintegrati, e la società è stata condannata a versare a ciascuno 12 mensilità di retribuzione, oltre alla regolarizzazione dei contributi. Questi lavoratori potranno però scegliere di non rientrare in cambio di ulteriori 15 mensilità, arrivando così a un massimo di 27. Agli altri nove, assunti dopo l’entrata in vigore del Jobs Act, spetteranno invece 18 mensilità ciascuno, senza obbligo di reintegro. A queste somme si aggiungono le spese legali dei tre procedimenti, pari a 26.903 euro di soli compensi professionali. Nel complesso, se tutti i lavoratori reintegrati scegliessero l’indennizzo, l’esposizione per Aeffe potrebbe arrivare a 486 mensilità, oltre a contributi, interessi, rivalutazione e spese processuali. Al centro delle sentenze c’è il meccanismo con cui l’azienda ha individuato i lavoratori da licenziare. A fronte di una procedura che, secondo la stessa Aeffe, interessava 540 dipendenti, le graduatorie utilizzate per selezionare gli esuberi comprendevano soltanto 366 nominativi. Ne sono rimasti",
+      "author": "Redazione",
+      "category": "Business",
+      "source": "pambianconews.com",
+      "date": "2026-12-21T11:23:37+00:00",
+      "url": "https://www.pambianconews.com/2026/12/21/aeffe-annullati-12-licenziamenti-illegittimi-prorogato-il-termine-per-il-piano-di-risanamento-503885/",
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/Ferretti-PreFall-PO-F27-007.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1500,
+      "image_height": 876,
+      "image_format": "jpeg",
+      "editorial_summary": "Il tribunale di Rimini ha accolto i ricorsi presentati da ventuno ex dipendenti di Aeffe, gruppo della moda che controlla marchi noti come Alberta Ferretti, Moschino e Pollini. Attraverso tre distinte sentenze impugnabili di primo grado, il giudice del lavoro Lucio Ardigò ha contestato la procedura di licenziamento collettivo introdotta dalla società per ridurre il costo aziendale. Il verdetto si inserisce in una fase complessa per l'azienda, attualmente impegnata in una composizione negoziata della crisi e in attesa del perfezionamento di un'operazione con Oxy Capital.\n\nLa decisione giudiziaria stabilisce tutele differenti calcolate in base alla data di assunzione del personale coinvolto. I dodici lavoratori assunti prima del Jobs Act, entrato in vigore il 7 marzo 2015, hanno diritto al reintegro immediato con dodici mensilità e contributi previdenziali, oppure a una liquidazione sostitutiva fino a ventisette mensilità. Agli altri nove assunti successivamente spetteranno diciotto mensilità senza reintegro. L'esposizione complessiva può raggiungere 486 mensilità, a cui si sommano rivalutazione, interessi e 26.903 euro di spese legali per i compensi professionali.\n\nIl magistrato ha evidenziato gravi anomalie nei criteri adottati dal gruppo per individuare le figure da allontanare. **Su una platea dichiarata di 540 dipendenti interessati dalla procedura, le graduatorie aziendali hanno conteggiato soltanto 366 nominativi, escludendone ben 174.** Questa esclusione, pari al 32,2% dei lavoratori, ha determinato una frammentazione ingiustificata delle figure professionali in decine di micro-gruppi. Tale suddivisione contrasta apertamente con l'annunciata riduzione proporzionale della produzione e, secondo quanto riportato dal Sole 24 Ore, potrebbe pesare sui futuri contenziosi.\n\nParallelamente alla vertenza legale, emergono novità sul percorso industriale e societario del gruppo italiano. Il tribunale di Bologna ha prorogato all'8 febbraio il termine per depositare la proposta definitiva e il piano concordato da Aeffe e Pollini. Al contempo, Invitalia ha informato Oxy Capital Italia che non interverrà tramite il Fondo Salvaguardia Imprese per l'acquisto del compendio Pollini. L'avvocata Jessica Valentini, legale dei lavoratori con la Filctem Cgil, auspica un celere rilancio per proteggere l'occupazione, mentre dalla dirigenza societaria non sono giunti commenti.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 333,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.pambianconews.com/2026/12/21/svelati-i-calendari-per-le-fashion-week-uomo-e-couture-di-parigi-503951/",
+      "title": "Svelati i calendari per le fashion week uomo e couture di Parigi",
+      "excerpt": "La Fédération de la Haute Couture et de la Mode ha pubblicato i calendari delle prime fashion week dell’anno. La manifestazione dedicata al ready to wear maschile (19-24 gennaio) ospiterà circa 40 passerelle. C’è grande curiosità per la prima collezione di Hermès firmata dalla nuova direttrice creativa Grace Wales Bonner che ha preso il posto di Véronique Nichanian . La schedule vede anche il ritorno di Jacquemus , Walter Van Beirendonck , Craig Green , White Mountaineering e SuperKid . Ad aprire la kermesse ci sarà Sonia Carrasco , con esperienze in Alexander McQueen e Celine , che ha fondato la propria maison. Tra le new entry anche DSM Kei Ninomiya , già presente nel calendario femminile, ideato dallo stilista nipponico Kei Ninomiya in collaborazione con Dover Street Market . Non mancano però numerosi assenti, tra cui Givenchy , Berluti , Isabel Marant e Maison Kitsuné . Non sono presenti nel calendario ufficiale tanti brand emergenti tra cui Meryll Rogge , label dell’omonima stilista anche direttrice creativa di Marni . Confermarti gli storici Saint Laurent , Louis Vuitton e Dior . Presenti anche Dries Van Noten , Sacai , Issey Miyake , Comme des Garçons Homme Plus , Rick Owens e Ami Paris . Subito dopo la capitale francese ospiterà le sfilate couture primavera/estate 2027 (25-28 gennaio). Tra i nomi a spiccare è indubbiamente Atelier Versace , in programma martedì 26 alle 20:30, subito dopo il défilé di Giorgio Armani Privé . La sfilata segnerà l’atteso esordio di Pieter Mulier , direttore creativo dallo scorso luglio. L’ultima sfilata di Atelier Versace, la linea di alta moda di Versace, risale al luglio 2016, l’ultima collezione risale invece alla primavera/estate 2023. Fino ad ora la linea couture si è focalizzata su capi custom made per celebrità e special client. Presenti come sempre le maison storiche d’Oltralpe Chanel , Hermès , Dior , Schiaparelli e Jean Paul Gaultier . Immancabili le proposte più avant-garde di Viktor&Rolf , Maison Margiela e Ashi Studio .",
+      "author": "Redazione",
+      "category": "Fashion",
+      "source": "pambianconews.com",
+      "date": "2026-12-21T11:23:27+00:00",
+      "url": "https://www.pambianconews.com/2026/12/21/svelati-i-calendari-per-le-fashion-week-uomo-e-couture-di-parigi-503951/",
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/Foto-di-Rocio-Perera-su-Unsplash.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 2424,
+      "image_height": 1130,
+      "image_format": "jpeg",
+      "editorial_summary": "La Fédération de la Haute Couture et de la Mode ha appena diffuso i calendari delle prime fashion week dell’anno, con la settimana ready‑to‑wear maschile prevista dal 19 al 24 gennaio e circa quaranta passerelle in programma. Tra i protagonisti spicca la prima collezione di Hermès firmata dalla nuova direttrice creativa Grace Wales Bonner, che ha sostituito Véronique Nichanian. Il ritorno di Jacquemus, Walter Van Beirendonck, Craig Green, White Mountaineering e SuperKid aggiunge ulteriore richiamo, mentre la kermesse si aprirà con la sfilata di Sonia Carrasco, ex Alexander McQueen e Celine, ora fondatrice della sua maison.\n\nIl calendario prevede anche l’ingresso di DSM Kei Ninomiya, già presente nella programmazione femminile, frutto della collaborazione tra lo stilista giapponese Kei Ninomiya e Dover Street Market. Alcuni marchi di spicco, come Givenchy, Berluti, Isabel Marant e Maison Kitsuné, sono assenti, così come numerosi brand emergenti, tra cui Meryll Rogge, direttrice creativa di Marni. Restano confermati i classici Saint Laurent, Louis Vuitton e Dior, insieme a Dries Van Noten, Sacai, Issey Miyake, Comme des Garçons Homme Plus, Rick Owens e Ami Paris.\n\n**La settimana couture primavera‑estate 2027 si svolgerà dal 25 al 28 gennaio, con Atelier Versace in evidenza il 26 alle 20:30, subito dopo il défilé di Giorgio Armani Privé.** L’evento segnerà l’atteso esordio di Pieter Mulier, direttore creativo da luglio, dopo l’ultima sfilata di Atelier Versace del luglio 2016 e l’ultima collezione couture della maison risalente alla primavera‑estate 2023.\n\nLe maison storiche d’Oltralpe – Chanel, Hermès, Dior, Schiaparelli e Jean Paul Gaultier – saranno presenti, così come le proposte più avant‑garde di Viktor & Rolf, Maison Margiela e Ashi Studio. La concentrazione di nomi consolidati e di nuove entry rende queste settimane un punto di riferimento per le tendenze maschili e couture del prossimo anno, influenzando sia il mercato del lusso che le scelte dei consumatori giovani e attenti al design.",
+      "editorial_level": "standard",
+      "editorial_word_count": 312,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-19-v1"
+    },
     {
       "id": "https://www.exibart.com/musei/il-guggenheim-guarda-ad-abu-dhabi-ma-a-new-york-il-museo-paga-il-prezzo-dellespansione/",
       "title": "Il Guggenheim guarda ad Abu Dhabi, ma a New York il museo paga il prezzo dell’espansione",
@@ -474,8 +518,8 @@
       "editorial_word_count": 392,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-20T21:36:12.227124+00:00",
-      "image_retry_after": "2026-12-21T09:36:12.227124+00:00",
+      "image_attempted_at": "2026-12-21T13:52:19.181870+00:00",
+      "image_retry_after": "2026-12-22T01:52:19.181870+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
