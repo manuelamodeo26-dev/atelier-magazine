@@ -20,13 +20,23 @@ class GhostIntegrationTests(unittest.TestCase):
         self.assertIn("db.auth.getUser()", script)
         self.assertIn("db.functions.invoke('atelier-ghost'", script)
         self.assertIn("Authorization:'Bearer '+token", script)
-        self.assertIn("button.disabled=true", script)
+        self.assertIn("if(!user||!db||busy", script)
+        self.assertIn("disabled=busy||remaining>0", script)
+        self.assertIn("user.app_metadata?.role", script)
+        self.assertIn("navigator.clipboard.writeText", script)
         self.assertIn("data-admin-only", (ROOT / "ghost.html").read_text(encoding="utf-8"))
 
     def test_edge_function_enforces_member_and_admin_scopes(self):
         source = (ROOT / "supabase/functions/atelier-ghost/index.ts").read_text(encoding="utf-8")
         self.assertIn('user?.app_metadata?.role === "admin"', source)
-        self.assertIn('["review_content"]', source)
+        for task in ("review_content", "editorial_review", "creative_feedback", "summarize_content"):
+            self.assertIn(f'"{task}"', source)
+            self.assertIn(f'value="{task}"', (ROOT / "ghost.html").read_text(encoding="utf-8"))
+        self.assertIn('const memberTasks = ["review_content", "editorial_review", "creative_feedback", "summarize_content"]', source)
+        self.assertIn(': memberTasks;', source)
+        self.assertIn('answer = parseAnalysis(candidate, task)', source)
+        self.assertIn('if (!answer && geminiKey)', source)
+        self.assertIn('typeof a.requires_human_review !== "boolean"', source)
         self.assertIn('"review_report", "site_diagnostic"', source)
         self.assertIn("consume_ghost_quota", source)
         self.assertIn("SUPABASE_SERVICE_ROLE_KEY", source)
@@ -40,7 +50,7 @@ class GhostIntegrationTests(unittest.TestCase):
         self.assertIn("concurrency_limit", source)
         self.assertIn("if (!groqKey && !geminiKey)", source)
         self.assertIn("GROQ_API_KEY oppure GEMINI_API_KEY", source)
-        self.assertIn("new TextEncoder().encode(rawBody).byteLength > 20000", source)
+        self.assertIn("new TextEncoder().encode(rawBody).byteLength > 64000", source)
 
     def test_dedicated_settings_page_has_persisted_controls(self):
         html = (ROOT / "settings.html").read_text(encoding="utf-8")
