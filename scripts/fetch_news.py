@@ -270,11 +270,22 @@ def select_editorial_candidates(candidates, limit, published=()):
     picked_beats, picked_sources = Counter(), Counter()
     selected = []
     bias = {"fashion_business": 2, "design_architecture": 1, "culture": 0, "other": -1}
+    targets = {"Fashion": 0.40, "Design": 0.25, "Business": 0.15,
+               "Art & Culture": 0.10, "Architecture": 0.10}
+    category_coverage = Counter(a.get("category") or classify_article(a) for a in recent)
+    picked_categories = Counter()
+
+    def category_adjustment(article):
+        category = article.get("category") or classify_article(article)
+        total = len(recent) + len(selected)
+        deficit = targets.get(category, 0) * (total + 1) - category_coverage[category] - picked_categories[category]
+        return max(-2.0, min(2.0, deficit * 0.8))
 
     def score(article):
         beat = editorial_beat(article)
         source = article.get("source") or ""
         return (editorial_priority(article) + bias.get(beat, 0)
+                + category_adjustment(article)
                 - 0.6 * min(coverage[beat], 5)
                 - 2 * picked_beats[beat] - 0.5 * picked_sources[source],
                 editorial_priority(article), article.get("date") or "")
@@ -284,6 +295,7 @@ def select_editorial_candidates(candidates, limit, published=()):
         eligible.remove(best)
         selected.append(best)
         picked_beats[editorial_beat(best)] += 1
+        picked_categories[best.get("category") or classify_article(best)] += 1
         picked_sources[best.get("source") or ""] += 1
     return selected
 
