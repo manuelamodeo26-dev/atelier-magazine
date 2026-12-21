@@ -1,12 +1,12 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 2,
+  "editorial_queue_count": 3,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-21T13:53:56.770907+00:00",
-  "feeds_ok": 6,
-  "feeds_total": 6,
+  "updated_at": "2026-12-21T13:58:02.653861+00:00",
+  "feeds_ok": 9,
+  "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
@@ -34,6 +34,27 @@
       "ok": true,
       "articles": 17,
       "eligible_articles": 0,
+      "error": ""
+    },
+    {
+      "source": "dezeen.com",
+      "ok": true,
+      "articles": 18,
+      "eligible_articles": 0,
+      "error": ""
+    },
+    {
+      "source": "archdaily.com",
+      "ok": true,
+      "articles": 18,
+      "eligible_articles": 0,
+      "error": ""
+    },
+    {
+      "source": "fashionista.com",
+      "ok": true,
+      "articles": 9,
+      "eligible_articles": 1,
       "error": ""
     },
     {
@@ -170,9 +191,9 @@
     {
       "id": "https://www.ilsole24ore.com/art/cento-milioni-le-pmi-domande-28-gennaio-manovra-rinnova-credito-design-AJo2nMqC",
       "title": "Moda, 100 milioni per le PMI della filiera: domande dal 28 gennaio",
-      "excerpt": "Il Ministero delle Imprese e del Made in Italy ha fissato il calendario per le agevolazioni alla filiera moda. La proroga del credito d’imposta sul design è una misura distinta, contenuta nella proposta di bilancio.",
+      "excerpt": "I fondi stanziati a marzo con la legge annuale per le Pmi per sostenere gli investimenti delle piccole aziende della filiera moda. In legge di Bilancio 2027 50 milioni per il credito di ideazione estetica e design al 10%",
       "author": "di Marta Casadei",
-      "category": "Design",
+      "category": "Fashion",
       "source": "ilsole24ore.com",
       "date": "2026-12-18T16:09:25+00:00",
       "url": "https://www.ilsole24ore.com/art/cento-milioni-le-pmi-domande-28-gennaio-manovra-rinnova-credito-design-AJo2nMqC",
@@ -364,7 +385,7 @@
     {
       "id": "https://www.ilsole24ore.com/art/kliger-luxexperience-yoox-utile-2028-ora-investiamo-far-tornare-forte-brand-AJWsLdmC",
       "title": "Yoox riduce le perdite: il ritorno in utile nel 2028 resta l’obiettivo",
-      "excerpt": "Nel primo trimestre dell’esercizio 2027 Yoox ha registrato vendite nette per 128,6 milioni di euro. Michael Kliger punta al ritorno in utile nel 2028, ma il risultato operativo del trimestre resta negativo.",
+      "excerpt": "Il gruppo è nato nel 2025 dopo l’acquisizione del gruppo Ynap (ex Richemont) da parte di Mytheresa, piattaforma tedesca di lusso multimarca quotata al Nyse e dopo una ristrutturazione iniziale - che ha portato a 145 uscite in Yoox in Italia - sta studiando il rilancio della piattaforma",
       "author": "di Marta Casadei",
       "category": "Business",
       "source": "ilsole24ore.com",
