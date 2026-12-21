@@ -4,7 +4,7 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-21T14:10:19.725922+00:00",
+  "updated_at": "2026-12-21T14:13:02.757273+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
@@ -40,7 +40,7 @@
       "source": "dezeen.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 0,
       "error": ""
     },
     {
