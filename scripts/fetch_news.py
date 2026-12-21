@@ -27,6 +27,9 @@ FEEDS = [
     ("https://www.pambianconews.com/feed/", "Fashion"),
     ("https://www.ilsole24ore.com/rss/moda.xml", "Fashion"),
     ("https://www.ad-italia.it/feed/rss", "Design"),
+    ("https://www.dezeen.com/feed/", "Design"),
+    ("https://www.archdaily.com/rss", "Architecture"),
+    ("https://fashionista.com/.rss/full/", "Fashion"),
     ("https://www.exibart.com/feed/", "Art & Culture"),
     ("https://www.finestresullarte.info/finestresullarte.xml", "Art & Culture"),
 ]
