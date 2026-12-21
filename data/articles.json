@@ -4,14 +4,14 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-21T14:13:02.757273+00:00",
+  "updated_at": "2026-12-21T15:17:23.287476+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 14,
+      "articles": 17,
       "eligible_articles": 0,
       "error": ""
     },
@@ -53,7 +53,7 @@
     {
       "source": "fashionista.com",
       "ok": true,
-      "articles": 9,
+      "articles": 10,
       "eligible_articles": 1,
       "error": ""
     },
