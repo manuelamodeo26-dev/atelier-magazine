@@ -4,6 +4,8 @@ import json
 import os
 import re
 import time
+import math
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -23,16 +25,79 @@ AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
 GROQ_QUOTA_MODELS = set()
 GROQ_UNAVAILABLE_MODELS = set()
 GEMINI_DEFERRED_FOR_RUN = False
+PROVIDER_COOLDOWNS = {}
+LAST_FAILURE_KIND = ""
+MAX_PROVIDER_REQUESTS_PER_RUN = 12
+PROVIDER_REQUESTS = 0
+
+
+def provider_budget_available():
+    return PROVIDER_REQUESTS < MAX_PROVIDER_REQUESTS_PER_RUN
+
+
+def claim_provider_request():
+    global PROVIDER_REQUESTS, LAST_FAILURE_KIND
+    if not provider_budget_available():
+        LAST_FAILURE_KIND = "run_budget"
+        return False
+    PROVIDER_REQUESTS += 1
+    return True
+
+
+def retry_after_seconds(headers, default):
+    """Respect both Retry-After formats; never retry before the server allows."""
+    raw = headers.get("Retry-After") if headers else None
+    if not raw:
+        return default
+    try:
+        seconds = float(raw)
+    except (TypeError, ValueError):
+        try:
+            seconds = parsedate_to_datetime(raw).timestamp() - time.time()
+        except (TypeError, ValueError, OverflowError):
+            return default
+    return max(1, math.ceil(seconds)) if math.isfinite(seconds) else default
+
+
+def defer_provider(provider, model, reason, seconds):
+    key = provider + ":" + model
+    PROVIDER_COOLDOWNS[key] = {"reason": reason, "until": int(time.time()) + max(1, seconds)}
+
+
+def active_provider_cooldowns():
+    return {key: value for key, value in PROVIDER_COOLDOWNS.items()
+            if value["until"] > time.time()}
+
+
+def restore_provider_cooldowns(saved):
+    """Only restore recognized, non-expired model cooldowns from the private queue."""
+    if not isinstance(saved, dict):
+        return
+    allowed = {"groq:" + model for model in {MODEL, "openai/gpt-oss-20b"}}
+    allowed.add("gemini:" + GEMINI_MODEL)
+    for key, value in saved.items():
+        if (key in allowed and isinstance(value, dict)
+                and value.get("reason") in {"daily_quota", "rate_limit", "temporary", "configuration"}
+                and type(value.get("until")) is int
+                and time.time() < value["until"] <= time.time() + 172800):
+            PROVIDER_COOLDOWNS[key] = value
+            provider, model = key.split(":", 1)
+            if provider == "groq":
+                (GROQ_QUOTA_MODELS if value["reason"] == "daily_quota" else GROQ_UNAVAILABLE_MODELS).add(model)
+            # Gemini is checked dynamically below.
 
 
 def reset_provider_state():
-    global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN, GEMINI_DEFERRED_FOR_RUN
+    global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN, GEMINI_DEFERRED_FOR_RUN, LAST_FAILURE_KIND, PROVIDER_REQUESTS
     QUOTA_EXHAUSTED_FOR_RUN = False
     AI_PROVIDER_UNAVAILABLE_FOR_RUN = False
     AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = False
     GROQ_QUOTA_MODELS.clear()
     GROQ_UNAVAILABLE_MODELS.clear()
     GEMINI_DEFERRED_FOR_RUN = False
+    PROVIDER_COOLDOWNS.clear()
+    LAST_FAILURE_KIND = ""
+    PROVIDER_REQUESTS = 0
 
 
 class ArticleTextParser(HTMLParser):
@@ -259,13 +324,19 @@ def valid_italian_headline(headline, original):
 
 def generate_editorial_summary(article, source_text, *, quality_check=None):
     """Return (summary, level) or empty values when evidence/API is insufficient."""
-    global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN, GEMINI_DEFERRED_FOR_RUN
+    global QUOTA_EXHAUSTED_FOR_RUN, AI_PROVIDER_UNAVAILABLE_FOR_RUN, AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN, GEMINI_DEFERRED_FOR_RUN, LAST_FAILURE_KIND
+    LAST_FAILURE_KIND = "provider_unavailable"
+    if not provider_budget_available():
+        LAST_FAILURE_KIND = "run_budget"
+        return "", ""
     if (not API_KEY and not GEMINI_API_KEY) or QUOTA_EXHAUSTED_FOR_RUN or AI_PROVIDER_UNAVAILABLE_FOR_RUN:
         return "", ""
     title = str(article.get("source_title") or article.get("title") or "").strip()
     combined = editorial_evidence(article, source_text)
     if len(source_text.strip()) < MIN_SOURCE_CHARS or len(combined) < 1200:
+        LAST_FAILURE_KIND = "source_insufficient"
         return "", ""
+    LAST_FAILURE_KIND = "invalid_output"
 
     prompt = (
         "Sei il redattore di THE ATELIER VERSE, rivista italiana di moda, design e cultura. "
@@ -378,6 +449,12 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
         return summary, level
 
     quota_exhausted_during_attempts = bool(GROQ_QUOTA_MODELS)
+    gemini_key = "gemini:" + GEMINI_MODEL
+    gemini_cooldown = active_provider_cooldowns().get(gemini_key, {})
+    if gemini_cooldown:
+        GEMINI_DEFERRED_FOR_RUN = True
+        if gemini_cooldown["reason"] == "configuration":
+            AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = True
     if API_KEY:
         payload = {
             "model": MODEL,
@@ -409,6 +486,8 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                 method="POST",
             )
             for attempt in range(2):
+                if not claim_provider_request():
+                    return "", ""
                 try:
                     with urlopen(request, timeout=45) as response:
                         result = json.loads(response.read().decode("utf-8"))
@@ -426,6 +505,7 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                             print("Sintesi generata con modello alternativo {}.".format(model))
                         return summary, level
                     if last_failure == "fonte_insufficiente":
+                        LAST_FAILURE_KIND = "source_insufficient"
                         return "", ""
                     break
                 except HTTPError as exc:
@@ -443,30 +523,38 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                         if quota_exhausted:
                             quota_exhausted_during_attempts = True
                             GROQ_QUOTA_MODELS.add(model)
+                            defer_provider("groq", model, "daily_quota", retry_after_seconds(exc.headers, 86400))
                             print("Groq {}: quota esaurita; passo al fallback.".format(model))
                             break
-                        if attempt == 0:
-                            retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                            try:
-                                delay = min(20, max(3, int(retry_after))) if retry_after else 8
-                            except (TypeError, ValueError):
-                                delay = 8
+                        delay = retry_after_seconds(exc.headers, 8)
+                        if attempt == 0 and delay <= 20:
                             print("Groq {}: HTTP 429; nuovo tentativo tra {}s.".format(model, delay))
                             time.sleep(delay)
                             continue
+                        GROQ_UNAVAILABLE_MODELS.add(model)
+                        defer_provider("groq", model, "rate_limit", delay)
                     if exc.code in (400, 404):
                         GROQ_UNAVAILABLE_MODELS.add(model)
+                        defer_provider("groq", model, "configuration", 21600)
                     elif exc.code in (401, 403):
                         GROQ_UNAVAILABLE_MODELS.update(models)
+                        for disabled_model in models:
+                            defer_provider("groq", disabled_model, "configuration", 21600)
+                    elif exc.code == 408 or exc.code >= 500:
+                        GROQ_UNAVAILABLE_MODELS.add(model)
+                        defer_provider("groq", model, "temporary", retry_after_seconds(exc.headers, 900))
                     print("Groq non disponibile (HTTP {}).".format(exc.code))
                     break
                 except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as exc:
                     print("Groq non disponibile: {}.".format(type(exc).__name__))
+                    if isinstance(exc, (URLError, TimeoutError, OSError)):
+                        GROQ_UNAVAILABLE_MODELS.add(model)
+                        defer_provider("groq", model, "temporary", 900)
                     break
 
     # Gemini is an independent provider: it is tried after Groq quota exhaustion
     # and also when Groq is absent or temporarily unavailable.
-    gemini_quota_exhausted = False
+    gemini_quota_exhausted = gemini_cooldown.get("reason") == "daily_quota"
     if GEMINI_API_KEY and not GEMINI_DEFERRED_FOR_RUN:
         gemini_payload = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -490,6 +578,8 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
         if GEMINI_MODEL.startswith("gemini-3"):
             gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingLevel": "low"}
         for attempt in range(2):
+            if not claim_provider_request():
+                return "", ""
             gemini_payload["contents"][0]["parts"][0]["text"] = corrected_prompt()
             gemini_request = Request(
                 GEMINI_ENDPOINT.format(GEMINI_MODEL),
@@ -515,6 +605,7 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                         print("Sintesi generata con Gemini ({}).".format(GEMINI_MODEL))
                         return summary, level
                     if last_failure == "fonte_insufficiente":
+                        LAST_FAILURE_KIND = "source_insufficient"
                         return "", ""
                 finish_reason = (candidates[0].get("finishReason") or "") if candidates else ""
                 if finish_reason == "MAX_TOKENS":
@@ -531,7 +622,18 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                     detail = str(error_data.get("error", {}).get("message") or "").strip()
                 except (ValueError, AttributeError, TypeError):
                     pass
-                gemini_quota_exhausted = exc.code == 429
+                # HTTP 429 alone does not distinguish daily quota from a short
+                # per-minute throttle. Persist the actual provider signal.
+                gemini_quota_exhausted = exc.code == 429 and any(
+                    word in detail.lower() for word in ("per day", "daily", "perday", "requestsperday")
+                )
+                if exc.code == 429:
+                    delay = retry_after_seconds(exc.headers, 86400 if gemini_quota_exhausted else 900)
+                    if not gemini_quota_exhausted and attempt == 0 and delay <= 20:
+                        time.sleep(delay)
+                        continue
+                    defer_provider("gemini", GEMINI_MODEL,
+                                   "daily_quota" if gemini_quota_exhausted else "rate_limit", delay)
                 if exc.code == 400 and attempt == 0:
                     # An explicitly configured model might not support all
                     # optional JSON-schema/thinking controls. Keep JSON mode.
@@ -540,21 +642,20 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                     print("Gemini HTTP 400: nuovo tentativo con configurazione JSON di base.")
                     continue
                 if exc.code in (500, 502, 503, 504) and attempt == 0:
-                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                    try:
-                        delay = min(30, max(5, int(retry_after))) if retry_after else 10
-                    except (TypeError, ValueError):
-                        delay = 10
-                    print("Gemini HTTP {}: nuovo tentativo tra {}s.".format(exc.code, delay))
-                    time.sleep(delay)
-                    continue
+                    delay = retry_after_seconds(exc.headers, 10)
+                    if delay <= 30:
+                        print("Gemini HTTP {}: nuovo tentativo tra {}s.".format(exc.code, delay))
+                        time.sleep(delay)
+                        continue
                 if exc.code in (400, 401, 403, 404, 408, 429) or exc.code >= 500:
                     GEMINI_DEFERRED_FOR_RUN = True
                 if exc.code in (401, 403, 404):
                     AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN = True
-                print("Gemini non disponibile (HTTP {}){}.".format(
-                    exc.code, (" — " + detail[:180]) if detail else ""
-                ))
+                if exc.code in (400, 401, 403, 404):
+                    defer_provider("gemini", GEMINI_MODEL, "configuration", 21600)
+                elif exc.code == 408 or exc.code >= 500:
+                    defer_provider("gemini", GEMINI_MODEL, "temporary", retry_after_seconds(exc.headers, 900))
+                print("Gemini non disponibile (HTTP {}).".format(exc.code))
                 break
             except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as exc:
                 if attempt == 0:
@@ -563,18 +664,26 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                     continue
                 print("Gemini non disponibile: {}.".format(type(exc).__name__))
                 GEMINI_DEFERRED_FOR_RUN = True
+                defer_provider("gemini", GEMINI_MODEL, "temporary", 900)
 
     # Groq quota exhaustion alone must not start a 24-hour cooldown when
     # Gemini is configured but only encountered a transient error.
     groq_models = set([MODEL, "openai/gpt-oss-20b"]) if API_KEY else set()
     groq_exhausted = not groq_models or groq_models <= (GROQ_QUOTA_MODELS | GROQ_UNAVAILABLE_MODELS)
-    if (gemini_quota_exhausted and groq_exhausted) or (
-        quota_exhausted_during_attempts and groq_exhausted
+    groq_daily_or_configuration = all(
+        model in GROQ_QUOTA_MODELS or
+        PROVIDER_COOLDOWNS.get("groq:" + model, {}).get("reason") == "configuration"
+        for model in groq_models
+    )
+    if (gemini_quota_exhausted and groq_daily_or_configuration) or (
+        quota_exhausted_during_attempts and groq_daily_or_configuration
         and (not GEMINI_API_KEY or AI_PROVIDER_PERMANENTLY_UNAVAILABLE_FOR_RUN)
     ):
         QUOTA_EXHAUSTED_FOR_RUN = True
+        LAST_FAILURE_KIND = "quota"
         print("Quote AI esaurite: sospendo gli altri tentativi per questa esecuzione.")
     elif groq_exhausted and (not GEMINI_API_KEY or GEMINI_DEFERRED_FOR_RUN):
         AI_PROVIDER_UNAVAILABLE_FOR_RUN = True
+        LAST_FAILURE_KIND = "provider_unavailable"
     print("Sintesi AI non disponibile: Groq e Gemini non hanno prodotto un risultato valido.")
     return "", ""

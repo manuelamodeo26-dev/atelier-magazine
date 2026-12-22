@@ -1,17 +1,7 @@
 name: Update ATELIER news
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/news.yml"
-      - "scripts/fetch_news.py"
-      - "scripts/editorial_categories.py"
-      - "scripts/editorial_summary.py"
-      - "scripts/test_fetch_news.py"
-      - "scripts/test_editorial_queue.py"
-      - "scripts/validate_archive.py"
-      - "scripts/generate_sitemap.py"
+  # Code changes are checked by CI; they must not consume editorial AI quotas.
   schedule:
     - cron: "13 */6 * * *"
   workflow_dispatch:
@@ -21,11 +11,11 @@ permissions:
 
 concurrency:
   group: atelier-news
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update-archive:
-    if: ${{ !contains(github.event.head_commit.message, '[archive-reset]') }}
+    if: ${{ github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[archive-reset]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

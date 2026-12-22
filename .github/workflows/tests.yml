@@ -69,6 +69,8 @@ jobs:
           done
       - name: Run editorial and security tests
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Test Ghost API fallback and quotas (mocked)
+        run: node scripts/test_ghost_api.mjs
       - name: Validate editorial archive
         run: python scripts/validate_archive.py
       - name: Validate generated sitemap

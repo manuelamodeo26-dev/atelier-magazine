@@ -193,6 +193,53 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertEqual(editorial_summary._word_count(summary), 320)
         sleep.assert_called_once_with(7)
 
+    def test_long_retry_after_skips_model_and_persists_cooldown(self):
+        error = HTTPError("https://api.groq.com", 429, "Too Many Requests",
+                          {"Retry-After": "240"}, None)
+        with patch.object(editorial_summary, "API_KEY", "test"), \
+                patch.object(editorial_summary, "MODEL", "openai/gpt-oss-120b"), \
+                patch.object(editorial_summary, "urlopen", side_effect=[error, self._response(), self._response()]) as mocked, \
+                patch.object(editorial_summary.time, "sleep") as sleep:
+            self.assertTrue(editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)[0])
+            saved = editorial_summary.active_provider_cooldowns()
+            self.assertEqual(saved["groq:openai/gpt-oss-120b"]["reason"], "rate_limit")
+            editorial_summary.reset_provider_state()
+            editorial_summary.restore_provider_cooldowns(saved)
+            self.assertTrue(editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)[0])
+            self.assertEqual(mocked.call_count, 3)
+            payload = json.loads(mocked.call_args.args[0].data)
+            self.assertEqual(payload["model"], "openai/gpt-oss-20b")
+            sleep.assert_not_called()
+
+    def test_groq_network_failure_is_not_repeated_for_next_article(self):
+        with patch.object(editorial_summary, "API_KEY", "test"), \
+                patch.object(editorial_summary, "MODEL", "openai/gpt-oss-120b"), \
+                patch.object(editorial_summary, "urlopen", side_effect=[TimeoutError(), self._response(), self._response()]) as mocked:
+            for _ in range(2):
+                self.assertTrue(editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)[0])
+            self.assertEqual(mocked.call_count, 3)
+
+    def test_gemini_short_429_is_not_daily_exhaustion(self):
+        error = HTTPError("https://generativelanguage.googleapis.com", 429, "Too Many Requests",
+                          {"Retry-After": "90"}, io.BytesIO(b'{"error":{"message":"per minute"}}'))
+        with patch.object(editorial_summary, "API_KEY", ""), \
+                patch.object(editorial_summary, "GEMINI_API_KEY", "test"), \
+                patch.object(editorial_summary, "urlopen", side_effect=error) as mocked:
+            self.assertEqual(editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110), ("", ""))
+            self.assertFalse(editorial_summary.QUOTA_EXHAUSTED_FOR_RUN)
+            self.assertTrue(editorial_summary.AI_PROVIDER_UNAVAILABLE_FOR_RUN)
+            self.assertEqual(mocked.call_count, 1)
+
+    def test_run_budget_prevents_extra_provider_requests(self):
+        with patch.object(editorial_summary, "API_KEY", "test"), \
+                patch.object(editorial_summary, "GEMINI_API_KEY", "test"), \
+                patch.object(editorial_summary, "MAX_PROVIDER_REQUESTS_PER_RUN", 1), \
+                patch.object(editorial_summary, "urlopen", side_effect=TimeoutError()) as mocked:
+            self.assertEqual(editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110), ("", ""))
+            self.assertEqual(editorial_summary.LAST_FAILURE_KIND, "run_budget")
+            self.assertEqual(mocked.call_count, 1)
+            self.assertFalse(editorial_summary.provider_budget_available())
+
     def test_falls_back_to_smaller_model_on_quota_exhaustion(self):
         error_body = json.dumps({
             "error": {"message": "Rate limit reached for requests per day", "type": "requests"}

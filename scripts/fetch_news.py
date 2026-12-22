@@ -519,6 +519,12 @@ def editorial_global_retry_after(attempted_at):
         hours = EDITORIAL_PROVIDER_RETRY_HOURS
     else:
         return ""
+    # Do not impose a full-day wait on a provider that can recover sooner.
+    cooldowns = editorial_summary.active_provider_cooldowns()
+    if cooldowns:
+        return datetime.fromtimestamp(
+            min(item["until"] for item in cooldowns.values()), timezone.utc
+        ).isoformat()
     return (attempted_at + timedelta(hours=hours)).isoformat()
 
 
@@ -1088,6 +1094,9 @@ def load_previous(payload=None):
 def main():
     editorial_summary.reset_provider_state()
     prior_payload = read_payload(OUT, missing_ok=True)
+    previous_queue = read_payload(QUEUE, missing_ok=True)
+    if previous_queue.get("archive_reset_at") == prior_payload.get("archive_reset_at"):
+        editorial_summary.restore_provider_cooldowns(previous_queue.get("provider_cooldowns"))
     previous_snapshot = json.dumps(prior_payload.get("articles", []), ensure_ascii=False, sort_keys=True)
     previously_published = {
         canonical_url(item.get("url")) for item in prior_payload.get("articles", [])
@@ -1274,6 +1283,9 @@ def main():
         )
         print("Sintesi AI in coda: {} (massimo {} per esecuzione).".format(len(candidates), MAX_SUMMARIES_PER_RUN))
         for article in candidates:
+            if not editorial_summary.provider_budget_available():
+                print("Budget richieste AI per esecuzione raggiunto: conservo i candidati rimanenti.")
+                break
             fetched_text = fetch_article_text(article.get("url", ""))
             source_text, source_kind = editorial_source_material(article, fetched_text)
             if source_kind == "publisher_feed_description":
@@ -1310,26 +1322,40 @@ def main():
                 article["editorial_quality_version"] = "2026-12-21-v2"
                 article.pop("editorial_retry_after", None)
                 article.pop("editorial_attempted_at", None)
+                article.pop("editorial_failure_count", None)
+                article.pop("editorial_failure_reason", None)
                 print("Sintesi editoriale generata: {}".format(article.get("title", "")[:90]))
             else:
+                if editorial_summary.LAST_FAILURE_KIND == "run_budget":
+                    print("Budget richieste AI raggiunto durante il tentativo: conservo il candidato per la prossima esecuzione.")
+                    break
                 attempted_at = datetime.now(timezone.utc)
                 article["editorial_attempted_at"] = attempted_at.isoformat()
+                source_insufficient = (len(source_text.strip()) < editorial_summary.MIN_SOURCE_CHARS
+                                       or editorial_summary.LAST_FAILURE_KIND == "source_insufficient")
                 article["editorial_status"] = (
-                    "source_unavailable" if len(source_text.strip()) < editorial_summary.MIN_SOURCE_CHARS
+                    "source_unavailable" if source_insufficient
                     else "generation_deferred"
                 )
                 global_retry_after = editorial_global_retry_after(attempted_at)
                 if editorial_summary.QUOTA_EXHAUSTED_FOR_RUN:
                     article["editorial_retry_after"] = global_retry_after
                     prior_payload["editorial_api_retry_after"] = global_retry_after
-                    print("Quota AI esaurita: sospendo la coda editoriale per 24 ore.")
+                    print("Quota AI esaurita: sospendo la coda fino a {}.".format(global_retry_after))
                     break
-                article["editorial_retry_after"] = (attempted_at + timedelta(hours=EDITORIAL_PROVIDER_RETRY_HOURS)).isoformat()
                 if editorial_summary.AI_PROVIDER_UNAVAILABLE_FOR_RUN:
+                    article["editorial_retry_after"] = global_retry_after
                     prior_payload["editorial_api_retry_after"] = global_retry_after
-                    print("Provider AI non disponibile: sospendo la coda editoriale per 6 ore.")
+                    print("Provider AI non disponibile: sospendo la coda fino a {}.".format(global_retry_after))
                     break
-                print("Sintesi editoriale rinviata per 6 ore: {}".format(article.get("title", "")[:90]))
+                # Repeatedly invalid or insufficient sources should not crowd out fresh stories.
+                prior_count = article.get("editorial_failure_count", 0)
+                failures = min(4, (prior_count if type(prior_count) is int and prior_count >= 0 else 0) + 1)
+                article["editorial_failure_count"] = failures
+                article["editorial_failure_reason"] = "source_insufficient" if source_insufficient else "invalid_output"
+                hours = min(48, (12 if source_insufficient else EDITORIAL_PROVIDER_RETRY_HOURS) * 2 ** (failures - 1))
+                article["editorial_retry_after"] = (attempted_at + timedelta(hours=hours)).isoformat()
+                print("Sintesi editoriale rinviata per {} ore: {}".format(hours, article.get("title", "")[:90]))
     elif has_ai_provider and not editorial_api_ready:
         print("Quota AI in pausa fino a {}: evito richieste inutili.".format(editorial_api_retry_after))
     else:
@@ -1337,6 +1363,8 @@ def main():
             if not article.get("editorial_summary"):
                 article["editorial_status"] = "generation_deferred"
         print("Nessun provider AI configurato: nessun estratto viene promosso ad articolo editoriale.")
+    print("Richieste AI effettuate: {}/{}.".format(
+        editorial_summary.PROVIDER_REQUESTS, editorial_summary.MAX_PROVIDER_REQUESTS_PER_RUN))
 
     # Final classification uses the enriched metadata and any validated editorial
     # opening, including when a duplicate receives a better publisher description.
@@ -1350,6 +1378,9 @@ def main():
             article["category"] = "Fashion"
     articles, queued = partition_archive(articles, previously_published)
     queue_payload = {"archive_reset_at": archive_reset_at, "articles": queued}
+    cooldowns = editorial_summary.active_provider_cooldowns()
+    if cooldowns:
+        queue_payload["provider_cooldowns"] = cooldowns
     if read_payload(QUEUE, missing_ok=True) != queue_payload:
         write_payload(QUEUE, queue_payload)
     current_snapshot = json.dumps(articles, ensure_ascii=False, sort_keys=True)

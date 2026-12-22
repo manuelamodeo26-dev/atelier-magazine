@@ -10,7 +10,36 @@ const corsHeaders = {
   "Cache-Control": "no-store",
 };
 const json = (status: number, body: Record<string, unknown>) =>
-  new Response(JSON.stringify(body), { status, headers: corsHeaders });
+  new Response(JSON.stringify(body), { status, headers: {
+    ...corsHeaders,
+    ...(typeof body.retry_after_seconds === "number" && body.retry_after_seconds > 0
+      ? { "Retry-After": String(Math.ceil(body.retry_after_seconds)) } : {}),
+  } });
+
+// Best-effort cooldown shared by requests in the same Edge worker. The
+// database remains the authority for user quotas and concurrent requests.
+const providerCooldowns = new Map<string, number>();
+function retrySeconds(response: Response, fallback: number): number {
+  const raw = response.headers.get("Retry-After");
+  if (!raw) return fallback;
+  const numeric = Number(raw);
+  const value = Number.isFinite(numeric) ? numeric : (Date.parse(raw) - Date.now()) / 1000;
+  return Number.isFinite(value) ? Math.max(1, Math.ceil(value)) : fallback;
+}
+function coolingDown(key: string) {
+  const until = providerCooldowns.get(key) || 0;
+  if (until <= Date.now()) { providerCooldowns.delete(key); return false; }
+  return true;
+}
+function deferProvider(key: string, response?: Response) {
+  if (!response || response.status === 408 || response.status >= 500) {
+    providerCooldowns.set(key, Date.now() + 1000 * (response ? retrySeconds(response, 60) : 60));
+  } else if (response.status === 429) {
+    providerCooldowns.set(key, Date.now() + 1000 * retrySeconds(response, 300));
+  } else if ([400, 401, 403, 404].includes(response.status)) {
+    providerCooldowns.set(key, Date.now() + 300000);
+  }
+}
 
 const taskGuidance: Record<string, string> = {
   review_content: "Valuta qualità, punti di forza, criticità e miglioramenti concreti del contenuto.",
@@ -66,10 +95,25 @@ Deno.serve(async (req: Request) => {
     setup_required: true,
   });
   let rawBody = "";
-  try { rawBody = await req.text(); } catch { return json(400, { error: "Corpo della richiesta non leggibile." }); }
-  if (new TextEncoder().encode(rawBody).byteLength > 64000) {
-    return json(413, { error: "Richiesta troppo grande." });
-  }
+  // Enforce the body cap while streaming, not after buffering an arbitrary body.
+  if (Number(req.headers.get("Content-Length") || 0) > 64000) return json(413, { error: "Richiesta troppo grande." });
+  try {
+    const reader = req.body?.getReader();
+    const decoder = new TextDecoder();
+    let bytes = 0;
+    if (reader) {
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          bytes += value.byteLength;
+          if (bytes > 64000) { await reader.cancel(); return json(413, { error: "Richiesta troppo grande." }); }
+          rawBody += decoder.decode(value, { stream: true });
+        }
+        rawBody += decoder.decode();
+      } finally { reader.releaseLock(); }
+    }
+  } catch { return json(400, { error: "Corpo della richiesta non leggibile." }); }
   let parsed: unknown;
   try { parsed = JSON.parse(rawBody); } catch { return json(400, { error: "JSON non valido." }); }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
@@ -89,24 +133,15 @@ Deno.serve(async (req: Request) => {
     return json(400, { error: "Contenuto mancante o oltre il limite consentito." });
   }
 
-  const quotaResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_ghost_quota`, {
-    method: "POST",
-    signal: AbortSignal.timeout(10000),
-    headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ p_user_id: user.id, p_is_admin: isAdmin }),
-  });
-  if (!quotaResponse.ok) return json(503, { error: "Controllo dei limiti temporaneamente non disponibile. Riprova più tardi." });
-  const quota = await quotaResponse.json();
-  if (quota?.allowed !== true) {
-    const reason = quota?.reason;
-    const message = reason === "user_daily"
-      ? "Hai raggiunto il limite giornaliero di Ghost. Riprova domani."
-      : reason === "global_hourly"
-        ? "Ghost sta gestendo molte richieste. Riprova tra poco."
-        : reason === "user_burst"
-          ? "Hai inviato troppe richieste in pochi minuti. Attendi prima di riprovare."
-          : "Accesso non autorizzato.";
-    return json(reason === "authentication_required" ? 401 : 429, { error: message, retry_after_seconds: quota?.retry_after_seconds || null });
+  const groqModel = Deno.env.get("GROQ_MODEL") || "openai/gpt-oss-120b";
+  const models = [...new Set([groqModel, "openai/gpt-oss-20b"])];
+  const providerKeys = [
+    ...(groqKey ? models.map(model => "groq:" + model) : []),
+    ...(geminiKey ? ["gemini:" + geminiModel] : []),
+  ];
+  if (providerKeys.every(coolingDown)) {
+    const wait = Math.max(1, Math.ceil((Math.min(...providerKeys.map(key => providerCooldowns.get(key)!)) - Date.now()) / 1000));
+    return json(503, { error: "I provider AI sono temporaneamente occupati. Riprova più tardi.", retry_after_seconds: wait });
   }
 
   const requestId = crypto.randomUUID();
@@ -128,6 +163,28 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
+  // Reserve concurrency before charging the user's quota: rejected slots
+  // must not consume requests. The finally below covers all later returns.
+  const quotaResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_ghost_quota`, {
+    method: "POST",
+    signal: AbortSignal.timeout(10000),
+    headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_user_id: user.id, p_is_admin: isAdmin }),
+  });
+  if (!quotaResponse.ok) return json(503, { error: "Controllo dei limiti temporaneamente non disponibile. Riprova più tardi." });
+  const quota = await quotaResponse.json();
+  if (quota?.allowed !== true) {
+    const reason = quota?.reason;
+    const message = reason === "user_daily"
+      ? "Hai raggiunto il limite giornaliero di Ghost. Riprova domani."
+      : reason === "global_hourly"
+        ? "Ghost sta gestendo molte richieste. Riprova tra poco."
+        : reason === "user_burst"
+          ? "Hai inviato troppe richieste in pochi minuti. Attendi prima di riprovare."
+          : "Accesso non autorizzato.";
+    return json(reason === "authentication_required" ? 401 : 429, { error: message, retry_after_seconds: quota?.retry_after_seconds || null });
+  }
+
   const system = [
     "Sei ATELIER Ghost, assistente editoriale e creativo per moda, design e cultura contemporanea. Rispondi con precisione e proposte specifiche, senza formule generiche.",
     taskGuidance[task],
@@ -140,14 +197,19 @@ Deno.serve(async (req: Request) => {
   ].join(" ");
 
   let answer: Analysis | null = null;
-  if (groqKey) {
+  // Bound attempts to stay below the Edge request timeout, even after fallback.
+  // Prioritize the independent Gemini provider after the primary Groq model.
+  async function tryGroq(model: string, timeout: number) {
+    if (!groqKey || coolingDown("groq:" + model)) return;
     try {
       const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { Authorization: `Bearer ${groqKey}`, "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(35000),
+        signal: AbortSignal.timeout(timeout),
         body: JSON.stringify({
-          model: Deno.env.get("GROQ_MODEL") || "openai/gpt-oss-120b",
+          model,
+          max_completion_tokens: 2600,
+          ...(model.startsWith("openai/gpt-oss-") ? { reasoning_effort: "low" } : {}),
           temperature: 0.2,
           response_format: { type: "json_object" },
           messages: [
@@ -162,28 +224,35 @@ Deno.serve(async (req: Request) => {
         answer = parseAnalysis(candidate, task);
         if (!answer) console.warn("Groq returned invalid analysis; trying fallback.");
       } else {
+        deferProvider("groq:" + model, groqResponse);
         console.warn("Groq request failed; trying fallback:", groqResponse.status);
       }
     } catch (error) {
+      deferProvider("groq:" + model);
       console.warn("Groq request failed; trying fallback.");
     }
   }
+  await tryGroq(models[0], 25000);
 
-  if (!answer && geminiKey) {
+  if (!answer && geminiKey && !coolingDown("gemini:" + geminiModel)) {
     try {
       const geminiResponse = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
-          signal: AbortSignal.timeout(65000),
+          signal: AbortSignal.timeout(40000),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
             contents: [{
               role: "user",
               parts: [{ text: JSON.stringify({ task, context, content }) }],
             }],
-            generationConfig: { responseMimeType: "application/json" },
+            generationConfig: {
+              responseMimeType: "application/json",
+              maxOutputTokens: 3072,
+              ...(geminiModel.startsWith("gemini-3") ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+            },
           }),
         },
       );
@@ -192,14 +261,22 @@ Deno.serve(async (req: Request) => {
         const parts = result?.candidates?.[0]?.content?.parts || [];
         answer = parseAnalysis(parts.filter((part: { thought?: boolean }) => !part.thought).map((part: { text?: string }) => part.text || "").join("\n"), task);
       } else {
+        deferProvider("gemini:" + geminiModel, geminiResponse);
         console.warn("Gemini request failed:", geminiResponse.status);
       }
     } catch (error) {
+      deferProvider("gemini:" + geminiModel);
       console.warn("Gemini request failed.");
     }
   }
 
-  if (!answer) return json(502, { error: "Il servizio AI non ha completato l'analisi. Riprova più tardi." });
+  if (!answer && models.length > 1) await tryGroq(models[1], 15000);
+  if (!answer) {
+    const waits = providerKeys.map(key => providerCooldowns.get(key) || 0);
+    const wait = waits.every(until => until > Date.now())
+      ? Math.max(1, Math.ceil((Math.min(...waits) - Date.now()) / 1000)) : 30;
+    return json(503, { error: "Il servizio AI non ha completato l'analisi. Riprova più tardi.", retry_after_seconds: wait });
+  }
   return json(200, { assistant: "ATELIER Ghost", analysis: answer });
   } finally {
     try {
