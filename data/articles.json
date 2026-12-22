@@ -1,38 +1,38 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 3,
+  "editorial_queue_count": 4,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-22T00:35:27.980393+00:00",
+  "updated_at": "2026-12-22T13:59:29.363191+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 18,
-      "eligible_articles": 0,
+      "articles": 12,
+      "eligible_articles": 1,
       "error": ""
     },
     {
       "source": "pambianconews.com",
       "ok": true,
-      "articles": 7,
+      "articles": 15,
       "eligible_articles": 4,
       "error": ""
     },
     {
       "source": "ilsole24ore.com",
       "ok": true,
-      "articles": 4,
+      "articles": 5,
       "eligible_articles": 2,
       "error": ""
     },
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 17,
+      "articles": 18,
       "eligible_articles": 0,
       "error": ""
     },
@@ -40,20 +40,20 @@
       "source": "dezeen.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 0,
+      "eligible_articles": 1,
       "error": ""
     },
     {
       "source": "archdaily.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 2,
+      "eligible_articles": 0,
       "error": ""
     },
     {
       "source": "fashionista.com",
       "ok": true,
-      "articles": 10,
+      "articles": 13,
       "eligible_articles": 1,
       "error": ""
     },
@@ -75,9 +75,31 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 23
+    "verified_count": 24
   },
   "articles": [
+    {
+      "id": "https://www.vogue.it/article/trucco-natale-tendenze-rossetto-blush",
+      "title": "Trucco Natale, le ispirazioni da passerelle e celebrities per vestire lo spirito festivo a cene ed eventi importanti",
+      "excerpt": "Un’estetica che punta all’impatto immediato e ad un finish naturale. Scopriamo le ispirazioni, tra grandi classici e microtendenze, per le feste",
+      "author": "Irene Coltrinari",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-22T12:00:34+00:00",
+      "url": "https://www.vogue.it/article/trucco-natale-tendenze-rossetto-blush",
+      "image": "https://compass-media.vogue.it/photos/6b2a630544e90d26b780bd66/16:9/w_1280,c_limit/GettyImages-2308461962.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp",
+      "editorial_summary": "La stagione delle feste è arrivata e, tra cene, aperitivi e saluti, il trucco diventa un jolly per vestire lo spirito festivo senza complicare l’outfit. Secondo le ultime tendenze, il look di Natale si basa su slanci creativi e su una pelle naturalmente arrossata, con luminosità calibrata e finish soft‑matt. I brillantini, se presenti, si limitano agli occhi, dove dominano liner grafici e riflessi metallici. Le sfumature di ombretto bianco, verde menta e viola, già previste, riemergono in chiave contemporanea, mentre le labbra puntano a nuance rosso saturo per un punto focale deciso. Il blush, diffuso e calore, valorizza la struttura del viso come davanti a un caminetto, creando un equilibrio tra rigore formale e creatività.\n\nIl maxi eyeliner, ispirato alla sfilata Chanel Métiers D'Art 2027, ritorna con un dettaglio iconico del Bel Paese, mentre Florence Pugh, per la premiere di Dune Three, mostra un eyeliner strutturato con glitter in gel, ideale per il trucco di Capodanno. L’oro, protagonista dopo l’argento, si manifesta nella manicure dorata, nella matita occhi champagne e nell’ombretto dorato sugli occhi, conferendo un impatto culturale e opulento. Il brand ukraino Litkovska propone un ombretto rosso granata su tutta la palpebra, un tocco editoriale e natalizio che illumina soprattutto gli occhi chiari, verdi e azzurri.\n\n**Il rossetto rosso festivo è la scelta più sicura, ma Mariah Carey preferisce il corallo, secondo il suo make‑up artist Christopher Buckle, perché non ama il rosso.** Il blush rosa cipria, ispirato alle fredde giornate invernali, crea un effetto “bacio sotto il vischio” con un glam leggero e abbondante, mentre il make‑up artist di Mariah Carey consiglia di aggiungere lucentezza agli occhi, evitando di applicarla oltre le pieghe per non creare troppa luce vicino alle ossa sopracciliari.\n\nLe ciglia innevate, viste sulle passerelle di Givenchy 1999 e Alexander McQueen 2006, tornano nelle collezioni più recenti, come quella di Marco Rambaldi 2025. L’ombretto verde, preferito da molte icone, è la tendenza trucco occhi del 2026, mentre il trucco di Natale punta all’impatto immediato e a un finish naturale, offrendo un’estetica festiva che unisce classici e microtendenze per le occasioni più importanti.",
+      "editorial_level": "standard",
+      "editorial_word_count": 351,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.exibart.com/mostre/da-schiaparelli-alle-passerelle-di-oggi-dali-e-il-suo-dialogo-visionario-con-la-moda/",
       "title": "Da Schiaparelli alle passerelle di oggi: Dalí e il suo dialogo visionario con la moda",
@@ -583,8 +605,8 @@
       "editorial_word_count": 392,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-21T13:52:19.181870+00:00",
-      "image_retry_after": "2026-12-22T01:52:19.181870+00:00",
+      "image_attempted_at": "2026-12-22T13:59:02.009819+00:00",
+      "image_retry_after": "2026-12-23T01:59:02.009819+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -604,8 +626,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-22T00:34:40.574438+00:00",
-      "image_retry_after": "2026-12-22T12:34:40.574438+00:00",
+      "image_attempted_at": "2026-12-22T13:59:02.009819+00:00",
+      "image_retry_after": "2026-12-23T01:59:02.009819+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
