@@ -4,14 +4,14 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-22T13:59:29.363191+00:00",
+  "updated_at": "2026-12-22T23:05:50.225822+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 12,
+      "articles": 16,
       "eligible_articles": 1,
       "error": ""
     },
@@ -25,7 +25,7 @@
     {
       "source": "ilsole24ore.com",
       "ok": true,
-      "articles": 5,
+      "articles": 6,
       "eligible_articles": 2,
       "error": ""
     },
@@ -53,7 +53,7 @@
     {
       "source": "fashionista.com",
       "ok": true,
-      "articles": 13,
+      "articles": 17,
       "eligible_articles": 1,
       "error": ""
     },
@@ -61,23 +61,45 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 1,
+      "eligible_articles": 2,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 0,
+      "eligible_articles": 1,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 24
+    "verified_count": 26
   },
   "articles": [
+    {
+      "id": "https://www.finestresullarte.info/mostre/dall-arte-italiana-degli-anni-sessanta-all-astrazione-internazionale-mostre-guggenheim-nel-2027",
+      "title": "Dall’arte italiana degli anni Sessanta all’astrazione internazionale: le mostre della Guggenheim nel 2027",
+      "excerpt": "La Collezione Peggy Guggenheim presenta il programma espositivo 2027 con due mostre dedicate alle trasformazioni dell’arte del secondo Novecento: oltre cento opere raccontano le ricerche italiane degli anni Sessanta, mentre un secondo percorso ripercorre cinquant’anni di astrazione tra Europa e Stati Uniti, con capolavori provenienti anche da New York.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-22T18:55:42+00:00",
+      "url": "https://www.finestresullarte.info/mostre/dall-arte-italiana-degli-anni-sessanta-all-astrazione-internazionale-mostre-guggenheim-nel-2027",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/silvia-rosi-disintegrata-di-profilo-cover.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1200,
+      "image_height": 616,
+      "image_format": "jpeg",
+      "editorial_summary": "La Collezione Peggy Guggenheim di Venezia ha annunciato la programmazione per il 2027, incentrata sulle trasformazioni dell'arte del secondo Novecento mediante due rassegne tematiche. Il percorso primaverile esaminerà le indagini condotte in Italia attorno a scultura e pittura negli anni Sessanta, raccogliendo oltre cento creazioni da collezioni pubbliche, contesti privati e dalla Fondazione Solomon R. Guggenheim. La stagione autunnale allargherà lo sguardo a cinque decenni di astrazione transatlantica, presentando capolavori provenienti dalla sede newyorkese, alcuni dei quali esposti per la prima volta nella città lagunare.\n\nLa prima mostra, intitolata Fissare e guardare. Arte italiana negli anni sessanta, aprirà il 24 aprile 2027 sotto la curatela di Ambra D'Antone. Il titolo cita un testo redatto da Gastone Novelli nel 1957, evocando il ruolo dell'artista quale artefice e testimone del proprio tempo. Insieme a Novelli, l'esposizione raduna autori come Carla Accardi, Franco Angeli, Enrico Castellani, Bice Lazzari, Piero Manzoni, Achille Perilli, Giulio Paolini, Ketty La Rocca, Carol Rama e Mario Schifano, evidenziando sperimentazioni formali diffuse tra gallerie private, pubblicazioni culturali e libri d'artista.\n\nIl percorso storico dialogherà direttamente con un contributo contemporaneo affidato all'artista italo-togolese Silvia Rosi, presente con ritratti fotografici che ripercorrono la vicenda migratoria familiare rielaborando la fotografia in studio dell'Africa occidentale. **La seconda rassegna, intitolata La pittura come necessità, analizzerà l'astrazione tra il 1940 e il 1990 attraverso dipinti e carte della Fondazione Guggenheim.** Curata da Gražina Subelytė, l'esposizione accoglierà anche opere della Collezione Hannelore B. e Rudolph B. Schulhof, esaminando il modo in cui la pittura postbellica rispose a mutamenti culturali, politici e psicologici.\n\nL'itinerario autunnale si svilupperà attorno a ricerche individuali e scambi internazionali sulle due sponde oceaniche, dai pionieri Hans Hofmann e Adolph Gottlieb fino alle linee dinamiche di Hans Hartung. Saranno analizzati i campi cromatici di Helen Frankenthaler e Mark Rothko, la gestualità di Willem de Kooning, Sam Francis e Joan Mitchell, le riflessioni percettive di Ellsworth Kelly, Bridget Riley e Robert Ryman, nonché la geometria di Agnes Martin. Accanto all'astrazione rigorosa, la selezione documenterà tracce figurative residue, delineando una disciplina plurale rimasta aperta a soluzioni espressive differenti.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 343,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.vogue.it/article/trucco-natale-tendenze-rossetto-blush",
       "title": "Trucco Natale, le ispirazioni da passerelle e celebrities per vestire lo spirito festivo a cene ed eventi importanti",
@@ -98,6 +120,31 @@
       "editorial_level": "standard",
       "editorial_word_count": 351,
       "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.dezeen.com/2026/12/22/kapsimalis-architects-santo-1911/",
+      "title": "Una vecchia fabbrica di pomodori diventa cantina e centro culturale a Santorini",
+      "excerpt": "Architecture studio Kapsimalis Architects has converted an abandoned 20th-century tomato-processing factory into Santo 1911, a wine-tasting space, ageing cellar and cultural hub on the Greek island of Santorini . The former 680-square-metre stone-walled factory comprises three interconnected volumes within a small refurbished industrial complex in the fishing village of Vlichada on the island's southern coastline. The converted tomato factory is on the coastline of Santorini island Drawings and exterior photographs Santo 1911 plan Santo 1911 plan Santo 1911 plan Santo 1911 plan Kapsimalis Architects aimed to convert the abandoned and decaying industrial building into a modern winery while preserving its original form, including a large industrial chimney. Its original stone walls were preserved and restored The structures of the three volumes have each been preserved and refurbished, and linked by small courtyards, outdoor pathways and ramps. \"Our approach was to preserve and enhance the building’s original exterior and interior forms while keeping their visual contrast intact,\" said Kapsimalis Architects co-founder Marianna Kapsimali. \"In general, the external volumes feature a more austere geometry, while parts of the interior spaces display more sculptural shapes,\" she told Dezeen. Throughout Santo 1911, original stone walls have been restored to honour the factory's former design, with any gaps in them filled with volcanic and grey stones quarried from Santorini's Mount Profitis Ilias. To strengthen them, they were reinforced with a 12- to 15-centimetre layer of gunite, which is a sprayable cement-and-sand mixture. This provided the strength needed to support new structural elements, such as a rooftop terrace with seating and greenery, while preserving its chimney. Other additions include a dark-grey concrete staircase and ramp, built to bridge the ground floor and the terrace on top of the main building. The winery comprises three volumes and features its original chimney Inside, the facilities are divided across the three individual volumes that made up the factory. The primary space, named Building A, holds a multipurpose room with a reception, several wi",
+      "author": "Simon Volt",
+      "category": "Architecture",
+      "source": "dezeen.com",
+      "date": "2026-12-22T11:30:00+00:00",
+      "url": "https://www.dezeen.com/2026/12/22/kapsimalis-architects-santo-1911/",
+      "image": "https://static-2026.dezeen.com/uploads/2026/12/kapsimalis-factory-conversion-winery_dezeen_2364_sq.jpg",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "Kapsimalis Architects converts old tomato-processing factory into winery",
+      "editorial_status": "ready",
+      "image_width": 1704,
+      "image_height": 1704,
+      "image_format": "webp",
+      "editorial_title": "Una vecchia fabbrica di pomodori diventa cantina e centro culturale a Santorini",
+      "editorial_summary": "Kapsimalis Architects ha trasformato una fabbrica di lavorazione dei pomodori del XX secolo, abbandonata da anni, in Santo 1911, un complesso vinicolo e culturale situato a Vlichada, villaggio di pescatori sulla costa meridionale di Santorini. Lo spazio di 680 m² comprende una sala di degustazione, una cantina di invecchiamento e aree per eventi, collegati da cortili e percorsi esterni. Il progetto ridona vita a un edificio industriale, contribuendo al recupero del patrimonio architettonico dell’isola e stimola l’interesse per il turismo enogastronomico locale.\n\nIl complesso conserva le pareti in pietra originale, restaurate con pietre vulcaniche e grigie estratte dal Monte Profitis Ilias. Per rinforzarle è stata applicata una guaina di gunite spessa 12‑15 cm, che ha consentito l’inserimento di nuovi elementi strutturali, tra cui una terrazza sul tetto con sedute e vegetazione. Un nuovo scala in cemento grigio scuro e una rampa collegano il piano terra alla terrazza, mentre il camino industriale è stato mantenuto intatto come elemento distintivo.\n\n**Kapsimalis ha rinforzato le pareti con una guaina di gunite per sostenere la nuova terrazza panoramica.** La terrazza, realizzata con piante autoctone, offre una vista sul mare e funge da luogo di incontro per degustazioni serali, integrando design contemporaneo e tradizione locale. Il progetto prevede inoltre percorsi pedonali che collegano i tre volumi originari, creando spazi fluidi tra interno ed esterno, e utilizza illuminazione a LED per valorizzare le texture della pietra al crepuscolo. Questa combinazione sostiene l’identità architettonica dell’isola.\n\nIl risultato è un hub culturale che ospita mostre, workshop e eventi musicali, ampliando l’offerta culturale di Santorini oltre il turismo balneare. La presenza della cantina, con capacità di invecchiamento su botti di legno locale, supporta produttori greci emergenti, favorendo la diffusione di vini autoctoni. Secondo la co‑fondatrice Marianna Kapsimali, il contrasto tra geometrie austere esterne e forme scultoree interne rafforza la percezione di continuità storica, contribuendo a una rigenerazione sostenibile del territorio.",
+      "editorial_level": "standard",
+      "editorial_word_count": 313,
+      "editorial_source_kind": "publisher_feed_description",
       "editorial_quality_version": "2026-12-21-v2"
     },
     {
