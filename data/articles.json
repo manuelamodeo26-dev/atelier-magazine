@@ -1,17 +1,17 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 4,
+  "editorial_queue_count": 3,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-21T15:17:23.287476+00:00",
+  "updated_at": "2026-12-22T00:35:27.980393+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 17,
+      "articles": 18,
       "eligible_articles": 0,
       "error": ""
     },
@@ -61,23 +61,45 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 0,
+      "eligible_articles": 1,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
-      "articles": 17,
-      "eligible_articles": 2,
+      "articles": 18,
+      "eligible_articles": 0,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 21
+    "verified_count": 23
   },
   "articles": [
+    {
+      "id": "https://www.exibart.com/mostre/da-schiaparelli-alle-passerelle-di-oggi-dali-e-il-suo-dialogo-visionario-con-la-moda/",
+      "title": "Da Schiaparelli alle passerelle di oggi: Dalí e il suo dialogo visionario con la moda",
+      "excerpt": "Nel 1957 Salvador Dalí immaginava un paio di scarpe dalla silhouette ispirata al muso di un rinoceronte, con tacchi a forma di fisarmonica capaci di produrre musica a ogni passo. Una delle dodici previsioni sul futuro pubblicate dall’artista sulla rivista americana Nugget diventa oggi il punto di partenza per una riflessione sul rapporto tra arte e moda. A dedicarle il secondo numero di Dalí News è la Fondazione Gala-Salvador Dalí , che il 23 novembre ha presentato il nuovo volume al Dalí Theatre-Museum di Figueres, in Spagna. Salvador Dalí, Musical Rhinoceros Shoes, in Nugget, vol. I, no. 9, New York, 30_04_1957 La pubblicazione, intitolata Musical Rhinoceros Shoes , prosegue il progetto editoriale avviato nel 2025, in occasione dell’ottantesimo anniversario della prima rivista fondata dallo stesso Dalí a New York, di cui uscirono due numeri nel 1945 e nel 1947. La nuova serie, pubblicata con cadenza annuale, riprende dodici previsioni formulate dall’artista nel 1957 e le utilizza come strumenti per interrogare il presente attraverso prospettive disciplinari differenti. Dalì News 1945 original Se il primo numero aveva affrontato il rapporto tra scienza e psicologia a partire dalla previsione della «macchina dei sogni», questa seconda uscita si concentra sulla moda. Salvador Dalí e le collaborazioni con le grandi maison «Per tutta la vita mi sono preoccupato delle scarpe… fino a farne una specie di divinità», scriveva Dalí nel 1942, in The Secret Life . -Shoe by Chicks on Speed (Alex Murray-Leslie) & Max Kibardin (electronics by Alex Posada, findings by Mark Monzo & Alex Murray-Leslie), kindly supported by Craft Australia and hangar.org, 2012, photograph by Gilmar Ribeiro L’abbigliamento e gli accessori occupavano un posto tutt’altro che marginale nell’universo creativo di Dalí: la moda rappresentava per l’artista, così come per Gala, uno spazio di sperimentazione attraverso cui dare forma alla propria identità e proiettare all’esterno un immaginario riconoscibile. Una dimensione che il volume ricostruisce anche attraverso testi e dichiarazioni dello stesso Dalí, accompagnati da fotografie d’archivio della Fondazione, dedicati ai suoi rapporti con alcune delle ",
+      "author": "redazione",
+      "category": "Fashion",
+      "source": "exibart.com",
+      "date": "2026-12-21T21:12:33+00:00",
+      "url": "https://www.exibart.com/mostre/da-schiaparelli-alle-passerelle-di-oggi-dali-e-il-suo-dialogo-visionario-con-la-moda/",
+      "image": "https://www.exibart.com/repository/media/2026/12/image-2-783x1024.jpeg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 783,
+      "image_height": 1024,
+      "image_format": "jpeg",
+      "editorial_summary": "La Fondazione Gala-Salvador Dalí ha presentato il ventitré novembre, presso il Dalí Theatre-Museum di Figueres, in Spagna, il secondo numero della testata annuale Dalí News. Questo nuovo volume, intitolato Musical Rhinoceros Shoes, prende spunto da una delle dodici previsioni formulate dal maestro catalano nel 1957 per la rivista americana Nugget, nella quale immaginava calzature musicali sagomate come rinoceronti. L'iniziativa celebra il progetto editoriale originale fondato a New York, che conobbe due uscite nel 1945 e nel 1947, analizzando ora la moda contemporanea.\n\nLa serie rilegge il pensiero daliniano tramite contributi multidisciplinari, concentrandosi sul ruolo cardine che abiti e calzature rivestivano per l'artista e per Gala. Come scrisse l'autore nel 1942 nella sua autobiografia The Secret Life, le scarpe rappresentavano per lui una costante devozione. Il volume valorizza fotografie d'archivio e testimonianze dirette sui legami storici intessuti con maison emblematiche quali Schiaparelli, Chanel, Dior e Rabanne. A ciò si aggiunge l'analisi della curatrice Rosalind McKever, del Victoria and Albert Museum di Londra, sull'iconico Skeleton Dress del 1938.\n\n**La pubblicazione riunisce dieci voci della cultura internazionale per confrontarsi direttamente con l'eredità artistica surrealista.** Intervengono figure di spicco come Daniel Roseberry, direttore creativo di Schiaparelli, la stilista cinese Guo Pei e la designer catalana Miriam Ponsa, attiva dal 2000. I creativi esaminano temi centrali quali l'artigianato, la sostenibilità e la spiritualità. Il progetto coinvolge inoltre il collettivo femminista Chicks on Speed, fondato nel 1997 a Monaco di Baviera, il fotografo colombiano Ruven Afanador, il regista catalano Albert Serra e lo scrittore spagnolo Agustín Fernández Mallo.\n\nI contributi teorici del ricercatore Krzysztof Fijalkowski e della giornalista Noelia Collado completano l'opera insieme alla sezione Dalí, Fashion Chronicler, che raccoglie documenti storici dell'artista dedicati all'universo dell'abbigliamento. La pubblicazione decifra la costruzione dell'identità visiva pubblica concepita da Dalí prima della diffusione dei social network. Disponibile in catalano, spagnolo e inglese, anche in versione digitale sul portale della Fondazione, il volume si ricollega ufficialmente all'esposizione Dalí e la moda, ospitata nelle sale di Palazzo Reale a Milano in collaborazione con l'istituzione catalana.",
+      "editorial_level": "standard",
+      "editorial_word_count": 334,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.pambianconews.com/2026/12/21/aeffe-annullati-12-licenziamenti-illegittimi-prorogato-il-termine-per-il-piano-di-risanamento-503885/",
       "title": "Aeffe, annullati 12 licenziamenti “illegittimi”. Prorogato il termine per il piano di risanamento",
@@ -143,6 +165,28 @@
       "editorial_word_count": 313,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.exibart.com/personaggi/orlan-riceve-il-titolo-di-commandeur-des-arts-et-des-lettres-dal-ministero-della-cultura-francese/",
+      "title": "ORLAN riceve il titolo di Commandeur des Arts et des Lettres dal Ministero della Cultura francese",
+      "excerpt": "Al Ministero della Cultura francese, Catherine Pégard ha consegnato a ORLAN le insegne di Commandeur de l’Ordre des Arts et des Lettres. Un riconoscimento che celebra oltre sessant’anni di ricerca sul corpo, sull’identità e sulla libertà di reinventare la propria immagine. Ci sono riconoscimenti che arrivano a coronamento di una carriera e altri che, quasi inevitabilmente, finiscono per assumere il valore di una conferma storica. Quello conferito il 10 dicembre 2026, a ORLAN appartiene probabilmente a questa seconda categoria. Nella sede del Ministère de la Culture di Parigi , l’artista francese ha ricevuto dalle mani della Ministra della Cultura Catherine Pégard le insegne di Commandeur de l’Ordre des Arts et des Lettres, uno dei più importanti riconoscimenti attribuiti dalla Francia a personalità che abbiano segnato in maniera significativa il campo delle arti e della cultura. ORLAN Per chi conosce la ricerca di ORLAN, tuttavia, l’immagine possiede qualcosa di singolare. Un’istituzione riconosce ufficialmente un’artista che per tutta la vita ha interrogato le istituzioni, le categorie, i canoni e persino le forme attraverso le quali una società decide chi siamo e come dobbiamo apparire. È forse proprio questo paradosso a rendere la notizia particolarmente significativa. ORLAN, nata a Saint-Étienne nel 1947, ha costruito fin dagli anni Sessanta una delle ricerche più radicali dell’arte contemporanea internazionale. Performance, fotografia, scultura, video, chirurgia, biotecnologie, realtà aumentata, robotica e intelligenza artificiale sono entrati nel suo lavoro senza mai diventare un fine. ORLAN non è un’artista della tecnologia, così come non è semplicemente un’artista del corpo. La materia sulla quale lavora da oltre mezzo secolo è piuttosto l’identità. E il corpo ne costituisce il terreno più immediato e insieme più problematico. ORLAN, Strip-tease occasionnel à l’aide des draps du trousseau (1974 – 1975; 18 fotografie in bianco e nero scattate nel 1974 e riassemblate nel 1975, 44 x 60 cm) Per secoli il volto è stato considerato la garanzia visibile dell’identità. Un volto ci permette di riconoscere qualcuno, di associargli un nome, una storia, una responsa",
+      "author": "Giuseppe Simone Modeo",
+      "category": "Art & Culture",
+      "source": "exibart.com",
+      "date": "2026-12-19T18:15:20+00:00",
+      "url": "https://www.exibart.com/personaggi/orlan-riceve-il-titolo-di-commandeur-des-arts-et-des-lettres-dal-ministero-della-cultura-francese/",
+      "image": "https://www.exibart.com/repository/media/2026/12/orlan-le-baiser.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1200,
+      "image_height": 675,
+      "image_format": "jpeg",
+      "editorial_summary": "A Parigi, nella sede del Ministère de la Culture, la ministra Catherine Pégard ha consegnato ufficialmente a ORLAN le prestigiose insegne di Commandeur de l’Ordre des Arts et des Lettres il 10 dicembre 2026. L’onorificenza celebra oltre sessant’anni di ricerca radicale condotta dall’artista francese, nata a Saint-Étienne nel 1947. Questo riconoscimento istituzionale premia una figura che fin dagli anni Sessanta ha interrogato le convenzioni sociali e i canoni estetici condivisi, impiegando linguaggi molteplici come performance, fotografia, scultura, video, chirurgia estetica, biotecnologie, robotica avanzata e intelligenza artificiale per ripensare la nozione stessa di identità.\n\nLa produzione artistica di ORLAN concepisce il corpo come materia espressiva e spazio politico per negoziare le aspettative sociali, criticando l’esistenza di modelli immutabili. Attraverso il ciclo delle celebri Self-Hybridations, l’autrice ha fatto incontrare il proprio volto con riferimenti visivi appartenenti a civiltà e periodi storici differenti. Con l’Art Charnel, pratica distinta dalla Body Art tradizionale, ORLAN ha trasformato la sala operatoria in teatro. Grazie all'anestesia, la performer ha continuato a parlare, leggere e dirigere l’azione mentre il bisturi interveniva, allontanando la sofferenza dal fine dell'opera e contestando i canoni correnti.\n\nNell’autobiografia intitolata Strip-Tease. Tout sur ma vie, tout sur mon art, l’artista descrive il proprio percorso come una sequenza frammentata in cui il disordine personale stabilisce un ordine inedito. **L'autrice identifica nel 1964, anno dell'opera ORLAN accouche d’elle-m’aime, la propria vera nascita da cui ha iniziato a crearsi e reinventarsi costantemente.** Persino la scelta del nome ORLAN, scritto interamente in lettere maiuscole, trasforma l'identità ereditata in un gesto attivo e autonomo, preferendo l'espressione plurale «noi siamo» alla definizione rigida e monolitica dell'io all'interno della società.\n\nLa ricerca dell'artista ha affrontato la distanza tra presenza fisica e rappresentazione ben prima dell’avvento dei sistemi biometrici, dei filtri digitali e dei social network. Le sperimentazioni recenti comprendono opere generative e l’ORLANoïde, dispositivo robotico che riproduce le sembianze e la voce della fondatrice per verificare fino a che punto un individuo coincida con la propria immagine visiva. Dai primi MesuRAGEs a Le Baiser de l’artiste, il lavoro dell'artista si fonda su un continuo spostamento dalle definizioni imposte, ribadendo la libertà di non considerare definitiva la forma esteriore attribuita dallo sguardo esterno.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 361,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
     },
     {
       "id": "https://www.exibart.com/mostre/larte-di-fabio-mauri-ci-costringe-a-fare-i-conti-con-la-storia-la-mostra-al-maxxi-laquila/",
@@ -560,8 +604,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-21T05:39:35.047016+00:00",
-      "image_retry_after": "2026-12-21T17:39:35.047016+00:00",
+      "image_attempted_at": "2026-12-22T00:34:40.574438+00:00",
+      "image_retry_after": "2026-12-22T12:34:40.574438+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""

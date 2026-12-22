@@ -38,8 +38,8 @@
       "image_width": 1404,
       "image_height": 808,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-21T14:12:58.012358+00:00",
-      "editorial_retry_after": "2026-12-21T20:12:58.012358+00:00"
+      "editorial_attempted_at": "2026-12-22T00:34:55.045479+00:00",
+      "editorial_retry_after": "2026-12-22T06:34:55.045479+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190606/stefano-boeri-architetti-unveils-project-to-convert-a-1980s-brussels-office-building-into-housing",
@@ -59,27 +59,8 @@
       "image_width": 2000,
       "image_height": 2667,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-21T14:13:02.702597+00:00",
-      "editorial_retry_after": "2026-12-21T20:13:02.702597+00:00"
-    },
-    {
-      "id": "https://www.exibart.com/personaggi/orlan-riceve-il-titolo-di-commandeur-des-arts-et-des-lettres-dal-ministero-della-cultura-francese/",
-      "title": "ORLAN riceve il titolo di Commandeur des Arts et des Lettres dal Ministero della Cultura francese",
-      "excerpt": "Al Ministero della Cultura francese, Catherine Pégard ha consegnato a ORLAN le insegne di Commandeur de l’Ordre des Arts et des Lettres. Un riconoscimento che celebra oltre sessant’anni di ricerca sul corpo, sull’identità e sulla libertà di reinventare la propria immagine. Ci sono riconoscimenti che arrivano a coronamento di una carriera e altri che, quasi inevitabilmente, finiscono per assumere il valore di una conferma storica. Quello conferito il 10 dicembre 2026, a ORLAN appartiene probabilmente a questa seconda categoria. Nella sede del Ministère de la Culture di Parigi , l’artista francese ha ricevuto dalle mani della Ministra della Cultura Catherine Pégard le insegne di Commandeur de l’Ordre des Arts et des Lettres, uno dei più importanti riconoscimenti attribuiti dalla Francia a personalità che abbiano segnato in maniera significativa il campo delle arti e della cultura. ORLAN Per chi conosce la ricerca di ORLAN, tuttavia, l’immagine possiede qualcosa di singolare. Un’istituzione riconosce ufficialmente un’artista che per tutta la vita ha interrogato le istituzioni, le categorie, i canoni e persino le forme attraverso le quali una società decide chi siamo e come dobbiamo apparire. È forse proprio questo paradosso a rendere la notizia particolarmente significativa. ORLAN, nata a Saint-Étienne nel 1947, ha costruito fin dagli anni Sessanta una delle ricerche più radicali dell’arte contemporanea internazionale. Performance, fotografia, scultura, video, chirurgia, biotecnologie, realtà aumentata, robotica e intelligenza artificiale sono entrati nel suo lavoro senza mai diventare un fine. ORLAN non è un’artista della tecnologia, così come non è semplicemente un’artista del corpo. La materia sulla quale lavora da oltre mezzo secolo è piuttosto l’identità. E il corpo ne costituisce il terreno più immediato e insieme più problematico. ORLAN, Strip-tease occasionnel à l’aide des draps du trousseau (1974 – 1975; 18 fotografie in bianco e nero scattate nel 1974 e riassemblate nel 1975, 44 x 60 cm) Per secoli il volto è stato considerato la garanzia visibile dell’identità. Un volto ci permette di riconoscere qualcuno, di associargli un nome, una storia, una responsa",
-      "author": "Giuseppe Simone Modeo",
-      "category": "Art & Culture",
-      "source": "exibart.com",
-      "date": "2026-12-19T18:15:20+00:00",
-      "url": "https://www.exibart.com/personaggi/orlan-riceve-il-titolo-di-commandeur-des-arts-et-des-lettres-dal-ministero-della-cultura-francese/",
-      "image": "",
-      "image_verified": false,
-      "language": "it",
-      "editorial_status": "pending",
-      "image_attempted_at": "2026-12-21T05:39:35.047016+00:00",
-      "image_retry_after": "2026-12-21T17:39:35.047016+00:00",
-      "image_width": 0,
-      "image_height": 0,
-      "image_format": ""
+      "editorial_attempted_at": "2026-12-22T00:34:55.941339+00:00",
+      "editorial_retry_after": "2026-12-22T06:34:55.941339+00:00"
     }
   ]
 }
