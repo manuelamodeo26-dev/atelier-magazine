@@ -35,7 +35,8 @@ class GhostIntegrationTests(unittest.TestCase):
         self.assertIn('const memberTasks = ["review_content", "editorial_review", "creative_feedback", "summarize_content"]', source)
         self.assertIn(': memberTasks;', source)
         self.assertIn('answer = parseAnalysis(candidate, task)', source)
-        self.assertIn('if (!answer && geminiKey)', source)
+        self.assertIn('if (!answer && geminiKey && !coolingDown("gemini:" + geminiModel))', source)
+        self.assertIn('deferProvider("gemini:" + geminiModel, geminiResponse)', source)
         self.assertIn('typeof a.requires_human_review !== "boolean"', source)
         self.assertIn('"review_report", "site_diagnostic"', source)
         self.assertIn("consume_ghost_quota", source)
@@ -50,7 +51,10 @@ class GhostIntegrationTests(unittest.TestCase):
         self.assertIn("concurrency_limit", source)
         self.assertIn("if (!groqKey && !geminiKey)", source)
         self.assertIn("GROQ_API_KEY oppure GEMINI_API_KEY", source)
-        self.assertIn("new TextEncoder().encode(rawBody).byteLength > 64000", source)
+        self.assertIn('Number(req.headers.get("Content-Length") || 0) > 64000', source)
+        self.assertIn("bytes += value.byteLength", source)
+        self.assertIn("if (bytes > 64000)", source)
+        self.assertLess(source.index("/rpc/acquire_ghost_slot"), source.index("/rpc/consume_ghost_quota"))
 
     def test_dedicated_settings_page_has_persisted_controls(self):
         html = (ROOT / "settings.html").read_text(encoding="utf-8")
