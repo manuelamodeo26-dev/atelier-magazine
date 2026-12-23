@@ -1,18 +1,18 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 6,
+  "editorial_queue_count": 5,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-23T13:48:43.574648+00:00",
+  "updated_at": "2026-12-23T22:55:47.056095+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 12,
-      "eligible_articles": 0,
+      "articles": 16,
+      "eligible_articles": 1,
       "error": ""
     },
     {
@@ -26,7 +26,7 @@
       "source": "ilsole24ore.com",
       "ok": true,
       "articles": 7,
-      "eligible_articles": 2,
+      "eligible_articles": 1,
       "error": ""
     },
     {
@@ -61,7 +61,7 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 1,
+      "eligible_articles": 0,
       "error": ""
     },
     {
@@ -75,9 +75,31 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 27
+    "verified_count": 29
   },
   "articles": [
+    {
+      "id": "https://www.vogue.it/article/eiras-brand-montagna-sci-carolina-blaquier-intervista",
+      "title": "Eiras è il brand fondato da Carolina Blaquier: «Lo sci è il linguaggio condiviso della mia famiglia»",
+      "excerpt": "La fouder del brand che nasce tra Italia e Patagonia ci ha raccontato: «Le montagne sono state la mia prima scuola: mi hanno insegnato la disciplina, la perseveranza, l’indipendenza e l’umiltà»",
+      "author": "Elisa Pervinca Bellini",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-23T16:01:31+00:00",
+      "url": "https://www.vogue.it/article/eiras-brand-montagna-sci-carolina-blaquier-intervista",
+      "image": "https://compass-media.vogue.it/photos/6b2bba96813d574356552c41/16:9/w_1280,c_limit/eiras%201.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp",
+      "editorial_summary": "Eiras nasce dall’amore di Carolina Blaquier per lo sci e la montagna, un’idea che si è concretizzata durante il debutto a Dover Street Market a New York. La fondatrice, ex atleta della squadra nazionale argentina, ha trasformato la sua eredità familiare in un brand che fonde precisione tecnica e artigianalità alpina. Il progetto nasce da una tradizione che attraversa tre generazioni, dal nonno Jorge Eiras, che ha introdotto lo sci agonistico in Patagonia, alla madre, portabandiera argentina a Calgary 1988, fino a Carolina stessa, che ha gareggiato per la nazionale argentina di sci alpino. Questa continuità di passione è il motore che alimenta ogni capo Eiras, rendendo il marchio un vero e proprio linguaggio condiviso della famiglia.\n\nIl brand si distingue per l’uso di materiali autentici e per la collaborazione con artigiani italiani. La collezione MTN.Collection include maglieria in lana patagonica lavorata a mano dalla nonna Ainka, prima artigiana della famiglia, e maschere da sci sviluppate in Italia, appena approvate da Dover Street Market. Carolina ha scelto l’Italia per la sua eccellenza tecnica e la capacità di coniugare artigianalità con design contemporaneo, elementi che si riflettono nella qualità e nell’estetica dei prodotti. Il Made in Italy, per lei, rappresenta generazioni di sapere e una cultura dell’artigianato eccezionale, che si sposa perfettamente con l’eredità olimpica della famiglia.\n\n**Eiras è un ponte tra la tradizione sportiva argentina e l’eleganza tecnica italiana, unendo la precisione dell’ingegneria ottica con la passione per la montagna.** La fondatrice ha integrato la fotografia e il cinema, discipline condivise con i suoi antenati, per arricchire la narrazione visiva del brand. Ogni capo racconta una storia di disciplina, perseveranza e indipendenza, valori che la famiglia ha trasmesso fin dall’infanzia. La collezione è stata concepita per essere un’esperienza sensoriale, dove il tessuto e la forma si fondono in un’armonia che celebra la montagna come scuola di vita.\n\nIl debutto a Dover Street Market ha conferito a Eiras una visibilità internazionale, aprendo nuove porte per la distribuzione e la collaborazione con altri marchi di lusso. Carolina ha sottolineato che l’evento è stato un traguardo personale e professionale, un riconoscimento della capacità di trasformare un’eredità familiare in un progetto creativo e sostenibile. Il successo a New York ha inoltre rafforzato la reputazione del brand come punto di riferimento per chi cerca un’alta moda ispirata alla montagna, senza rinunciare alla qualità artigianale e all’innovazione tecnica.",
+      "editorial_level": "standard",
+      "editorial_word_count": 393,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.pambianconews.com/2026/12/23/big-in-tour-cosi-le-fashion-week-si-riposizionano-503911/",
       "title": "Big in tour. Così le fashion week si riposizionano",
@@ -234,6 +256,28 @@
       "editorial_word_count": 312,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-19-v1"
+    },
+    {
+      "id": "https://www.pambianconews.com/2026/12/21/monnalisa-lancia-il-nuova-marchio-pbnj-peanut-butter-n-jelly-503854/",
+      "title": "Monnalisa lancia il nuovo marchio Pbnj – Peanut Butter ‘n Jelly",
+      "excerpt": "Monnalisa lancia Pbnj – Peanut Butter ‘n Jelly , un nuovo brand che, spiega in una nota la storica azienda aretina, “nasce da un’attenta decodifica dei bisogni reali delle nuove generazioni. I giovani genitori, millennial e Gen Z, non trovano risposta in un’offerta troppo polarizzata tra il fast fashion e il lusso tradizionale, percepito come distante dalla quotidianità. Ma anche i bambini di oggi spesso non si riconoscono in nessuno dei due estremi. È in questo spazio che Pbnj costruisce la propria identità”. A guidarlo la terza generazione della famiglia fondatrice: Ginevra e Manfredi Grigolo , figli della direttrice creativa Diletta Iacomoni che ha a sua volta preso le redini dalla madre Barbara Bertocci . Oltre che stilistica, la differenza è anche nell’impatto comunicativo. Pbnj si presenta sui social con il linguaggio di un brand internazionale che pone l’attenzione sul personaggio di Norman , l’orso imbronciato mascotte del marchio, “solo in un secondo momento arrivano i capi”. Ginevra e Manfredi Grigolo; ph. courtesy of Monnalisa Group La prima collezione, autunno/inverno 2027, è un mix di tagli, fit, cuciture e tessuti differenti. “Forme nuove e comfort totale, per capi che sono prima di tutto cool e adatti a ogni situazione”. Pbnj calibra la propria proposta su quattro pilastri: un linguaggio visivo contemporaneo, la qualità basata sul know how di Monnalisa, un posizionamento prezzo pensato per la vita quotidiana e l’universo narrativo di Norman. La label sarà distribuita attraverso una rete selezionata di multibrand sia sul mercato nazionale che internazionale. La collezione viene svelata gradualmente attraverso gli account Instagram e TikTok del marchio. “Con Pbnj abbiamo arricchito l’offerta del Gruppo Monnalisa per dare risposte concrete e di valore a tutte le esigenze del kidswear di oggi – dichiara in una nota Matteo Tugliani , CEO Monnalisa –. Ginevra e Manfredi hanno creato un brand autentico, con un linguaggio che è il loro, per coprire un segmento nuovo e complementare rispetto a quelli già perfettamente coperti oggi dal nostro portafoglio di brand: Monnalisa, Ermanno Scervino Kids , Philosophy di Lorenzo Serafini Kids e Dondup Kids “.",
+      "author": "Redazione",
+      "category": "Fashion",
+      "source": "pambianconews.com",
+      "date": "2026-12-21T10:40:50+00:00",
+      "url": "https://www.pambianconews.com/2026/12/21/monnalisa-lancia-il-nuova-marchio-pbnj-peanut-butter-n-jelly-503854/",
+      "image": "https://www.pambianconews.com/wp-content/uploads/2026/12/444.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1570,
+      "image_height": 812,
+      "image_format": "jpeg",
+      "editorial_summary": "Monnalisa ha annunciato il lancio di Pbnj – Peanut Butter ‘n Jelly, un nuovo marchio dedicato al kidswear, presentato nella collezione autunno/inverno 2027. Il brand nasce da una “attenta decodifica dei bisogni reali delle nuove generazioni”, secondo la nota ufficiale, e si propone come ponte tra fast fashion e lusso tradizionale, troppo distante per i giovani genitori millennial e Gen Z. La notizia è stata diffusa tramite i canali stampa e i profili social del gruppo, suscitando immediata curiosità nel settore della moda infantile.\n\nAlla guida di Pbnj troviamo la terza generazione della famiglia fondatrice: Ginevra e Manfredi Grigolo, figli della direttrice creativa Diletta Iacomoni, che a sua volta ha ereditato la direzione da Barbara Bertocci. Il duo ha definito quattro pilastri per il brand – linguaggio visivo contemporaneo, qualità Monnalisa, prezzo quotidiano e l’universo narrativo di Norman, l’orso imbronciato mascotte. La prima collezione combina tagli, fit, cuciture e tessuti diversi, puntando a forme nuove e comfort totale per capi cool e versatili.\n\n**Pbnj si presenta sui social con un linguaggio internazionale, mettendo al centro la mascotte Norman prima di mostrare i capi.** La strategia di comunicazione prevede il rilascio graduale dei prodotti su Instagram e TikTok, dove il personaggio guida la narrazione e crea un legame emotivo con il pubblico giovane. Questo approccio differenzia il brand da altre linee Monnalisa, che tradizionalmente privilegiano la presentazione dei prodotti prima della storia visiva.\n\nIl CEO Matteo Tugliani ha dichiarato che Pbnj arricchisce l’offerta del Gruppo Monnalisa, rispondendo a esigenze concrete del kidswear contemporaneo. La distribuzione avverrà attraverso una rete selezionata di multibrand sia in Italia che all’estero, garantendo visibilità nei punti vendita più affini al target. Con questo nuovo marchio, Monnalisa amplia il proprio portafoglio, che già comprende Ermanno Scervino Kids, Philosophy di Lorenzo Serafini Kids e Dondup Kids, consolidando la sua presenza nel mercato globale.",
+      "editorial_level": "standard",
+      "editorial_word_count": 304,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
     },
     {
       "id": "https://www.exibart.com/musei/il-guggenheim-guarda-ad-abu-dhabi-ma-a-new-york-il-museo-paga-il-prezzo-dellespansione/",
@@ -674,8 +718,8 @@
       "editorial_word_count": 392,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-23T05:59:24.740110+00:00",
-      "image_retry_after": "2026-12-23T17:59:24.740110+00:00",
+      "image_attempted_at": "2026-12-23T22:55:38.714175+00:00",
+      "image_retry_after": "2026-12-24T10:55:38.714175+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
@@ -695,8 +739,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-23T05:59:24.740110+00:00",
-      "image_retry_after": "2026-12-23T17:59:24.740110+00:00",
+      "image_attempted_at": "2026-12-23T22:55:38.714175+00:00",
+      "image_retry_after": "2026-12-24T10:55:38.714175+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
