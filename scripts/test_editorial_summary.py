@@ -51,6 +51,21 @@ class EditorialSummaryTests(unittest.TestCase):
             "source": "Fonte di prova",
         }
 
+    def test_groq_retries_only_explicitly_unsupported_reasoning_parameter(self):
+        exc = HTTPError("https://example.test", 400, "Bad request", {},
+                        io.BytesIO(b'{"error":{"message":"reasoning_effort is not supported"}}'))
+        with (
+            patch.object(editorial_summary, "API_KEY", "unit-test-key"),
+            patch.object(editorial_summary, "MODEL", "openai/gpt-oss-120b"),
+            patch.object(editorial_summary, "urlopen", side_effect=[exc, self._response()]) as request,
+        ):
+            summary, level = editorial_summary.generate_editorial_summary(
+                self._article(), "Testo della fonte " * 110)
+        self.assertTrue(summary)
+        self.assertEqual(level, "standard")
+        self.assertIn("reasoning_effort", json.loads(request.call_args_list[0].args[0].data))
+        self.assertNotIn("reasoning_effort", json.loads(request.call_args_list[1].args[0].data))
+
     def test_three_paragraph_output_is_split_after_the_central_sentence(self):
         paragraphs = [
             " ".join(["prima"] * 100) + ".",

@@ -353,6 +353,8 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
         "Ogni paragrafo deve aggiungere un elemento concreto e distinto; non ripetere nel terzo "
         "paragrafo ciò che hai già scritto nell'apertura. Evita riempitivi, giudizi promozionali, "
         "formule come 'un dialogo tra passato e presente' o 'un vero e proprio' e conclusioni prefabbricate. "
+        "Non descrivere ipotetici successi, visibilità, reputazione o ricadute commerciali senza prova esplicita nella fonte. "
+        "Evita aggettivi celebrativi, metafore generiche e frasi che ripetono un fatto già espresso. "
         "Prediligi verbi attivi, nomi precisi, frasi di lunghezza variata e lessico italiano naturale. "
         "Correggi concordanze di genere e numero, reggenze, accenti e punteggiatura. "
         "Le citazioni dirette devono essere letterali e attribuite; altrimenti usa il discorso indiretto.\n"
@@ -533,6 +535,18 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
                             continue
                         GROQ_UNAVAILABLE_MODELS.add(model)
                         defer_provider("groq", model, "rate_limit", delay)
+                    if (exc.code == 400 and attempt == 0 and "reasoning_effort" in payload
+                            and "reasoning_effort" in detail.lower()):
+                        # Retry only a specifically identified optional parameter error.
+                        # A missing model or invalid credential still enters cooldown.
+                        payload.pop("reasoning_effort", None)
+                        request = Request(API_ENDPOINT,
+                            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                            headers={"Content-Type": "application/json",
+                                     "Authorization": "Bearer " + API_KEY,
+                                     "User-Agent": USER_AGENT}, method="POST")
+                        print("Groq: retry senza il parametro opzionale non supportato.")
+                        continue
                     if exc.code in (400, 404):
                         GROQ_UNAVAILABLE_MODELS.add(model)
                         defer_provider("groq", model, "configuration", 21600)

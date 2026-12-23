@@ -123,5 +123,12 @@ def infer_category(title, excerpt, current="Fashion", *, summary=""):
 
 def classify_article(article, *, summary=""):
     """Classify a record using its actual content and original publisher fallback."""
-    return infer_category(article.get("source_title") or article.get("title"), article.get("excerpt"),
-                          source_category(article), summary=summary)
+    headline = _normalize(article.get("source_title") or article.get("title"))
+    # Building projects are architecture even when "design" is used as a verb.
+    if article.get("source") in {"archdaily.com", "dezeen.com"}:
+        project = re.search(r"\b(?:conversion|convert\w*|adaptive reuse|redevelop\w*|renovation|design\w*|transform\w*|complet\w*)\b", headline, re.I)
+        building = re.search(r"\b(?:warehouse|building|venue|campus|opera|museum|school|housing|waterfront|public space)\b", headline, re.I)
+        product = re.search(r"\b(?:furniture|chair|lighting|product|lamp)\b", headline, re.I)
+        if project and building and not product:
+            return "Architecture"
+    return infer_category(headline, article.get("excerpt"), source_category(article), summary=summary)

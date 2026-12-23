@@ -84,7 +84,9 @@ def is_relevant(article):
 _LOW_VALUE = re.compile(
     r"\b(?:come abbinare|come indossare|idee outfit|modelli di tendenza|consigli per|"
     r"shopping|idee per arredare|idee regalo|regali di natale|da regalare|in offerta|"
-    r"trucco occhi|tavola di natale|i migliori|le migliori|"
+    r"trucco (?:occhi|natale|per)|tavola di natale|i migliori|le migliori|"
+    r"idee per (?:arredare|ristrutturare)|spunti per ristrutturare|camera da letto.*idee|"
+    r"appartamento.*(?:gusto|fascino|spunti)|ispirazioni da passerelle|"
     r"matita occhi|balsamo labbra|trattamenti viso|metodo ideato da una psicologa|"
     r"migliori sportiv[ei]|atlete che|look in stile|lo chic definitivo|il look soft tailoring|"
     r"la tendenza 20\d{2} che|beauty tool|sodalizi più iconici|"
@@ -325,14 +327,15 @@ def select_editorial_candidates(candidates, limit, published=()):
     win over a weaker candidate. Existing public stories only provide a
     bounded preference, so a small source cannot starve the whole queue.
     """
-    eligible = [a for a in candidates if is_important_story(a)]
+    eligible = [a for a in candidates if is_important_story(a)
+                and not any(same_editorial_event(a, p) for p in published)]
     recent = sorted(published, key=lambda a: a.get("date") or "", reverse=True)[:12]
     coverage = Counter(editorial_beat(a) for a in recent)
     picked_beats, picked_sources = Counter(), Counter()
     selected = []
     bias = {"fashion_business": 2, "design_architecture": 1, "culture": 0, "other": -1}
-    targets = {"Fashion": 0.35, "Design": 0.25, "Business": 0.15,
-               "Art & Culture": 0.10, "Architecture": 0.15}
+    targets = {"Fashion": 0.35, "Design": 0.25, "Business": 0.10,
+               "Art & Culture": 0.20, "Architecture": 0.10}
     source_coverage = Counter(a.get("source") or "" for a in recent)
     category_coverage = Counter(a.get("category") or classify_article(a) for a in recent)
     picked_categories = Counter()
@@ -350,7 +353,8 @@ def select_editorial_candidates(candidates, limit, published=()):
                 + category_adjustment(article)
                 - 0.7 * min(coverage[beat], 6)
                 - 1.5 * picked_beats[beat] - 1.0 * picked_sources[source]
-                - 0.25 * min(source_coverage[source], 4),
+                - 0.25 * min(source_coverage[source], 4)
+                - 0.5 * min(4, article.get("editorial_failure_count", 0) if type(article.get("editorial_failure_count", 0)) is int else 0),
                 editorial_priority(article), article.get("date") or "")
 
     while eligible and len(selected) < limit:
@@ -360,6 +364,7 @@ def select_editorial_candidates(candidates, limit, published=()):
         picked_beats[editorial_beat(best)] += 1
         picked_categories[best.get("category") or classify_article(best)] += 1
         picked_sources[best.get("source") or ""] += 1
+        eligible = [a for a in eligible if not same_editorial_event(a, best)]
     return selected
 
 
@@ -434,8 +439,32 @@ def same_fashion_funding_announcement(a, b):
         return False
 
 
+def same_exhibition_program(a, b):
+    """Match annual programming announcements, not individual exhibitions."""
+    def program(article):
+        title = source_headline(article)
+        if not re.search(r"\b(?:mostre|programmazione|exhibitions?|programme|program)\b", title, re.I):
+            return None
+        if not re.search(r"\bguggenheim\b", title, re.I):
+            return None
+        context = title + " " + str(article.get("excerpt") or "")[:900]
+        if not re.search(r"\b(?:peggy|venezia|venice|arte italiana)\b", context, re.I):
+            return None
+        year = re.search(r"\b20\d{2}\b", title)
+        return ("peggy-guggenheim", year.group()) if year else None
+    key = program(a)
+    if not key or key != program(b):
+        return False
+    try:
+        dates = [datetime.fromisoformat(str(x.get("date", "")).replace("Z", "+00:00")) for x in (a, b)]
+        return all(d.tzinfo for d in dates) and abs(dates[0] - dates[1]) <= timedelta(days=14)
+    except (ValueError, TypeError):
+        return False
+
+
 def same_editorial_event(a, b):
-    return same_calendar_announcement(a, b) or same_fashion_funding_announcement(a, b)
+    return (same_calendar_announcement(a, b) or same_fashion_funding_announcement(a, b)
+            or same_exhibition_program(a, b))
 
 
 def editorial_source_material(article, fetched_text):
@@ -1065,7 +1094,11 @@ def load_previous(payload=None):
             item.setdefault("source_language", "en")
             item.setdefault("source_title", item.get("title", ""))
         if not (already_ready and canonical_url(item.get("url")) in public_urls):
-            if not is_important_story(item) or any(same_editorial_event(item, p) for p in public_records):
+            if not is_important_story(item) or any(
+                    canonical_url(item.get("url")) == canonical_url(p.get("url"))
+                    or same_editorial_event(item, p)
+                    or likely_duplicate_title(source_headline(item), [title_terms(source_headline(p))])
+                    for p in public_records):
                 continue
         if not already_ready:
             for key in ("editorial_summary", "editorial_level", "editorial_word_count"):
