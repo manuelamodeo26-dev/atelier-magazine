@@ -1,31 +1,31 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 4,
+  "editorial_queue_count": 6,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-23T05:59:45.889295+00:00",
+  "updated_at": "2026-12-23T13:48:43.574648+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 6,
+      "articles": 12,
       "eligible_articles": 0,
       "error": ""
     },
     {
       "source": "pambianconews.com",
       "ok": true,
-      "articles": 15,
-      "eligible_articles": 4,
+      "articles": 18,
+      "eligible_articles": 1,
       "error": ""
     },
     {
       "source": "ilsole24ore.com",
       "ok": true,
-      "articles": 6,
+      "articles": 7,
       "eligible_articles": 2,
       "error": ""
     },
@@ -47,7 +47,7 @@
       "source": "archdaily.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 0,
+      "eligible_articles": 2,
       "error": ""
     },
     {
@@ -61,7 +61,7 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 2,
+      "eligible_articles": 1,
       "error": ""
     },
     {
@@ -75,9 +75,31 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 26
+    "verified_count": 27
   },
   "articles": [
+    {
+      "id": "https://www.pambianconews.com/2026/12/23/big-in-tour-cosi-le-fashion-week-si-riposizionano-503911/",
+      "title": "Big in tour. Così le fashion week si riposizionano",
+      "excerpt": "L ’ elenco è lungo: Chanel , Dior , Louis Vuitton , ma anche Zegna e Gucci . Sono alcuni dei big del lusso che hanno ormai sdoganato il format della sfilata itinerante, intesa come défilé fuori dai momenti canonici e dal contenitore stesso delle fashion week. Per i grandi nomi è ormai un appuntamento fisso, atteso dalle community globali quanto quelli ufficiali. Tra i marchi indipendenti e di dimensioni più contenute, Vivienne Westwood è uno dei pochissimi a permetterselo. Il fenomeno, va detto, non è nuovo. La sfilata di Fendi sulla Grande Muraglia cinese, nel 2007, è forse l’esempio più emblematico, ma allora era ancora un caso isolato. Oggi è una tappa annuale per quasi tutti i grandi nomi, con località scelte soprattutto per ospitare i top client, che, secondo Altagamma e Bain , valgono oggi circa il 48% degli acquisti di beni personali di lusso. Chi non ha i mezzi per offrire loro un’esperienza simile resta nei calendari di Milano e Parigi, portando ad un allargamento del divario tra i big e gli altri. Milano e Parigi, però, non vivono il fenomeno allo stesso modo. Parigi resta comunque imprescindibile: Chanel, Dior e Louis Vuitton mantengono la presenza in calendario aggiungendo l’evento itinerante. Persino Valentino , che a marzo aveva lasciato Parigi per Roma, a ottobre vi è tornato. A Milano, soprattutto nell’uomo, la logica è piuttosto quella dell’alternanza, sebbene temporanea: si sceglie lo show itinerante per una ragione specifica (un anniversario o un evento commerciale strategico, come nel caso di Zegna), per poi rientrare, in alcuni casi, nel calendario successivo. È l’iter già visto nelle fiere, con i grandi che escono dai contenitori collettivi per investire in eventi proprietari. Nell’uomo a presidiare la settimana restano Prada , Dolce&Gabbana e Giorgio Armani . È un indebolimento? Solo in parte. Lo spazio lasciato libero dai big consente maggiore visibilità per chi è più piccolo, in una piazza che conta. E Milano continua ad attirare gli stranieri: Ralph Lauren , Thom Browne e Paul Smith . Il sistema, dunque, si sta trasformando: se Parigi è la base da cui i grandi partono per poi tornare, Milano può diventare la piattaforma di chi deve fars",
+      "author": "David Pambianco",
+      "category": "Fashion",
+      "source": "pambianconews.com",
+      "date": "2026-12-23T13:31:39+00:00",
+      "url": "https://www.pambianconews.com/2026/12/23/big-in-tour-cosi-le-fashion-week-si-riposizionano-503911/",
+      "image": "https://www.pambianconews.com/wp-content/uploads/2024/06/PHOTO-2023-06-21-19-11-02-e1750060217760.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1417,
+      "image_height": 914,
+      "image_format": "jpeg",
+      "editorial_summary": "Le maison più potenti del lusso – Chanel, Dior, Louis Vuitton, Zegna e Gucci – hanno trasformato la sfilata itinerante in un appuntamento fisso, al di fuori dei tradizionali slot delle fashion week. Questo nuovo format attira le community globali con la stessa attenzione riservata agli show ufficiali, creando un’esperienza esclusiva per i top client. Tra i marchi più piccoli, solo Vivienne Westwood riesce a replicare questa strategia, dimostrando che il fenomeno non è limitato ai grandi gruppi nel panorama internazionale della moda.\n\nIl primo caso emblematico risale al 2007, quando Fendi ha presentato la collezione sulla Grande Muraglia cinese, ma allora rimaneva un’eccezione. Oggi quasi tutti i grandi nomi organizzano una tappa annuale in location scelte per ospitare i top client, che secondo Altagamma e Bain rappresentano circa il 48 % degli acquisti di beni personali di lusso. Chi non dispone di risorse per tali esperienze resta confinato nei calendari tradizionali di Milano e Parigi, accentuando il divario tra i big e gli altri.\n\n**Le fashion week di Parigi mantengono la presenza in calendario aggiungendo l’evento itinerante, mentre Milano adotta una logica di alternanza temporanea.** Chanel, Dior e Louis Vuitton continuano a programmare sfilate fuori sede, garantendo visibilità globale, mentre a Milano marchi come Zegna sfruttano lo show itinerante per celebrare anniversari o lanciare collezioni strategiche, per poi rientrare nel programma successivo. Questa dinamica consente a Prada, Dolce&Gabbana e Giorgio Armani di presidiare la settimana tradizionale, mantenendo un equilibrio tra eventi proprietari e quelli collettivi.\n\nIl risultato è un panorama più fluido: lo spazio lasciato libero dai big offre maggiore visibilità ai brand emergenti, ma richiede calendari leggibili e spazi accessibili per attrarre compratori. Milano, infatti, continua ad accogliere designer stranieri come Ralph Lauren, Thom Browne e Paul Smith, trasformandosi in una piattaforma di lancio. Se Parigi resta il punto di partenza dei grandi, la capacità di Milano di integrare eventi proprietari potrebbe ridefinire il ruolo delle fashion week nella strategia globale del lusso internazionale.",
+      "editorial_level": "standard",
+      "editorial_word_count": 324,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.finestresullarte.info/mostre/dall-arte-italiana-degli-anni-sessanta-all-astrazione-internazionale-mostre-guggenheim-nel-2027",
       "title": "Dall’arte italiana degli anni Sessanta all’astrazione internazionale: le mostre della Guggenheim nel 2027",
