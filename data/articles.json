@@ -4,14 +4,14 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-24T06:02:32.549203+00:00",
+  "updated_at": "2026-12-24T13:52:13.965029+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 6,
+      "articles": 8,
       "eligible_articles": 0,
       "error": ""
     },
@@ -47,7 +47,7 @@
       "source": "archdaily.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 2,
+      "eligible_articles": 0,
       "error": ""
     },
     {
@@ -68,16 +68,38 @@
       "source": "finestresullarte.info",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 2,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 31
+    "verified_count": 32
   },
   "articles": [
+    {
+      "id": "https://www.finestresullarte.info/mostre/louvre-programma-delle-mostre-del-2027-dalle-amazzoni-canova",
+      "title": "Il Louvre annuncia il programma delle mostre del 2027: dalle Amazzoni a Canova",
+      "excerpt": "Il Louvre presenta il programma espositivo del 2027: oltre 150 opere dal Centre Pompidou, una grande mostra sul mito delle Amazzoni, un percorso dedicato al faraone Seti I e una retrospettiva su Antonio Canova, protagonista della scultura neoclassica europea.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-24T09:37:43+00:00",
+      "url": "https://www.finestresullarte.info/mostre/louvre-programma-delle-mostre-del-2027-dalle-amazzoni-canova",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/antonio-canova-amore-e-psiche-stanti-cover.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1200,
+      "image_height": 616,
+      "image_format": "jpeg",
+      "editorial_summary": "Il Musée du Louvre ha ufficializzato la programmazione espositiva prevista per il 2027, articolata tra l'ala Richelieu, la Sala Napoléon e il mezzanino Napoléon. Il calendario comprenderà quattro progetti principali che connettono epoche storiche differenti attraverso scultura, pittura, archeologia e arti decorative. Tra i percorsi annunciati spiccano una cooperazione istituzionale con il Centre Pompidou, una rassegna dedicata all'immaginario delle Amazzoni, un approfondimento sul faraone egizio Seti I e una retrospettiva monografica concentrata sullo scultore neoclassico Antonio Canova, per valorizzare l'ampio patrimonio artistico conservato nelle collezioni museali.\n\nIl calendario si aprirà il 17 febbraio 2027 nell'ala Richelieu con The Object. Louvre x Centre Pompidou, curata scientificamente da Olivier Gabet, Marie-Ange Brayer e Sophie Duplaix. Il percorso riunirà oltre centocinquanta opere moderne di autori quali Marcel Duchamp, Eileen Gray, Mike Kelley e Sheila Hicks, accostate a manufatti storici medievali fino al Secondo Impero. Dal 14 aprile la Sala Napoléon accoglierà Amazons: Myths and Battles, curata da Violaine Jeammet con il British Museum, esponendo oltre duecentocinquanta opere tra reperti archeologici antichi, costumi per il cinema e creazioni sartoriali.\n\nDal 30 giugno al 15 dicembre il mezzanino Napoléon celebrerà il bicentenario del dipartimento delle Antichità egizie con una mostra focalizzata sul rilievo di Seti I e la dea Hathor, acquisito nel 1830 da Jean-François Champollion. **L'esposizione presenterà le recenti indagini scientifiche condotte con il C2RMF accanto a circa cento reperti funerari.** Curata da Florence Gombert-Meurice, la selezione includerà elementi originali provenienti dalla tomba reale KV 17, scoperta nel 1817 da Giovanni Battista Belzoni, integrando stele, ostraka, strumenti artigianali e vasi dipinti recuperati nel villaggio storico di Deir el-Medina.\n\nLa seconda metà dell'anno vedrà protagonista la scultura con Antonio Canova. 1757-1822, allestita nella Sala Napoléon dal 6 ottobre 2027 al 3 gennaio 2028. La curatrice Stéphanie Deschamps-Tan presenterà circa cento opere comprendenti sculture in marmo, gesso e terracotta, oltre a disegni e dipinti correlati. Il percorso indagherà l'ascesa europea dell'autore di Amore e Psiche e i suoi legami con la Francia, mentre le celebrazioni egizie proseguiranno contemporaneamente nelle sale del Musée Charles X e con la mostra Egyptian allestita nella sala 337.",
+      "editorial_level": "standard",
+      "editorial_word_count": 347,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.vogue.it/article/eiras-brand-montagna-sci-carolina-blaquier-intervista",
       "title": "Eiras è il brand fondato da Carolina Blaquier: «Lo sci è il linguaggio condiviso della mia famiglia»",
@@ -762,8 +784,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-23T22:55:38.714175+00:00",
-      "image_retry_after": "2026-12-24T10:55:38.714175+00:00",
+      "image_attempted_at": "2026-12-24T13:51:33.688842+00:00",
+      "image_retry_after": "2026-12-25T01:51:33.688842+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""

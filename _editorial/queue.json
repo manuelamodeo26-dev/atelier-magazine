@@ -70,11 +70,5 @@
       "editorial_failure_count": 3,
       "editorial_failure_reason": "invalid_output"
     }
-  ],
-  "provider_cooldowns": {
-    "gemini:gemini-3.8-flash": {
-      "reason": "temporary",
-      "until": 1798093050
-    }
-  }
+  ]
 }
