@@ -1,18 +1,18 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 4,
+  "editorial_queue_count": 3,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-23T22:55:47.056095+00:00",
+  "updated_at": "2026-12-24T06:02:32.549203+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 16,
-      "eligible_articles": 1,
+      "articles": 6,
+      "eligible_articles": 0,
       "error": ""
     },
     {
@@ -75,7 +75,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 30
+    "verified_count": 31
   },
   "articles": [
     {
@@ -276,6 +276,31 @@
       "editorial_summary": "Monnalisa ha annunciato il lancio di Pbnj – Peanut Butter ‘n Jelly, un nuovo marchio dedicato al kidswear, presentato nella collezione autunno/inverno 2027. Il brand nasce da una “attenta decodifica dei bisogni reali delle nuove generazioni”, secondo la nota ufficiale, e si propone come ponte tra fast fashion e lusso tradizionale, troppo distante per i giovani genitori millennial e Gen Z. La notizia è stata diffusa tramite i canali stampa e i profili social del gruppo, suscitando immediata curiosità nel settore della moda infantile.\n\nAlla guida di Pbnj troviamo la terza generazione della famiglia fondatrice: Ginevra e Manfredi Grigolo, figli della direttrice creativa Diletta Iacomoni, che a sua volta ha ereditato la direzione da Barbara Bertocci. Il duo ha definito quattro pilastri per il brand – linguaggio visivo contemporaneo, qualità Monnalisa, prezzo quotidiano e l’universo narrativo di Norman, l’orso imbronciato mascotte. La prima collezione combina tagli, fit, cuciture e tessuti diversi, puntando a forme nuove e comfort totale per capi cool e versatili.\n\n**Pbnj si presenta sui social con un linguaggio internazionale, mettendo al centro la mascotte Norman prima di mostrare i capi.** La strategia di comunicazione prevede il rilascio graduale dei prodotti su Instagram e TikTok, dove il personaggio guida la narrazione e crea un legame emotivo con il pubblico giovane. Questo approccio differenzia il brand da altre linee Monnalisa, che tradizionalmente privilegiano la presentazione dei prodotti prima della storia visiva.\n\nIl CEO Matteo Tugliani ha dichiarato che Pbnj arricchisce l’offerta del Gruppo Monnalisa, rispondendo a esigenze concrete del kidswear contemporaneo. La distribuzione avverrà attraverso una rete selezionata di multibrand sia in Italia che all’estero, garantendo visibilità nei punti vendita più affini al target. Con questo nuovo marchio, Monnalisa amplia il proprio portafoglio, che già comprende Ermanno Scervino Kids, Philosophy di Lorenzo Serafini Kids e Dondup Kids, consolidando la sua presenza nel mercato globale.",
       "editorial_level": "standard",
       "editorial_word_count": 304,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.archdaily.com/1190616/alvisi-kirimoto-and-perkins-and-will-design-first-phase-of-abf-african-soup-school-in-uganda",
+      "title": "Alvisi Kirimoto e Perkins&Will progettano la prima fase della scuola ABF African SOUP in Uganda",
+      "excerpt": "The Andrea Bocelli Foundation (ABF), in partnership with The African SOUP , has commissioned Alvisi Kirimoto and Perkins&Will to transform the ABF African SOUP School campus in Nabikabala, Namutumba District, eastern Uganda . Bringing together educational , cultural , healthcare , and community facilities, the project is conceived as an integrated campus that extends learning beyond the classroom and responds to the needs of the surrounding rural communities. The first phase is scheduled for completion in April 2027.",
+      "author": "Reyyan Dogan",
+      "category": "Architecture",
+      "source": "archdaily.com",
+      "date": "2026-12-21T06:30:00+00:00",
+      "url": "https://www.archdaily.com/1190616/alvisi-kirimoto-and-perkins-and-will-design-first-phase-of-abf-african-soup-school-in-uganda",
+      "image": "https://images.adsttc.com/media/images/6b28/e7e9/5068/a63b/4bff/2d37/large_jpg/alvisi-kirimoto-and-perkins-and-will-design-first-phase-of-abf-african-soup-school-in-uganda_3.jpg?1797842929=",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "Alvisi Kirimoto and Perkins&Will Design First Phase of ABF African SOUP School in Uganda",
+      "editorial_status": "ready",
+      "image_width": 1404,
+      "image_height": 808,
+      "image_format": "jpeg",
+      "editorial_title": "Alvisi Kirimoto e Perkins&Will progettano la prima fase della scuola ABF African SOUP in Uganda",
+      "editorial_summary": "Il progetto di trasformazione del campus della scuola ABF African SOUP a Nabikabala, district di Namutumba, è stato affidato a Alvisi Kirimoto e Perkins&Will. L’iniziativa, in collaborazione con la fondazione Andrea Bocelli, mira a creare un campus integrato che unisca istruzione, cultura, sanità e servizi comunitari. La prima fase, prevista per aprile 2027, copre 850 metri quadrati su un sito di 2.500 metri quadrati, offrendo un nuovo ingresso e spazi pubblici condivisi.\n\nIl cuore del nuovo ingresso è il Mwogo, un’area pubblica circolare coperta che prende il nome dal termine locale per la manioca, coltivata ampiamente nella zona. Il Mwogo è stato scelto dopo consultazioni con la comunità locale e funge da punto di incontro, con un’agora ombreggiata e un anfiteatro a gradini per assemblee e eventi all’aperto. Attorno a questo spazio si trovano un auditorium multifunzionale, uffici amministrativi e una clinica di pronto soccorso, rispondendo alla carenza di servizi sanitari nella regione.\n\n**Il nuovo auditorium ospiterà i programmi di Musica, Danza e Teatro, oltre alle attività del progetto ABF Voices of Uganda.** Il centro sarà inoltre dotato di infrastrutture per elettricità, acqua e connettività digitale, creando la base tecnica per le fasi successive del campus. Il progetto si inserisce in un master plan elaborato da Perkins&Will nel 2023, che prevede l’uso del 1% delle risorse di design per organizzazioni con accesso limitato ai servizi architettonici.\n\nIl master plan prevede anche spazi per alloggi, una casa ospite, strutture sportive, una biblioteca, un ristorante e cucina, e aree per l’infanzia. Le attività educative si concentrano su competenze trasversali come comunicazione, cooperazione e pensiero critico, integrando arte, musica e tecnologie digitali. La partecipazione locale è stata fondamentale: oltre la metà della forza lavoro è proveniente dai villaggi vicini e i mattoni bruciati locali sono stati impiegati, riflettendo pratiche edilizie regionali.",
+      "editorial_level": "standard",
+      "editorial_word_count": 301,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-21-v2"
     },
