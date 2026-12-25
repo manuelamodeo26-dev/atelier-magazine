@@ -2,29 +2,6 @@
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "articles": [
     {
-      "id": "https://www.archdaily.com/1190750/yi-museum-warehouse-conversion-jk-design-office",
-      "title": "Yi Museum: Warehouse Conversion / JK DESIGN OFFICE",
-      "excerpt": "Yi Museum is a transformation of the former No. 2 Warehouse of the Xiaohé Oil Depot. As a case in the revitalisation of Hangzhou's canal-side industrial heritage, Yi Museum embodies a preservation philosophy of \"structural detachment\" — allowing an obsolete factory building to evolve from an industrial vessel into a cultural locus, while proposing an approach of \"coexistence rather than replacement\" for urban industrial heritage reuse.",
-      "author": "Xiaoyin Kuang",
-      "category": "Architecture",
-      "source": "archdaily.com",
-      "date": "2026-12-23T00:00:00+00:00",
-      "url": "https://www.archdaily.com/1190750/yi-museum-warehouse-conversion-jk-design-office",
-      "image": "https://images.adsttc.com/media/images/6b2b/331d/3184/a500/0113/a38b/large_jpg/3________________-RUNZI_ZHU.jpg?1797993335=",
-      "image_verified": true,
-      "language": "it",
-      "source_language": "en",
-      "source_title": "Yi Museum: Warehouse Conversion / JK DESIGN OFFICE",
-      "editorial_status": "source_unavailable",
-      "image_width": 2000,
-      "image_height": 1500,
-      "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-24T06:02:30.433926+00:00",
-      "editorial_failure_count": 2,
-      "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-25T06:02:30.433926+00:00"
-    },
-    {
       "id": "https://www.archdaily.com/1190751/snohetta-and-batlleiroig-to-design-liceu-mar-opera-venue-and-public-space-on-barcelonas-waterfront",
       "title": "Snøhetta and Batlleiroig to Design Liceu Mar Opera Venue and Public Space on Barcelona's Waterfront",
       "excerpt": "A multidisciplinary team led by Snøhetta and Batlleiroig has been selected to design Liceu Mar, a new cultural venue for the Gran Teatre del Liceu, Barcelona's historic opera house . Located on the Moll d'Espanya in Port Vell, close to the city's historic center, the project covers a total development area of 46,000 square meters and combines a cultural building with the transformation of its urban surroundings. Liceu Mar is a collaboration between the Gran Teatre del Liceu and the Port of Barcelona and forms part of the second major transformation of Port Vell. The announcement came as Barcelona marked its year as World Capital of Architecture 2026 .",
@@ -48,6 +25,29 @@
       "editorial_retry_after": "2026-12-25T22:57:39.041517+00:00"
     },
     {
+      "id": "https://www.archdaily.com/1190750/yi-museum-warehouse-conversion-jk-design-office",
+      "title": "Yi Museum: Warehouse Conversion / JK DESIGN OFFICE",
+      "excerpt": "Yi Museum is a transformation of the former No. 2 Warehouse of the Xiaohé Oil Depot. As a case in the revitalisation of Hangzhou's canal-side industrial heritage, Yi Museum embodies a preservation philosophy of \"structural detachment\" — allowing an obsolete factory building to evolve from an industrial vessel into a cultural locus, while proposing an approach of \"coexistence rather than replacement\" for urban industrial heritage reuse.",
+      "author": "Xiaoyin Kuang",
+      "category": "Architecture",
+      "source": "archdaily.com",
+      "date": "2026-12-23T00:00:00+00:00",
+      "url": "https://www.archdaily.com/1190750/yi-museum-warehouse-conversion-jk-design-office",
+      "image": "https://images.adsttc.com/media/images/6b2b/331d/3184/a500/0113/a38b/large_jpg/3________________-RUNZI_ZHU.jpg?1797993335=",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "Yi Museum: Warehouse Conversion / JK DESIGN OFFICE",
+      "editorial_status": "source_unavailable",
+      "image_width": 2000,
+      "image_height": 1500,
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-25T13:45:01.702187+00:00",
+      "editorial_failure_count": 3,
+      "editorial_failure_reason": "source_insufficient",
+      "editorial_retry_after": "2026-12-27T13:45:01.702187+00:00"
+    },
+    {
       "id": "https://www.archdaily.com/1190606/stefano-boeri-architetti-unveils-project-to-convert-a-1980s-brussels-office-building-into-housing",
       "title": "Stefano Boeri Architetti Unveils Project to Convert a 1980s Brussels Office Building into Housing",
       "excerpt": "Stefano Boeri Architetti has unveiled the design for Villa Verde, a project transforming an office building from the 1980s into a residential complex in Woluwe-Saint-Lambert, Brussels . The initiative is the studio's second project in Belgium for the developer Triple Living and has been proposed as an example of a regeneration model that combines the adaptive reuse of existing buildings with the integration of nature. The design retains the building's structural system, minimizing demolition and integrating vegetation as a living part of the architecture, in line with the office's previously completed Palazzo Verde in Antwerp . Villa Verde addresses the contemporary challenge of giving existing buildings a new life, reducing their environmental impact and adapting them to current housing needs.",
@@ -65,10 +65,16 @@
       "image_width": 2000,
       "image_height": 2667,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-24T06:02:32.508315+00:00",
-      "editorial_retry_after": "2026-12-25T06:02:32.508315+00:00",
-      "editorial_failure_count": 3,
+      "editorial_attempted_at": "2026-12-25T13:47:11.527898+00:00",
+      "editorial_retry_after": "2026-12-27T13:47:11.527898+00:00",
+      "editorial_failure_count": 4,
       "editorial_failure_reason": "invalid_output"
     }
-  ]
+  ],
+  "provider_cooldowns": {
+    "gemini:gemini-3.8-flash": {
+      "reason": "temporary",
+      "until": 1798207331
+    }
+  }
 }
