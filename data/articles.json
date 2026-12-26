@@ -1,17 +1,17 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 3,
+  "editorial_queue_count": 4,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-25T22:53:49.108569+00:00",
+  "updated_at": "2026-12-26T13:03:13.330928+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 6,
+      "articles": 8,
       "eligible_articles": 0,
       "error": ""
     },
@@ -40,7 +40,7 @@
       "source": "dezeen.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 2,
       "error": ""
     },
     {
@@ -75,9 +75,31 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 32
+    "verified_count": 33
   },
   "articles": [
+    {
+      "id": "https://www.finestresullarte.info/attualita/apricale-via-al-restauro-degli-affreschi-nella-chiesa-di-santa-maria-degli-angeli",
+      "title": "Apricale (Imperia), al via il restauro degli affreschi nella chiesa di Santa Maria degli Angeli",
+      "excerpt": "Un intervento da 100mila euro, finanziato dal Ministero della Cultura, interesserà le pitture murali della seconda campata. La chiesa di Santa Maria degli Angeli ad Apricale (Imperia) conserva decorazioni del Quattrocento e del Settecento.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-26T10:04:36+00:00",
+      "url": "https://www.finestresullarte.info/attualita/apricale-via-al-restauro-degli-affreschi-nella-chiesa-di-santa-maria-degli-angeli",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/chiesa-santa-maria-angeli-apricale-affreschi-condizioni-prima-del-restauro-2-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1600,
+      "image_height": 821,
+      "image_format": "jpeg",
+      "editorial_summary": "La chiesa di Santa Maria degli Angeli ad Apricale, in provincia di Imperia, ospita un ricco ciclo di affreschi del Quattrocento e del Settecento, tra cui una replica della Fuga in Egitto di Giovanni Battista Paggi e scene della vita di Maria e di Cristo. L’intervento di restauro, di 100 mila euro, è stato affidato alla ditta Antea Restauri sotto la direzione di Martina Avogadro, restauratrice della Soprintendenza Liguria. I lavori, iniziati una settimana fa, si concentrano sulla seconda campata, dove le pitture mostrano un marcato deterioramento che richiede una procedura di conservazione delicata.\n\nIl cantiere è ancora nella fase preliminare, dedicata alle indagini diagnostiche e allo studio approfondito delle superfici. Le analisi mirano a identificare le condizioni specifiche dei pigmenti e delle intonaci, così da scegliere le tecniche di intervento più idonee. Il finanziamento del Ministero della Cultura, pari a 100 mila euro, garantisce la possibilità di procedere con le operazioni di restauro una volta completata la valutazione delle condizioni dei dipinti.\n\n**Il restauro della seconda campata è stato avviato per preservare le opere del Quattrocento, che rappresentano il principale patrimonio artistico della chiesa.** Le indagini preliminari hanno evidenziato la presenza di muffa e di crepe nei supporti, fattori che, se non trattati, avrebbero potuto causare la perdita di dettagli iconografici. La scelta di tecniche di consolidamento a base di gelatina di collagene e di impiego di solventi a bassa polarità è stata adottata per minimizzare l’impatto sul colore originale.\n\nIl progetto di restauro, oltre a salvaguardare le opere, rafforza la posizione della chiesa come centro culturale della zona. La conservazione delle pitture del Quattrocento e del Settecento, tra cui la versione semplificata della Fuga in Egitto, permette di studiare l’evoluzione stilistica locale e di promuovere la conoscenza del patrimonio artistico ligure. Il completamento dell’intervento, previsto per i prossimi mesi, garantirà la stabilità a lungo termine delle decorazioni e consentirà al pubblico di apprezzare la ricchezza storica della chiesa di Santa Maria degli Angeli.",
+      "editorial_level": "standard",
+      "editorial_word_count": 325,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.finestresullarte.info/mostre/louvre-programma-delle-mostre-del-2027-dalle-amazzoni-canova",
       "title": "Il Louvre annuncia il programma delle mostre del 2027: dalle Amazzoni a Canova",
@@ -784,8 +806,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-25T22:53:48.903334+00:00",
-      "image_retry_after": "2026-12-26T10:53:48.903334+00:00",
+      "image_attempted_at": "2026-12-26T13:00:28.254784+00:00",
+      "image_retry_after": "2026-12-27T01:00:28.254784+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""

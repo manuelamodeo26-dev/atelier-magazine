@@ -2,6 +2,29 @@
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "articles": [
     {
+      "id": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
+      "title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
+      "excerpt": "A spiralling tower of books sits at the heart of Ang Mo Kio Library in Singapore , created by architecture studio Scott Brownrigg within a shopping mall's old cinema . The 3,000-square-metre library is located in the residential area of Ang Mo Kio (AMK) on the fourth level of the bustling AMK Hub shopping mall. This site, previously occupied by a cinema, was chosen to maximise accessibility and footfall. Drawings and photographs Floor plan Section Scott Brownrigg's goal for the project was to subvert the typical notion of a library as a \"silent and uniform\" space and instead cater for a range of educational activities. This resulted in the Ang Mo Kio library becoming what project design lead Rosanna Chong coined a \"library-plex\". Explaining the concept, Chong defined a library-plex as a place \"where [the library] becomes a lifestyle destination that could cater to different generations and enhance learning and reading, while still retaining the essence of what makes a library a library\". \"We particularly departed from the idea that a library should be a totally silent and uniform environment dominated by rows of bookshelves and reading tables,\" she told Dezeen. Ang Mo Kio Library has a T-shaped plan, organised around two main axes – one horizontal and one vertical. After entering through the foyer, which is its vertical axis, visitors are greeted by a generous double-height space with a spiralling tower of books. Resonating with the site's cinematic heritage, the core of this sculptural tower houses a flexible 360-degree digital environment featuring surround sound and central seating. The tower also introduces the library's main design motif used throughout the space – the shelf. \"The shelves create portals and openings that frame views into study nooks, while also forming alcoves for seating and reading,\" said Chong. \"Through variations in height, arrangement and configuration, they establish different degrees of enclosure, create pockets of activity and guide circulation. This allows the bookshelves to do more than house the collection,\" she continued. The double-height space opens out into the main library area – its horizontal axis – which houses the adult ",
+      "author": "Chater Paul Jordan",
+      "category": "Architecture",
+      "source": "dezeen.com",
+      "date": "2026-12-26T06:00:00+00:00",
+      "url": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
+      "image": "https://static-2026.dezeen.com/uploads/2026/12/scott-brownrigg-ang-mo-kio-library-plex_dezeen_2364_col_0.jpg",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
+      "editorial_status": "generation_deferred",
+      "image_width": 2364,
+      "image_height": 2364,
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-26T13:03:11.662543+00:00",
+      "editorial_failure_count": 1,
+      "editorial_failure_reason": "invalid_output",
+      "editorial_retry_after": "2026-12-26T19:03:11.662543+00:00"
+    },
+    {
       "id": "https://www.archdaily.com/1190750/yi-museum-warehouse-conversion-jk-design-office",
       "title": "Yi Museum: Warehouse Conversion / JK DESIGN OFFICE",
       "excerpt": "Yi Museum is a transformation of the former No. 2 Warehouse of the Xiaohé Oil Depot. As a case in the revitalisation of Hangzhou's canal-side industrial heritage, Yi Museum embodies a preservation philosophy of \"structural detachment\" — allowing an obsolete factory building to evolve from an industrial vessel into a cultural locus, while proposing an approach of \"coexistence rather than replacement\" for urban industrial heritage reuse.",
@@ -74,7 +97,7 @@
   "provider_cooldowns": {
     "gemini:gemini-3.8-flash": {
       "reason": "temporary",
-      "until": 1798265390
+      "until": 1798291091
     }
   }
 }
