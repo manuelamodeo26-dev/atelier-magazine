@@ -29,6 +29,12 @@ GEMINI_DEFERRED_FOR_RUN = False
 PROVIDER_COOLDOWNS = {}
 LAST_FAILURE_KIND = ""
 MAX_PROVIDER_REQUESTS_PER_RUN = 12
+GROQ_FALLBACK_MODELS = ("openai/gpt-oss-20b", "openai/gpt-oss-120b")
+
+
+def groq_model_order():
+    """Always retain a distinct fallback even when the configured model is 20B."""
+    return list(dict.fromkeys([MODEL, *GROQ_FALLBACK_MODELS]))
 PROVIDER_REQUESTS = 0
 
 
@@ -74,7 +80,7 @@ def restore_provider_cooldowns(saved):
     """Only restore recognized, non-expired model cooldowns from the private queue."""
     if not isinstance(saved, dict):
         return
-    allowed = {"groq:" + model for model in {MODEL, "openai/gpt-oss-20b"}}
+    allowed = {"groq:" + model for model in groq_model_order()}
     allowed.add("gemini:" + GEMINI_MODEL)
     for key, value in saved.items():
         if (key in allowed and isinstance(value, dict)
@@ -382,7 +388,9 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
         return prompt + (
             "\n\nCONTROLLO FINALE: il tentativo precedente è stato scartato: " + last_failure
             + ". Rigenera dal materiale originale, senza aggiungere fatti. "
-            "Rispetta esattamente quattro paragrafi di 80–88 parole e JSON completo e valido."
+            "Pianifica quattro paragrafi distinti di 83–90 parole ciascuno, verifica il totale "
+            "prima di restituire il JSON. Se la fonte non consente almeno 300 parole, "
+            "restituisci paragraphs vuoto invece di inventare informazioni."
         )
 
     def parse_summary(raw, provider):
@@ -463,11 +471,10 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
             "model": MODEL,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.2,
-            "max_completion_tokens": 2400,
+            "max_completion_tokens": 3200,
             "response_format": {"type": "json_object"},
         }
-        fallback_models = ["openai/gpt-oss-20b"]
-        models = list(dict.fromkeys([MODEL] + fallback_models))
+        models = groq_model_order()
         for model in models:
             if model in GROQ_QUOTA_MODELS or model in GROQ_UNAVAILABLE_MODELS:
                 continue
@@ -683,7 +690,7 @@ def generate_editorial_summary(article, source_text, *, quality_check=None):
 
     # Groq quota exhaustion alone must not start a 24-hour cooldown when
     # Gemini is configured but only encountered a transient error.
-    groq_models = set([MODEL, "openai/gpt-oss-20b"]) if API_KEY else set()
+    groq_models = set(groq_model_order()) if API_KEY else set()
     groq_exhausted = not groq_models or groq_models <= (GROQ_QUOTA_MODELS | GROQ_UNAVAILABLE_MODELS)
     groq_daily_or_configuration = all(
         model in GROQ_QUOTA_MODELS or

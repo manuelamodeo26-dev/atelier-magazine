@@ -124,6 +124,12 @@ def infer_category(title, excerpt, current="Fashion", *, summary=""):
 def classify_article(article, *, summary=""):
     """Classify a record using its actual content and original publisher fallback."""
     headline = _normalize(article.get("source_title") or article.get("title"))
+    # Fiscal and market developments in the art industry are business stories.
+    if (re.search(r"\b(?:iva|aliquota|fisco|fiscalit[aà])\b", headline, re.I)
+            and re.search(r"\b(?:arte|opere|antiquariato|gallerie)\b", headline, re.I)) or (
+            re.search(r"\b(?:antiquariato|mercato dell[’\']arte)\b", headline, re.I)
+            and re.search(r"\b(?:mercato|crisi|ricavi|vendite|fatturato|calo)\b", headline, re.I)):
+        return "Business"
     # Building projects are architecture even when "design" is used as a verb.
     if article.get("source") in {"archdaily.com", "dezeen.com"}:
         project = re.search(r"\b(?:conversion|convert\w*|adaptive reuse|redevelop\w*|renovation|design\w*|transform\w*|complet\w*)\b", headline, re.I)

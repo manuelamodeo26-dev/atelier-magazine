@@ -85,6 +85,7 @@ _LOW_VALUE = re.compile(
     r"\b(?:come abbinare|come indossare|idee outfit|modelli di tendenza|consigli per|"
     r"shopping|idee per arredare|idee regalo|regali di natale|da regalare|in offerta|"
     r"trucco (?:occhi|natale|per)|tavola di natale|i migliori|le migliori|"
+    r"come (?:truccarsi|apparecchiare)|look da copiare|idee per (?:la camera|il soggiorno)|"
     r"idee per (?:arredare|ristrutturare)|spunti per ristrutturare|camera da letto.*idee|"
     r"appartamento.*(?:gusto|fascino|spunti)|ispirazioni da passerelle|"
     r"matita occhi|balsamo labbra|trattamenti viso|metodo ideato da una psicologa|"
@@ -329,11 +330,11 @@ def select_editorial_candidates(candidates, limit, published=()):
     """
     eligible = [a for a in candidates if is_important_story(a)
                 and not any(same_editorial_event(a, p) for p in published)]
-    recent = sorted(published, key=lambda a: a.get("date") or "", reverse=True)[:12]
+    recent = sorted(published, key=lambda a: a.get("date") or "", reverse=True)[:24]
     coverage = Counter(editorial_beat(a) for a in recent)
     picked_beats, picked_sources = Counter(), Counter()
     selected = []
-    bias = {"fashion_business": 2, "design_architecture": 1, "culture": 0, "other": -1}
+    bias = {"fashion_business": 2, "design_architecture": 2, "culture": 0, "other": -1}
     targets = {"Fashion": 0.35, "Design": 0.25, "Business": 0.10,
                "Art & Culture": 0.20, "Architecture": 0.10}
     source_coverage = Counter(a.get("source") or "" for a in recent)
@@ -344,7 +345,7 @@ def select_editorial_candidates(candidates, limit, published=()):
         category = article.get("category") or classify_article(article)
         total = len(recent) + len(selected)
         deficit = targets.get(category, 0) * (total + 1) - category_coverage[category] - picked_categories[category]
-        return max(-3.0, min(3.0, deficit * 1.0))
+        return max(-4.0, min(4.0, deficit * 1.0))
 
     def score(article):
         beat = editorial_beat(article)

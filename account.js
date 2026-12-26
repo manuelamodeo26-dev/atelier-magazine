@@ -4,7 +4,7 @@
   const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url || '') &&
     typeof cfg.anonKey === 'string' && cfg.anonKey.length > 20 &&
     !cfg.url.includes('INSERISCI') && !cfg.anonKey.includes('INSERISCI');
-  const categories = ['Fashion','Streetwear','Design','Art & Culture','Technology','Architecture','Business','Lifestyle'];
+  const categories = ['Fashion','Design','Art & Culture','Technology','Architecture','Business','Lifestyle'];
   const fallbackPhotos={
     Fashion:['photo-1529139574466-a303027c1d8b','photo-1483985988355-763728e1935b','photo-1490481651871-ab68de25d43d'],
     Streetwear:['photo-1523398002811-999ca8dec234','photo-1529139574466-a303027c1d8b'],
@@ -29,7 +29,7 @@
     }
     if(!$('#account-dialog')){
       const d=document.createElement('dialog'); d.id='account-dialog'; d.className='search-dialog account-dialog'; d.setAttribute('aria-labelledby','account-heading'); d.setAttribute('aria-describedby','account-status');
-      d.innerHTML='<form method="dialog"><button class="dialog-close" type="submit" aria-label="Chiudi">×</button></form><p class="eyebrow">ATELIER / ACCOUNT</p><h2 id="account-heading" class="account-heading">Il tuo spazio.</h2><div class="hub-auth-switch"><button type="button" class="outline-button is-active" data-account-view="login">ACCEDI</button><button type="button" class="outline-button" data-account-view="signup">REGISTRATI</button></div><p id="account-status" class="account-status" role="status" aria-live="polite">Accedi con email e password.</p><form id="account-login-form" class="account-form"><label for="account-login-email">Email</label><input id="account-login-email" type="email" autocomplete="email" required placeholder="Inserisci la tua email"><label for="account-login-password">Password</label><input id="account-login-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Almeno 8 caratteri"><label class="auth-remember"><input id="account-remember" type="checkbox"> Ricordami su questo dispositivo</label><button class="outline-button" type="submit">ACCEDI</button></form><form id="account-signup-form" class="account-form" hidden><label for="account-signup-nickname">Nickname</label><input id="account-signup-nickname" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="nickname" required placeholder="Es. Atelier_01"><label for="account-signup-email">Email</label><input id="account-signup-email" type="email" autocomplete="email" required placeholder="Inserisci la tua email"><label for="account-signup-password">Password</label><input id="account-signup-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Almeno 8 caratteri"><button class="outline-button" type="submit">CREA ACCOUNT</button></form><div id="account-tools" hidden><div class="account-session-setting"><label for="account-remember-setting"><input id="account-remember-setting" type="checkbox"> Mantieni l’accesso su questo dispositivo</label><p>Se disattivato, l’accesso termina quando chiudi la scheda o la finestra del browser.</p></div><h3>Il mio feed</h3><p class="account-help">Scegli gli argomenti che vuoi vedere nel tuo feed personale.</p><div id="account-categories" class="account-categories"></div><button id="save-preferences" class="outline-button" type="button">SALVA PREFERENZE</button><button id="account-logout" class="outline-button" type="button">ESCI DALL’ACCOUNT</button></div><p id="account-message" class="account-message" role="status" aria-live="polite"></p>';
+      d.innerHTML='<form method="dialog"><button class="dialog-close" type="submit" aria-label="Chiudi">×</button></form><p class="eyebrow">ATELIER / ACCOUNT</p><h2 id="account-heading" class="account-heading">Il tuo spazio.</h2><div class="hub-auth-switch"><button type="button" class="outline-button is-active" data-account-view="login">ACCEDI</button><button type="button" class="outline-button" data-account-view="signup">REGISTRATI</button></div><p id="account-status" class="account-status" role="status" aria-live="polite">Accedi con email e password.</p><form id="account-login-form" class="account-form"><label for="account-login-email">Email</label><input id="account-login-email" type="email" autocomplete="email" required placeholder="Inserisci la tua email"><label for="account-login-password">Password</label><input id="account-login-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Almeno 8 caratteri"><label class="auth-remember"><input id="account-remember" type="checkbox"> Ricordami su questo dispositivo</label><button class="outline-button" type="submit">ACCEDI</button></form><form id="account-signup-form" class="account-form" hidden><label for="account-signup-nickname">Nickname</label><input id="account-signup-nickname" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="nickname" required placeholder="Es. Atelier_01"><label for="account-signup-email">Email</label><input id="account-signup-email" type="email" autocomplete="email" required placeholder="Inserisci la tua email"><label for="account-signup-password">Password</label><input id="account-signup-password" type="password" autocomplete="new-password" minlength="12" required placeholder="Almeno 12 caratteri"><button class="outline-button" type="submit">CREA ACCOUNT</button></form><div id="account-tools" hidden><div class="account-session-setting"><label for="account-remember-setting"><input id="account-remember-setting" type="checkbox"> Mantieni l’accesso su questo dispositivo</label><p>Se disattivato, l’accesso termina quando chiudi la scheda o la finestra del browser.</p></div><h3>Il mio feed</h3><p class="account-help">Scegli gli argomenti che vuoi vedere nel tuo feed personale.</p><div id="account-categories" class="account-categories"></div><button id="save-preferences" class="outline-button" type="button">SALVA PREFERENZE</button><button id="account-logout" class="outline-button" type="button">ESCI DALL’ACCOUNT</button></div><p id="account-message" class="account-message" role="status" aria-live="polite"></p>';
       document.body.appendChild(d);
     }
     // The magazine has a single public news stream; personal reading and saved
@@ -115,7 +115,7 @@
     const email=$('#'+prefix+'-email').value.trim(), password=$('#'+prefix+'-password').value;
     const nickname=mode==='signup'?$('#account-signup-nickname').value.trim():'';
     window.ATELIER_SET_REMEMBER?.($('#account-remember')?.checked===true);
-    if(password.length<8){message('La password deve contenere almeno 8 caratteri.',true);return;}
+    if(password.length<(mode==='signup'?12:8)){message(mode==='signup'?'Scegli una password di almeno 12 caratteri.':'La password deve contenere almeno 8 caratteri.',true);return;}
     if(mode==='signup'&&!/^[A-Za-z0-9_]{3,20}$/.test(nickname)){message('Il nickname deve avere 3–20 caratteri: lettere, numeri o underscore.',true);return;}
     message('Operazione in corso…');
     try{
@@ -149,7 +149,7 @@
     if(prefs.error)throw prefs.error;if(favs.error)throw favs.error;if(likes.error)throw likes.error;if(profile.error)throw profile.error;
     avatarUrl=profile.data?.avatar_url||'';
     if(profile.data?.display_name&&user?.user_metadata)user.user_metadata.display_name=profile.data.display_name;
-    preferred=Array.isArray(prefs.data?.categories)?prefs.data.categories:categories.slice();
+    preferred=Array.isArray(prefs.data?.categories)?[...new Set(prefs.data.categories.map(c=>c==='Streetwear'?'Fashion':c))]:categories.slice();
     savedRecords=new Map((favs.data||[]).map(x=>[x.article_id,x]));
     saved=new Set(savedRecords.keys());
     liked=new Set((likes.data||[]).map(x=>x.article_id));
@@ -208,7 +208,7 @@
   }
   function renderPersonal(){
     const feed=$('#personal-feed-grid'), fav=$('#saved-grid'); if(!feed||!fav)return;
-    const picked=articles.filter(a=>preferred.includes(a.category)).slice(0,9);
+    const picked=articles.filter(a=>preferred.includes(a.category==='Streetwear'?'Fashion':a.category)).slice(0,9);
     feed.innerHTML=picked.map((a,i)=>accountCard(a,i)).join('');
     $('#personal-feed-empty').hidden=picked.length>0;
     const currentById=new Map(articles.map(a=>[String(a.id||a.url||''),a]));

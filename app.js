@@ -357,7 +357,7 @@
     const track=$('#ticker-track');
     if(!track)return;
     const fallback=[
-      'HAUTE COUTURE','PRÊT-À-PORTER','STREETWEAR','SNEAKER CULTURE','RUNWAY','FASHION WEEK',
+      'HAUTE COUTURE','PRÊT-À-PORTER','RUNWAY','FASHION WEEK',
       'TAILORING','SILHOUETTE','TEXTILE INNOVATION','MATERIALI RICICLATI','CRAFTSMANSHIP',
       'DESIGN CONTEMPORANEO','INDUSTRIAL DESIGN','COLLECTIBLE DESIGN','FURNITURE',
       'ARCHITETTURA','INTERIOR DESIGN','SPATIAL DESIGN','ART & CULTURE','CREATIVE DIRECTION',
@@ -367,7 +367,7 @@
     ];
     const rules=[
       [/fashion|couture|runway|collection|designer|tailor|garment|apparel|wardrobe|fashion week/i,['MODA','RUNWAY','COLLEZIONI','TAILORING','SILHOUETTE','FASHION WEEK']],
-      [/streetwear|sneaker|skate|trainer|footwear|shoe|boot/i,['STREETWEAR','SNEAKER CULTURE','FOOTWEAR','SPORTSTYLE','URBAN CULTURE']],
+      [/streetwear|sneaker|skate|trainer|footwear|shoe|boot/i,['FOOTWEAR','CALZATURE','DESIGN DEL PRODOTTO']],
       [/design|object|product|industrial|chair|lamp|lighting/i,['DESIGN CONTEMPORANEO','INDUSTRIAL DESIGN','OBJECT CULTURE','PRODUCT DESIGN','COLLECTIBLE DESIGN']],
       [/architecture|architect|building|pavilion|interior|space|furniture|home/i,['ARCHITETTURA','INTERIOR DESIGN','FURNITURE','SPATIAL DESIGN','DESIGN DEGLI INTERNI']],
       [/art|artist|exhibition|gallery|museum|culture|creative/i,['ARTE CONTEMPORANEA','ART & CULTURE','VISUAL CULTURE','CREATIVE DIRECTION']],
