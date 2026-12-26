@@ -136,6 +136,7 @@ EXPECTED_MIGRATIONS = {
     "20261117125404_redact_emails_in_public_profiles.sql",
     "20261116225052_index_ghost_active_requests_user_id.sql",
     "20261124194954_restrict_admin_to_owner_account.sql",
+    "20261226145647_restore_anonymous_community_club_reads.sql",
 }
 
 
