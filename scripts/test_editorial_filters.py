@@ -85,6 +85,10 @@ class EditorialFilterTests(unittest.TestCase):
             with self.subTest(title=article["title"]):
                 self.assertTrue(is_relevant(article))
 
+    def test_art_fiscal_and_market_reports_are_business(self):
+        for title in ("IVA al 5% sull’arte, un anno dopo", "Antiquariato in crisi: le sfide del mercato italiano"):
+            self.assertEqual(classify_article({"title": title, "source": "finestresullarte.info", "category": "Art & Culture"}), "Business")
+
     def test_restores_feed_base_category(self):
         self.assertEqual(source_category({"source": "exibart.com", "category": "Technology"}), "Art & Culture")
         self.assertEqual(source_category({"source": "ad-italia.it", "category": "Architecture"}), "Design")

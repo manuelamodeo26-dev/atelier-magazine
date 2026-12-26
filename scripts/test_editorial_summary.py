@@ -279,6 +279,20 @@ class EditorialSummaryTests(unittest.TestCase):
         self.assertEqual(second_payload["model"], "openai/gpt-oss-20b")
         sleep.assert_not_called()
 
+    def test_default_small_model_has_distinct_fallback_on_short_output(self):
+        parts = [" ".join(["moda"] * 60) for _ in range(4)]
+        parts[2] = "**Questa è la frase centrale che riassume il dato principale.** " + parts[2]
+        short = MagicMock()
+        short.__enter__.return_value.read.return_value = json.dumps({
+            "choices": [{"message": {"content": json.dumps({"level":"standard","paragraphs":parts})}}]
+        }).encode()
+        with patch.object(editorial_summary, "API_KEY", "unit-test-key"), patch.object(editorial_summary, "GEMINI_API_KEY", ""), patch.object(editorial_summary, "MODEL", "openai/gpt-oss-20b"), patch.object(editorial_summary, "urlopen", side_effect=[short, self._response()]) as mocked:
+            summary, _ = editorial_summary.generate_editorial_summary(self._article(), "Testo della fonte " * 110)
+        self.assertEqual(editorial_summary._word_count(summary), 320)
+        payloads = [json.loads(c.args[0].data) for c in mocked.call_args_list]
+        self.assertEqual([p["model"] for p in payloads], ["openai/gpt-oss-20b", "openai/gpt-oss-120b"])
+        self.assertIn("lunghezza", payloads[1]["messages"][0]["content"])
+
     def test_structural_failure_is_explained_to_fallback_not_silently_truncated(self):
         parts = [" ".join(["moda"] * 110) for _ in range(4)]
         parts[2] = "**Questa è la frase centrale che riassume il dato principale.** " + parts[2]
