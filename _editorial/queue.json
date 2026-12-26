@@ -15,14 +15,14 @@
       "language": "it",
       "source_language": "en",
       "source_title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
-      "editorial_status": "generation_deferred",
+      "editorial_status": "source_unavailable",
       "image_width": 2364,
       "image_height": 2364,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-26T13:03:11.662543+00:00",
-      "editorial_failure_count": 1,
-      "editorial_failure_reason": "invalid_output",
-      "editorial_retry_after": "2026-12-26T19:03:11.662543+00:00"
+      "editorial_attempted_at": "2026-12-26T21:51:37.688038+00:00",
+      "editorial_failure_count": 2,
+      "editorial_failure_reason": "source_insufficient",
+      "editorial_retry_after": "2026-12-27T21:51:37.688038+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190750/yi-museum-warehouse-conversion-jk-design-office",
@@ -93,11 +93,5 @@
       "editorial_failure_count": 4,
       "editorial_failure_reason": "invalid_output"
     }
-  ],
-  "provider_cooldowns": {
-    "gemini:gemini-3.8-flash": {
-      "reason": "temporary",
-      "until": 1798291091
-    }
-  }
+  ]
 }
