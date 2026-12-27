@@ -1,10 +1,10 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 4,
+  "editorial_queue_count": 3,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-27T13:15:01.657445+00:00",
+  "updated_at": "2026-12-27T22:19:46.676555+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
@@ -75,7 +75,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 29
+    "verified_count": 30
   },
   "articles": [
     {
@@ -323,6 +323,31 @@
       "editorial_summary": "Il progetto di trasformazione del campus della scuola ABF African SOUP a Nabikabala, district di Namutumba, è stato affidato a Alvisi Kirimoto e Perkins&Will. L’iniziativa, in collaborazione con la fondazione Andrea Bocelli, mira a creare un campus integrato che unisca istruzione, cultura, sanità e servizi comunitari. La prima fase, prevista per aprile 2027, copre 850 metri quadrati su un sito di 2.500 metri quadrati, offrendo un nuovo ingresso e spazi pubblici condivisi.\n\nIl cuore del nuovo ingresso è il Mwogo, un’area pubblica circolare coperta che prende il nome dal termine locale per la manioca, coltivata ampiamente nella zona. Il Mwogo è stato scelto dopo consultazioni con la comunità locale e funge da punto di incontro, con un’agora ombreggiata e un anfiteatro a gradini per assemblee e eventi all’aperto. Attorno a questo spazio si trovano un auditorium multifunzionale, uffici amministrativi e una clinica di pronto soccorso, rispondendo alla carenza di servizi sanitari nella regione.\n\n**Il nuovo auditorium ospiterà i programmi di Musica, Danza e Teatro, oltre alle attività del progetto ABF Voices of Uganda.** Il centro sarà inoltre dotato di infrastrutture per elettricità, acqua e connettività digitale, creando la base tecnica per le fasi successive del campus. Il progetto si inserisce in un master plan elaborato da Perkins&Will nel 2023, che prevede l’uso del 1% delle risorse di design per organizzazioni con accesso limitato ai servizi architettonici.\n\nIl master plan prevede anche spazi per alloggi, una casa ospite, strutture sportive, una biblioteca, un ristorante e cucina, e aree per l’infanzia. Le attività educative si concentrano su competenze trasversali come comunicazione, cooperazione e pensiero critico, integrando arte, musica e tecnologie digitali. La partecipazione locale è stata fondamentale: oltre la metà della forza lavoro è proveniente dai villaggi vicini e i mattoni bruciati locali sono stati impiegati, riflettendo pratiche edilizie regionali.",
       "editorial_level": "standard",
       "editorial_word_count": 301,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.archdaily.com/1190606/stefano-boeri-architetti-unveils-project-to-convert-a-1980s-brussels-office-building-into-housing",
+      "title": "Stefano Boeri Architetti trasforma un edificio per uffici a Bruxelles nel complesso residenziale Villa Verde",
+      "excerpt": "Stefano Boeri Architetti has unveiled the design for Villa Verde, a project transforming an office building from the 1980s into a residential complex in Woluwe-Saint-Lambert, Brussels . The initiative is the studio's second project in Belgium for the developer Triple Living and has been proposed as an example of a regeneration model that combines the adaptive reuse of existing buildings with the integration of nature. The design retains the building's structural system, minimizing demolition and integrating vegetation as a living part of the architecture, in line with the office's previously completed Palazzo Verde in Antwerp . Villa Verde addresses the contemporary challenge of giving existing buildings a new life, reducing their environmental impact and adapting them to current housing needs.",
+      "author": "Antonia Piñeiro",
+      "category": "Architecture",
+      "source": "archdaily.com",
+      "date": "2026-12-21T05:30:00+00:00",
+      "url": "https://www.archdaily.com/1190606/stefano-boeri-architetti-unveils-project-to-convert-a-1980s-brussels-office-building-into-housing",
+      "image": "https://images.adsttc.com/media/images/6b27/30b9/5068/a63b/4bff/2ca7/large_jpg/stefano-boeri-architetti-transforms-former-office-building-into-residential-units-with-a-green-facade-in-brussels_2.jpg?1797730517=",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "Stefano Boeri Architetti Unveils Project to Convert a 1980s Brussels Office Building into Housing",
+      "editorial_status": "ready",
+      "image_width": 2000,
+      "image_height": 2667,
+      "image_format": "jpeg",
+      "editorial_title": "Stefano Boeri Architetti trasforma un edificio per uffici a Bruxelles nel complesso residenziale Villa Verde",
+      "editorial_summary": "Lo studio Stefano Boeri Architetti ha presentato Villa Verde, un piano di rigenerazione che converte un fabbricato direzionale degli anni Ottanta nel quartiere di Woluwe-Saint-Lambert a Bruxelles. L'intervento residenziale rappresenta la seconda commessa affidata allo studio italiano dallo sviluppatore Triple Living in Belgio, dopo la realizzazione di Palazzo Verde ad Anversa. L'iniziativa tutela l'ossatura portante esistente limitando la demolizione e unisce il riuso edilizio all'inserimento di elementi vegetali nell'architettura, proponendosi come risposta alle necessità abitative e al contenimento degli impatti ambientali degli immobili obsoleti.\n\nIl complesso riconvertito ospiterà cinquantaquattro alloggi con tagli compresi tra monolocali di quarantotto metri quadrati e appartamenti con tre camere da centodieci metri quadrati. Circa la metà delle abitazioni godrà di un doppio affaccio e di connessioni dirette con spazi aperti pubblici e privati. Una struttura esterna leggera e autoportante affiancherà quella originale, ampliando gli interni tramite logge o balconi e sorreggendo la facciata vegetale. Questo involucro accoglierà ottanta alberi, all'incirca cinquecentoquarantanove metri quadrati di arbusti e quasi tremilatrecentoventisette piante perenni e rampicanti.\n\nL'area circostante si arricchirà di servizi di vicinato come un asilo nido, spazi commerciali e una piazza pedonale e ciclabile, pensata per sostituire il vecchio parcheggio. **I lavori in cantiere avanzano attivamente e hanno raggiunto la quota del tetto per il primo dei tre volumi previsti dal complesso.** Questo lotto iniziale viene adeguato ai requisiti normativi, strutturali ed energetici contemporanei. Gli interventi sulle facciate e sui collegamenti verticali modificano l'edificio secondo i canoni del Bosco Verticale, adattando la tipologia verde alla ristrutturazione sostenibile.\n\nSecondo l'architetto Stefano Boeri, il parco uffici europeo è pieno di proprietà energivore e inadatte al lavoro odierno, la cui demolizione sprecherebbe energia e materiali; nel progetto, la vegetazione funge da abitante a tutti gli effetti, schermando dal calore e sostenendo la biodiversità. Il recupero strutturale definisce le priorità architettoniche globali, come dimostrano le conversioni in residenze dell'ex sanatorio Solsana da parte di Herzog & de Meuron, dell'edificio di Minoru Yamasaki negli Stati Uniti e di una scuola per sfollati in Ucraina con Office for Future.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 335,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-21-v2"
     },
@@ -724,8 +749,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-27T05:43:49.076758+00:00",
-      "image_retry_after": "2026-12-27T17:43:49.076758+00:00",
+      "image_attempted_at": "2026-12-27T22:15:35.298208+00:00",
+      "image_retry_after": "2026-12-28T10:15:35.298208+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
