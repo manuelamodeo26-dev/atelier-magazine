@@ -1,18 +1,18 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 3,
+  "editorial_queue_count": 4,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-27T22:19:46.676555+00:00",
+  "updated_at": "2026-12-28T06:31:36.288080+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 9,
-      "eligible_articles": 0,
+      "articles": 6,
+      "eligible_articles": 1,
       "error": ""
     },
     {
