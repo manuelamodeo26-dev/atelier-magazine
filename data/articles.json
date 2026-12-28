@@ -1,18 +1,18 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 4,
+  "editorial_queue_count": 6,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-28T06:31:36.288080+00:00",
+  "updated_at": "2026-12-28T22:31:18.253210+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 6,
-      "eligible_articles": 1,
+      "articles": 14,
+      "eligible_articles": 2,
       "error": ""
     },
     {
@@ -25,7 +25,7 @@
     {
       "source": "ilsole24ore.com",
       "ok": true,
-      "articles": 7,
+      "articles": 8,
       "eligible_articles": 1,
       "error": ""
     },
@@ -47,7 +47,7 @@
       "source": "archdaily.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 0,
+      "eligible_articles": 1,
       "error": ""
     },
     {
@@ -61,23 +61,89 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 0,
+      "eligible_articles": 1,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 2,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 30
+    "verified_count": 33
   },
   "articles": [
+    {
+      "id": "https://www.exibart.com/arte-antica/a-roma-il-restauro-incontra-la-stampa-3d-cosi-rinasce-la-chiesa-di-santa-maria-della-consolazione/",
+      "title": "A Roma il restauro incontra la stampa 3D: così rinasce la chiesa di Santa Maria della Consolazione",
+      "excerpt": "A pochi passi dal Foro Romano, ai piedi della Rupe Tarpea, la chiesa di Santa Maria della Consolazione ha ritrovato la leggibilità dei suoi apparati decorativi dopo un intervento di restauro finanziato con i fondi del PNRR. Il cantiere, condotto dalla Soprintendenza Speciale di Roma , ha interessato la facciata, il presbiterio, la volta e le superfici dipinte, recuperando stucchi, rilievi e dorature. Tra gli interventi più particolari figura la ricostruzione di alcuni elementi ornamentali attraverso la stampa 3D, successivamente rifiniti e dipinti a mano. Daniela Porro , Soprintendente Speciale di Roma, spiega: «Santa Maria della Consolazione è un luogo profondamente legato alla storia di Roma dalle origini quattrocentesche, quando la chiesa offriva conforto ai condannati a morte presso la vicina Rupe Tarpea, fino alla costruzione dell’attuale edificio tra Cinque e Seicento. Con questo restauro la Soprintendenza prosegue il proprio impegno nella tutela del patrimonio della città, restituendo leggibilità e nuovo splendore a un edificio che racconta secoli di storia e di arte romana». Restauro della chiesa di Santa Maria della Consolazione al Foro Romano. Crediti: Ministero della Cultura Restauro della chiesa di Santa Maria della Consolazione al Foro Romano. Crediti: Ministero della Cultura Prima dei lavori, le superfici della chiesa presentavano depositi di polvere, particolato atmosferico e fuliggine, che avevano progressivamente alterato la percezione delle decorazioni. Alle condizioni di degrado si aggiungevano i danni provocati dalle infiltrazioni d’acqua, responsabili di fessurazioni, distacchi e perdite di materiale. Le operazioni hanno previsto la pulitura e la messa in sicurezza delle superfici, il consolidamento di stucchi, intonaci e pitture e il risanamento delle lesioni presenti nella volta e nell’abside. Anche la facciata in travertino è stata interessata da interventi di pulitura, che ne hanno recuperato la tonalità originaria, mettendo in relazione il primo ordine seicentesco con quello superiore, completato nell’Ottocento, e con la scalinata realizzata nel 1943. Restauro della chiesa di Santa Maria della Consolazione al Foro Romano. Crediti: Minis",
+      "author": "redazione",
+      "category": "Technology",
+      "source": "exibart.com",
+      "date": "2026-12-28T20:53:52+00:00",
+      "url": "https://www.exibart.com/arte-antica/a-roma-il-restauro-incontra-la-stampa-3d-cosi-rinasce-la-chiesa-di-santa-maria-della-consolazione/",
+      "image": "https://www.exibart.com/repository/media/2026/12/13-facciata-1024x768.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1024,
+      "image_height": 768,
+      "image_format": "jpeg",
+      "editorial_summary": "A Roma si è concluso il restauro della chiesa di Santa Maria della Consolazione, situata presso la Rupe Tarpea e vicina al Foro Romano. Il cantiere, diretto dalla Soprintendenza Speciale di Roma guidata da Daniela Porro, è stato finanziato con le risorse del PNRR. Come ha precisato il Ministro della Cultura Alessandro Giuli, l'opera rientra nei centocinquanta cantieri conclusi dalla Soprintendenza con tali fondi. L'intervento ha interessato la facciata in travertino, il presbiterio, la volta e le superfici dipinte, restituendo piena leggibilità a stucchi, rilievi e dorature storiche.\n\nPrima dei lavori, le superfici interne presentavano depositi di polvere, fuliggine e particolato atmosferico, oltre a fessurazioni, distacchi e perdite causati da infiltrazioni di acqua. I tecnici hanno effettuato puliture, consolidamenti di intonaci e risanamenti delle lesioni nella volta e nell'abside. I saggi stratigrafici hanno permesso di individuare la successione delle finiture e le tinte originali. Sull'arcone sono state recuperate due figure femminili prive di porzioni di volti, mani, piedi e festoni, sostituendo le vecchie integrazioni difformi con nuove modellazioni eseguite interamente a mano.\n\n**La ricostruzione tramite stampa 3D in polistirolo resinato ha permesso di ripristinare elementi rimossi per il loro peso eccessivo.** L'architetto Chiara Andreotti ha evidenziato come l'unione tra innovazione tecnologica e tecniche tradizionali abbia risolto criticità conservative complesse. Questo procedimento digitale ha ricreato lo stemma della famiglia Riario, modellato basandosi sull'originale, e una figura d'angelo, riprodotta specularmente prendendo a modello la scultura conservata sul lato opposto della volta. Entrambi i nuovi elementi plastici, sensibilmente più leggeri, sono stati poi rifiniti e dipinti a mano prima dell'installazione definitiva.\n\nL'edificio vanta una complessa stratificazione storica, essendo stato consacrato nel novembre 1470 per offrire conforto spirituale ai condannati a morte e fungere da chiesa dell'adiacente ospedale. La ricostruzione cinquecentesca fu affidata a Martino Longhi il Vecchio tra il 1583 e il 1606, mentre Pasquale Belli completò il secondo ordine della facciata nel 1827, raccordato alla scalinata del 1943. L'abside accoglie le decorazioni di Cristoforo Roncalli detto il Pomarancio, affiancato nelle cappelle laterali dalle testimonianze pittoriche di Giovanni Baglione, Marzio di Colantonio e Francesco Nappi.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 342,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.vogue.it/article/essere-sexy-nel-2027-cosa-significa-secondo-le-sfilate",
+      "title": "Cos'è “sexy” nel 2027? La nuova idea di sensualità secondo le passerelle, da Prada a Gucci",
+      "excerpt": "Dalle trasparenze agli spacchi vertiginosi, passando per il ritorno del reggiseno a vista. Ecco cosa significa essere sexy nel 2027 secondo gli stilisti",
+      "author": "Alexandre Marain",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-28T18:23:28+00:00",
+      "url": "https://www.vogue.it/article/essere-sexy-nel-2027-cosa-significa-secondo-le-sfilate",
+      "image": "https://compass-media.vogue.it/photos/6b32671bea8768ee6da02889/16:9/w_1280,c_limit/download%20(4).png",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp",
+      "editorial_summary": "Le sfilate primavera‑estate 2027 hanno dichiarato che la sensualità è entrata in una nuova era: tagli strategici, spacchi vertiginosi e sex appeal da ogni angolazione. Prada, Chloé e Dior hanno promosso il reggiseno a vista, trasformandolo da capo funzionale a simbolo di emancipazione e autodeterminazione. Gucci ha riportato il porno chic di Tom Ford, mentre Alex Consani ha presentato abiti neri quasi interamente aperti, evidenziando la silhouette con cut‑out. In questo contesto, la moda si concentra sull’espressione personale più che sulla seduzione tradizionale.\n\nLa nuova idea di sensualità si basa su abiti pensati per la vita reale, celebrando il savoir‑faire e l’eccellenza artigianale. Gli stilisti puntano su lunghezze accorciate, spacchi vertiginosi e trasparenze che lasciano poco all’immaginazione. Sarah Burton di Givenchy rilegge i codici biker trasformandoli in tute corte di pelle, mentre Dolce & Gabbana e Roberto Cavalli giocano con stampe per aggiungere una nota di trasgressione alle silhouette. Il risultato è un mix di provocazione e sovversione che si traduce in un atteggiamento spavaldo e irriverente.\n\n**Il nuovo sexy del 2027 è una questione di attitudine, non di codici prestabiliti, e si manifesta attraverso la libertà di interpretare il proprio corpo come spazio di espressione personale.** In questa visione, essere provocanti non implica rinunciare all’eleganza; si può giocare con la nudità senza essere eccessivi, trasformando un capo tradizionalmente intimo in una dichiarazione di stile. Il reggiseno a vista diventa così un simbolo di autodeterminazione, mentre le trasparenze e i cut‑out invitano a raccontare la propria identità attraverso ciò che si sceglie di mostrare e di lasciare immaginare.\n\nLe conseguenze di questa nuova sensibilità si riflettono nella scelta di abiti che sfidano le convenzioni: abiti con spacchi vertiginosi, cut‑out e trasparenze rivelatrici, tute di pelle sensuale e stampe audaci. Il messaggio è chiaro: dress to kill. Questa evoluzione della sensualità, documentata dalle passerelle di Prada, Gucci, Dior e altri, indica una tendenza verso un’abbigliamento che celebra l’autenticità e la libertà di espressione, senza cadere nella mera provocazione per il suo valore estetico.",
+      "editorial_level": "standard",
+      "editorial_word_count": 336,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.vogue.it/moda/article/calendario-paris-haute-couture",
+      "title": "Il calendario della Paris Haute Couture Week primavera estate 2027",
+      "excerpt": "Grande attesa per il ritorno di Atelier Versace firmato da Pieter Mulier e per il debutto di Hermès nella moda couture. Ecco il calendario della settimana dedicata all'Alta Moda, in scena dal 25 al 28 gennaio 2027, e tutto quello che c'è da sapere secondo Vogue Italia",
+      "author": "Giulia Di Giamberardino, Valentina Abate",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-28T16:12:52+00:00",
+      "url": "https://www.vogue.it/moda/article/calendario-paris-haute-couture",
+      "image": "https://compass-media.vogue.it/photos/6b327e6bea8768ee6da02a22/master/pass/GettyImages-2285039141.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 4256,
+      "image_height": 2837,
+      "image_format": "webp",
+      "editorial_summary": "La Fédération de la Haute Couture et de la Mode ha ufficializzato il programma per le collezioni femminili di Alta Moda primavera estate 2027, previste a Parigi dal 25 al 28 gennaio. La manifestazione parigina seguirà direttamente la settimana maschile dedicata all'autunno inverno 2027 2028 e comprenderà complessivamente trentuno appuntamenti. Il calendario si aprirà la mattina del 25 gennaio con la sfilata di Schiaparelli alle ore 10:00, mentre la maison Aelis è stata indicata per chiudere ufficialmente la serie delle passerelle nel tardo pomeriggio del 28 gennaio.\n\nIl percorso delle quattro giornate vedrà stilisti affermati consolidare il proprio lavoro: Jonathan Anderson presenterà la sua terza prova sartoriale per Christian Dior, affiancato da Matthieu Blazy per Chanel e da Silvana Armani alla guida di Armani Privé. Duran Lantink proporrà invece la sua seconda collezione per Jean Paul Gaultier. Tra le assenze figurano Fendi e la maison Balenciaga, che ha recentemente nominato Martine Rose prima donna alla direzione creativa, mentre confermano il rientro in calendario Maison Margiela, Iris Van Herpen, Viktor&Rolf ed Elie Saab.\n\nLa sera del 26 gennaio alle ore 20:30 Atelier Versace tornerà ufficialmente sulle passerelle parigine con la prima collezione ideata dal nuovo direttore creativo Pieter Mulier per la linea fondata nel 1989 da Gianni Versace. **Il marchio italiano partecipa alla settimana della moda come divisione di 1913 Group, nuova denominazione assunta dal Gruppo Prada.** Il giorno seguente, mercoledì 27 gennaio alle 19:30, la maison Hermès presenterà il suo debutto assoluto nell'Alta Moda sotto la guida stilistica di Nadège Vanhée, direttrice del prêt-à-porter femminile dal 2014.\n\nIl calendario parigino accoglierà inoltre le collezioni di esordienti internazionali, con le sfilate previste per la creativa turca Dilara Findikoglu e per il marchio cinese Shuxuan G durante la giornata conclusiva. Accanto ai défilé di moda, diverse aziende mostreranno in città le nuove collezioni di Alta Gioielleria. Sebbene gli show dal vivo restino riservati agli addetti ai lavori del settore accreditati, il pubblico potrà seguire le sfilate in tempo reale tramite le dirette in live streaming trasmesse sui canali social ufficiali e sui portali dei marchi.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 347,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.finestresullarte.info/attualita/apricale-via-al-restauro-degli-affreschi-nella-chiesa-di-santa-maria-degli-angeli",
       "title": "Apricale (Imperia), al via il restauro degli affreschi nella chiesa di Santa Maria degli Angeli",
@@ -749,8 +815,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-27T22:15:35.298208+00:00",
-      "image_retry_after": "2026-12-28T10:15:35.298208+00:00",
+      "image_attempted_at": "2026-12-28T22:27:46.291373+00:00",
+      "image_retry_after": "2026-12-29T10:27:46.291373+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""

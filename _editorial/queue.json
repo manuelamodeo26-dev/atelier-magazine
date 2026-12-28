@@ -2,6 +2,29 @@
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "articles": [
     {
+      "id": "https://www.archdaily.com/1190996/luke-him-sau-educational-foundation-call-for-entries-green-journey-the-2nd-subtropical-sustainable-design-competition",
+      "title": "[Luke Him Sau Educational Foundation] Call for Entries: Green Journey — The 2nd Subtropical Sustainable Design Competition",
+      "excerpt": "The 2nd Subtropical Sustainable Design Competition (SSDC), themed \"Green Journey,\" is officially open for entries. Jointly organized by the School of Architecture at South China University of Technology (SCUT) and the State Key Laboratory of Subtropical Building and Urban Science, and funded by the Luke Him Sau Educational Foundation, the competition invites university students worldwide to explore climate-responsive sustainable design for everyday mobility and public spaces in subtropical regions. Design Brief: Participants are challenged to design an innovative, climate-responsive open waiting pavilion (10–15 m²) for public settings. Aiming for real-world construction, proposals should integrate passive cooling, shading, rainwater protection, low-carbon materials, and",
+      "author": "Rene Submissions",
+      "category": "Design",
+      "source": "archdaily.com",
+      "date": "2026-12-28T09:25:00+00:00",
+      "url": "https://www.archdaily.com/1190996/luke-him-sau-educational-foundation-call-for-entries-green-journey-the-2nd-subtropical-sustainable-design-competition",
+      "image": "https://images.adsttc.com/media/images/6b32/7263/3184/a500/0113/b38c/large_jpg/SSDC_2nd-Poster.jpg?1798468212=",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "[Luke Him Sau Educational Foundation] Call for Entries: Green Journey — The 2nd Subtropical Sustainable Design Competition",
+      "editorial_status": "source_unavailable",
+      "image_width": 1728,
+      "image_height": 2304,
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-28T22:27:48.544432+00:00",
+      "editorial_failure_count": 1,
+      "editorial_failure_reason": "source_insufficient",
+      "editorial_retry_after": "2026-12-29T10:27:48.544432+00:00"
+    },
+    {
       "id": "https://www.vogue.it/article/bilancio-della-musica-2026-wrapped-scelte-algoritmi",
       "title": "Non il solito bilancio della musica del 2026: quante canzoni abbiamo ascoltato senza sceglierle veramente?",
       "excerpt": "Il bilancio della musica del 2026 dà una fotografia dei nostri gusti musicali, ma davvero la memoria segue gli stessi ritmi degli algoritmi?",
@@ -44,6 +67,23 @@
       "editorial_failure_count": 3,
       "editorial_failure_reason": "source_insufficient",
       "editorial_retry_after": "2026-12-29T22:18:15.615464+00:00"
+    },
+    {
+      "id": "https://www.finestresullarte.info/attualita/santa-maria-della-consolazione-foro-romano-restaurata",
+      "title": "A Roma, il restauro recupera la bellezza di Santa Maria della Consolazione: restaurati stucchi, affreschi e dorature",
+      "excerpt": "Il restauro ha restituito luce e leggibilità alla ricca decorazione di Santa Maria della Consolazione al Foro Romano, a Roma. Grazie ai PNRR, sono stati recuperati la facciata, il presbiterio e gli apparati decorativi interni, con un’operazione che ha unito tecniche tradizionali e tecnologie innovative, tra cui la stampa 3D.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-28T09:53:50+00:00",
+      "url": "https://www.finestresullarte.info/attualita/santa-maria-della-consolazione-foro-romano-restaurata",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/restauro-santa-maria-della-consolazione-facciata.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "pending",
+      "image_width": 1600,
+      "image_height": 1143,
+      "image_format": "jpeg"
     },
     {
       "id": "https://www.archdaily.com/1190751/snohetta-and-batlleiroig-to-design-liceu-mar-opera-venue-and-public-space-on-barcelonas-waterfront",
@@ -91,11 +131,5 @@
       "editorial_failure_reason": "source_insufficient",
       "editorial_retry_after": "2026-12-29T22:18:15.779925+00:00"
     }
-  ],
-  "provider_cooldowns": {
-    "gemini:gemini-3.8-flash": {
-      "reason": "temporary",
-      "until": 1798440390
-    }
-  }
+  ]
 }
