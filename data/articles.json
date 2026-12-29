@@ -1,17 +1,17 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 6,
+  "editorial_queue_count": 8,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-29T07:07:42.732380+00:00",
+  "updated_at": "2026-12-29T19:57:07.327208+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 6,
+      "articles": 13,
       "eligible_articles": 0,
       "error": ""
     },
@@ -47,21 +47,21 @@
       "source": "archdaily.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 2,
+      "eligible_articles": 1,
       "error": ""
     },
     {
       "source": "fashionista.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 0,
       "error": ""
     },
     {
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 1,
+      "eligible_articles": 2,
       "error": ""
     },
     {
@@ -837,8 +837,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-28T22:27:46.291373+00:00",
-      "image_retry_after": "2026-12-29T10:27:46.291373+00:00",
+      "image_attempted_at": "2026-12-29T19:57:02.431737+00:00",
+      "image_retry_after": "2026-12-30T07:57:02.431737+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""

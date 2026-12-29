@@ -19,10 +19,31 @@
       "image_width": 1728,
       "image_height": 2304,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-28T22:27:48.544432+00:00",
+      "editorial_attempted_at": "2026-12-29T19:57:04.414684+00:00",
+      "editorial_failure_count": 2,
+      "editorial_failure_reason": "source_insufficient",
+      "editorial_retry_after": "2026-12-30T19:57:04.414684+00:00"
+    },
+    {
+      "id": "https://www.exibart.com/attualita/legge-di-bilancio-2027-risorse-tagli-e-novita-per-la-cultura/",
+      "title": "Approvata la Legge di Bilancio 2027: risorse, tagli e novità per la cultura",
+      "excerpt": "Con 107 voti favorevoli e 60 contrari, nella mattinata di oggi, 29 dicembre, il Senato ha approvato in via definitiva la Legge di Bilancio 2027, accogliendo senza modifiche il testo trasmesso dalla Camera dei deputati. Il voto finale è arrivato dopo che l’Aula di Palazzo Madama aveva accordato la fiducia al Governo con 112 voti favorevoli e 66 contrari. Dall’ampliamento dell’Art Bonus alla stabilizzazione del personale del Ministero della Cultura, dal sostegno all’editoria al rifinanziamento del cinema e dell’audiovisivo, la manovra comprende una serie di interventi che interessano il sistema culturale italiano, intervenendo anche sulla conservazione del patrimonio storico-artistico, sulla formazione musicale e sulla valorizzazione degli archivi. Sul piano finanziario, secondo i dossier parlamentari, per il 2027 le spese finali del Ministero della Cultura si attestano a circa 3,4 miliardi di euro, con un incremento dell’11% rispetto alla legge di bilancio del 2026 , ma con una riduzione di 81,1 milioni rispetto agli stanziamenti già previsti a legislazione vigente per il prossimo anno. Ecco le principali misure che riguardano il settore della cultura e del turismo. Palazzo Madama Le risorse del MiC crescono rispetto al 2026 ma la manovra riduce gli stanziamenti previsti Il bilancio integrato del Ministero della Cultura prevede per il 2027 spese finali pari a 3 miliardi e 403,2 milioni di euro, contro i 3 miliardi e 66,6 milioni stanziati dalla legge di bilancio 2026. Un incremento di 336,6 milioni, riconducibile prevalentemente alla crescita delle spese in conto capitale. Le risorse scenderanno a 2 miliardi e 972,3 milioni nel 2028 e a 2 miliardi e 907,8 milioni nel 2029. Il confronto con il bilancio dell’anno precedente, tuttavia, non restituisce da solo gli effetti della nuova manovra. Rispetto alle previsioni a legislazione vigente per il 2027, che ammontavano a 3 miliardi e 484,3 milioni, il provvedimento determina infatti una riduzione complessiva di 81,1 milioni. Le modifiche agli stanziamenti già previsti, contenute nella Sezione II, comportano un incremento netto di 40,8 milioni, mentre le nuove disposizioni normative della Sezione I determinano una dimi",
+      "author": "Redazione",
+      "category": "Business",
+      "source": "exibart.com",
+      "date": "2026-12-29T17:30:34+00:00",
+      "url": "https://www.exibart.com/attualita/legge-di-bilancio-2027-risorse-tagli-e-novita-per-la-cultura/",
+      "image": "https://www.exibart.com/repository/media/2026/12/File_Aula-palazzo-madama.jpg-Wikimedia-Commons.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "source_unavailable",
+      "image_width": 1280,
+      "image_height": 960,
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-29T19:57:05.960547+00:00",
       "editorial_failure_count": 1,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-29T10:27:48.544432+00:00"
+      "editorial_retry_after": "2026-12-30T07:57:05.960547+00:00"
     },
     {
       "id": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
@@ -48,6 +69,27 @@
       "editorial_retry_after": "2026-12-29T22:18:15.615464+00:00"
     },
     {
+      "id": "https://www.finestresullarte.info/attualita/legge-di-bilancio-2027-manovra-approvata-misure-cultura-e-turismo",
+      "title": "Legge di Bilancio 2027 approvata: ecco le misure per cultura e turismo",
+      "excerpt": "Il Senato ha approvato in via definitiva la manovra per il 2027, con 107 voti favorevoli e 60 contrari. Tra le novità per la cultura l’estensione dell’Art Bonus, la stabilizzazione di personale del Ministero, la proroga per Ales, il Fondo per gli archivi delle donne e il recupero dei beni archivistici danneggiati dalle alluvioni. La dotazione del MiC è però rid",
+      "author": "Redazione",
+      "category": "Business",
+      "source": "finestresullarte.info",
+      "date": "2026-12-29T15:24:16+00:00",
+      "url": "https://www.finestresullarte.info/attualita/legge-di-bilancio-2027-manovra-approvata-misure-cultura-e-turismo",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/aula-senato-1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "source_unavailable",
+      "image_width": 1600,
+      "image_height": 822,
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-29T19:57:07.244327+00:00",
+      "editorial_failure_count": 1,
+      "editorial_failure_reason": "source_insufficient",
+      "editorial_retry_after": "2026-12-30T07:57:07.244327+00:00"
+    },
+    {
       "id": "https://www.archdaily.com/1190900/task-eternal-a-museum-within-a-museum-open-architecture",
       "title": "Task Eternal — A Museum Within a Museum / OPEN Architecture",
       "excerpt": "Within Powerhouse Parramatta's largest exhibition hall, OPEN Architecture has created Task Eternal, a multilevel museum within a museum, transforming an 18-metre-high space with a 2,200-square-metre footprint into an immersive architectural world. Conceived as a temporary building with a three-year lifespan, the project occupies approximately 3,000 square metres across multiple levels, giving spatial form to humanity's pursuit of flight and the desire to venture beyond Earth, while reflecting on the implications for our shared planet.",
@@ -65,10 +107,10 @@
       "image_width": 2000,
       "image_height": 1324,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-29T07:05:17.161137+00:00",
-      "editorial_failure_count": 1,
+      "editorial_attempted_at": "2026-12-29T19:57:06.065518+00:00",
+      "editorial_failure_count": 2,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-29T19:05:17.161137+00:00"
+      "editorial_retry_after": "2026-12-30T19:57:06.065518+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/santa-maria-della-consolazione-foro-romano-restaurata",
@@ -137,15 +179,5 @@
       "editorial_failure_reason": "source_insufficient",
       "editorial_retry_after": "2026-12-29T22:18:15.779925+00:00"
     }
-  ],
-  "provider_cooldowns": {
-    "groq:openai/gpt-oss-120b": {
-      "reason": "configuration",
-      "until": 1798549531
-    },
-    "gemini:gemini-3.8-flash": {
-      "reason": "temporary",
-      "until": 1798528962
-    }
-  }
+  ]
 }
