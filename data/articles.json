@@ -4,15 +4,15 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-28T22:31:18.253210+00:00",
+  "updated_at": "2026-12-29T07:07:42.732380+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 14,
-      "eligible_articles": 2,
+      "articles": 6,
+      "eligible_articles": 0,
       "error": ""
     },
     {
@@ -32,7 +32,7 @@
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 18,
+      "articles": 17,
       "eligible_articles": 0,
       "error": ""
     },
@@ -47,7 +47,7 @@
       "source": "archdaily.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 2,
       "error": ""
     },
     {
@@ -75,7 +75,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 33
+    "verified_count": 34
   },
   "articles": [
     {
@@ -141,6 +141,28 @@
       "editorial_summary": "La Fédération de la Haute Couture et de la Mode ha ufficializzato il programma per le collezioni femminili di Alta Moda primavera estate 2027, previste a Parigi dal 25 al 28 gennaio. La manifestazione parigina seguirà direttamente la settimana maschile dedicata all'autunno inverno 2027 2028 e comprenderà complessivamente trentuno appuntamenti. Il calendario si aprirà la mattina del 25 gennaio con la sfilata di Schiaparelli alle ore 10:00, mentre la maison Aelis è stata indicata per chiudere ufficialmente la serie delle passerelle nel tardo pomeriggio del 28 gennaio.\n\nIl percorso delle quattro giornate vedrà stilisti affermati consolidare il proprio lavoro: Jonathan Anderson presenterà la sua terza prova sartoriale per Christian Dior, affiancato da Matthieu Blazy per Chanel e da Silvana Armani alla guida di Armani Privé. Duran Lantink proporrà invece la sua seconda collezione per Jean Paul Gaultier. Tra le assenze figurano Fendi e la maison Balenciaga, che ha recentemente nominato Martine Rose prima donna alla direzione creativa, mentre confermano il rientro in calendario Maison Margiela, Iris Van Herpen, Viktor&Rolf ed Elie Saab.\n\nLa sera del 26 gennaio alle ore 20:30 Atelier Versace tornerà ufficialmente sulle passerelle parigine con la prima collezione ideata dal nuovo direttore creativo Pieter Mulier per la linea fondata nel 1989 da Gianni Versace. **Il marchio italiano partecipa alla settimana della moda come divisione di 1913 Group, nuova denominazione assunta dal Gruppo Prada.** Il giorno seguente, mercoledì 27 gennaio alle 19:30, la maison Hermès presenterà il suo debutto assoluto nell'Alta Moda sotto la guida stilistica di Nadège Vanhée, direttrice del prêt-à-porter femminile dal 2014.\n\nIl calendario parigino accoglierà inoltre le collezioni di esordienti internazionali, con le sfilate previste per la creativa turca Dilara Findikoglu e per il marchio cinese Shuxuan G durante la giornata conclusiva. Accanto ai défilé di moda, diverse aziende mostreranno in città le nuove collezioni di Alta Gioielleria. Sebbene gli show dal vivo restino riservati agli addetti ai lavori del settore accreditati, il pubblico potrà seguire le sfilate in tempo reale tramite le dirette in live streaming trasmesse sui canali social ufficiali e sui portali dei marchi.",
       "editorial_level": "approfondimento",
       "editorial_word_count": 347,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.vogue.it/article/bilancio-della-musica-2026-wrapped-scelte-algoritmi",
+      "title": "Non il solito bilancio della musica del 2026: quante canzoni abbiamo ascoltato senza sceglierle veramente?",
+      "excerpt": "Il bilancio della musica del 2026 dà una fotografia dei nostri gusti musicali, ma davvero la memoria segue gli stessi ritmi degli algoritmi?",
+      "author": "Marco Torcasio",
+      "category": "Business",
+      "source": "vogue.it",
+      "date": "2026-12-28T05:30:00+00:00",
+      "url": "https://www.vogue.it/article/bilancio-della-musica-2026-wrapped-scelte-algoritmi",
+      "image": "https://compass-media.vogue.it/photos/6b2a778344e90d26b780c88b/16:9/w_1280,c_limit/MCDCLKI_EC031.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp",
+      "editorial_summary": "Nel 2026 gli algoritmi continuano a definire la colonna sonora personale grazie a iniziative come Spotify Wrapped, Apple Music Replay e YouTube Music Recap. Questi riepiloghi annuali trasformano dati di ascolto in narrazioni condivisibili, spostando il bilancio musicale da semplice statistica a strumento di auto‑rappresentazione. Oltre alla musica, il modello si è esteso a Goodreads, Strava, Duolingo, Steam e persino Tinder, creando un ecosistema in cui ogni aspetto della vita quotidiana può essere riassunto e pubblicato online.\n\nSecondo Luminate, nei primi sei mesi del 2026 sono state registrate a livello globale 2.800 miliardi di riproduzioni audio on‑demand, con un incremento del 9,8 % rispetto allo stesso periodo dell’anno precedente. In Italia, i dati della FIMI indicano oltre 52 miliardi di stream nello stesso semestre. Queste cifre mostrano come lo streaming sia ormai la principale modalità di fruizione musicale, ma allo stesso tempo evidenziano la dipendenza da algoritmi che selezionano i brani e li inseriscono automaticamente nelle playlist, influenzando così il risultato finale del Wrapped.\n\n**Il Wrapped include solo gli ascolti superiori ai trenta secondi, indipendentemente dalla modalità di scoperta del brano.** Questo criterio fa sì che una traccia inserita da autoplay o suggerita da una playlist venga conteggiata allo stesso modo di un brano cercato deliberatamente. Molti utenti aprono Spotify in sottofondo mentre svolgono altre attività e, senza rendersene conto, contribuiscono al proprio ranking annuale. La soglia dei trenta secondi, quindi, mescola scelte consapevoli e ascolti casuali, rendendo difficile distinguere tra gusti autentici e influenze algoritmiche nella cultura.\n\nIl limite del Wrapped diventa evidente quando si considerano le esperienze non tracciate dalle piattaforme: concerti, vinili e dj set. In Italia, la SIAE ha registrato nel 2025 una spesa del pubblico di 1,16 miliardi di euro per i concerti, mentre il primo semestre del 2026 ha visto una crescita del 18,5 % dei ricavi del vinile secondo la FIMI. Questi dati mostrano che la fruizione musicale rimane plurale e che le statistiche di streaming rappresentano solo una parte del panorama culturale contemporaneo globali oggi.",
+      "editorial_level": "standard",
+      "editorial_word_count": 337,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-21-v2"
     },

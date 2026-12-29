@@ -25,27 +25,6 @@
       "editorial_retry_after": "2026-12-29T10:27:48.544432+00:00"
     },
     {
-      "id": "https://www.vogue.it/article/bilancio-della-musica-2026-wrapped-scelte-algoritmi",
-      "title": "Non il solito bilancio della musica del 2026: quante canzoni abbiamo ascoltato senza sceglierle veramente?",
-      "excerpt": "Il bilancio della musica del 2026 dà una fotografia dei nostri gusti musicali, ma davvero la memoria segue gli stessi ritmi degli algoritmi?",
-      "author": "Marco Torcasio",
-      "category": "Business",
-      "source": "vogue.it",
-      "date": "2026-12-28T05:30:00+00:00",
-      "url": "https://www.vogue.it/article/bilancio-della-musica-2026-wrapped-scelte-algoritmi",
-      "image": "https://compass-media.vogue.it/photos/6b2a778344e90d26b780c88b/16:9/w_1280,c_limit/MCDCLKI_EC031.jpg",
-      "image_verified": true,
-      "language": "it",
-      "editorial_status": "generation_deferred",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "webp",
-      "editorial_attempted_at": "2026-12-28T06:31:30.957418+00:00",
-      "editorial_failure_count": 1,
-      "editorial_failure_reason": "invalid_output",
-      "editorial_retry_after": "2026-12-28T12:31:30.957418+00:00"
-    },
-    {
       "id": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
       "title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
       "excerpt": "A spiralling tower of books sits at the heart of Ang Mo Kio Library in Singapore , created by architecture studio Scott Brownrigg within a shopping mall's old cinema . The 3,000-square-metre library is located in the residential area of Ang Mo Kio (AMK) on the fourth level of the bustling AMK Hub shopping mall. This site, previously occupied by a cinema, was chosen to maximise accessibility and footfall. Drawings and photographs Floor plan Section Scott Brownrigg's goal for the project was to subvert the typical notion of a library as a \"silent and uniform\" space and instead cater for a range of educational activities. This resulted in the Ang Mo Kio library becoming what project design lead Rosanna Chong coined a \"library-plex\". Explaining the concept, Chong defined a library-plex as a place \"where [the library] becomes a lifestyle destination that could cater to different generations and enhance learning and reading, while still retaining the essence of what makes a library a library\". \"We particularly departed from the idea that a library should be a totally silent and uniform environment dominated by rows of bookshelves and reading tables,\" she told Dezeen. Ang Mo Kio Library has a T-shaped plan, organised around two main axes – one horizontal and one vertical. After entering through the foyer, which is its vertical axis, visitors are greeted by a generous double-height space with a spiralling tower of books. Resonating with the site's cinematic heritage, the core of this sculptural tower houses a flexible 360-degree digital environment featuring surround sound and central seating. The tower also introduces the library's main design motif used throughout the space – the shelf. \"The shelves create portals and openings that frame views into study nooks, while also forming alcoves for seating and reading,\" said Chong. \"Through variations in height, arrangement and configuration, they establish different degrees of enclosure, create pockets of activity and guide circulation. This allows the bookshelves to do more than house the collection,\" she continued. The double-height space opens out into the main library area – its horizontal axis – which houses the adult ",
@@ -69,6 +48,29 @@
       "editorial_retry_after": "2026-12-29T22:18:15.615464+00:00"
     },
     {
+      "id": "https://www.archdaily.com/1190900/task-eternal-a-museum-within-a-museum-open-architecture",
+      "title": "Task Eternal — A Museum Within a Museum / OPEN Architecture",
+      "excerpt": "Within Powerhouse Parramatta's largest exhibition hall, OPEN Architecture has created Task Eternal, a multilevel museum within a museum, transforming an 18-metre-high space with a 2,200-square-metre footprint into an immersive architectural world. Conceived as a temporary building with a three-year lifespan, the project occupies approximately 3,000 square metres across multiple levels, giving spatial form to humanity's pursuit of flight and the desire to venture beyond Earth, while reflecting on the implications for our shared planet.",
+      "author": "Xiaoyin Kuang",
+      "category": "Architecture",
+      "source": "archdaily.com",
+      "date": "2026-12-29T00:00:00+00:00",
+      "url": "https://www.archdaily.com/1190900/task-eternal-a-museum-within-a-museum-open-architecture",
+      "image": "https://images.adsttc.com/media/images/6b30/8d5d/3184/a500/0113/ad6c/large_jpg/Act_4_Entrance_to_James_Turrell_s_Shangri_La__Over_The_Hump_..jpg?1798344046=",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "Task Eternal — A Museum Within a Museum / OPEN Architecture",
+      "editorial_status": "source_unavailable",
+      "image_width": 2000,
+      "image_height": 1324,
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-29T07:05:17.161137+00:00",
+      "editorial_failure_count": 1,
+      "editorial_failure_reason": "source_insufficient",
+      "editorial_retry_after": "2026-12-29T19:05:17.161137+00:00"
+    },
+    {
       "id": "https://www.finestresullarte.info/attualita/santa-maria-della-consolazione-foro-romano-restaurata",
       "title": "A Roma, il restauro recupera la bellezza di Santa Maria della Consolazione: restaurati stucchi, affreschi e dorature",
       "excerpt": "Il restauro ha restituito luce e leggibilità alla ricca decorazione di Santa Maria della Consolazione al Foro Romano, a Roma. Grazie ai PNRR, sono stati recuperati la facciata, il presbiterio e gli apparati decorativi interni, con un’operazione che ha unito tecniche tradizionali e tecnologie innovative, tra cui la stampa 3D.",
@@ -80,10 +82,14 @@
       "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/restauro-santa-maria-della-consolazione-facciata.jpg",
       "image_verified": true,
       "language": "it",
-      "editorial_status": "pending",
+      "editorial_status": "generation_deferred",
       "image_width": 1600,
       "image_height": 1143,
-      "image_format": "jpeg"
+      "image_format": "jpeg",
+      "editorial_attempted_at": "2026-12-29T07:07:42.669470+00:00",
+      "editorial_failure_count": 1,
+      "editorial_failure_reason": "invalid_output",
+      "editorial_retry_after": "2026-12-29T13:07:42.669470+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190751/snohetta-and-batlleiroig-to-design-liceu-mar-opera-venue-and-public-space-on-barcelonas-waterfront",
@@ -131,5 +137,15 @@
       "editorial_failure_reason": "source_insufficient",
       "editorial_retry_after": "2026-12-29T22:18:15.779925+00:00"
     }
-  ]
+  ],
+  "provider_cooldowns": {
+    "groq:openai/gpt-oss-120b": {
+      "reason": "configuration",
+      "until": 1798549531
+    },
+    "gemini:gemini-3.8-flash": {
+      "reason": "temporary",
+      "until": 1798528962
+    }
+  }
 }
