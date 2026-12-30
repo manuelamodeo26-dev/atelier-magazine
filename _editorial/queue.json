@@ -19,10 +19,10 @@
       "image_width": 1728,
       "image_height": 2304,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-29T19:57:04.414684+00:00",
-      "editorial_failure_count": 2,
+      "editorial_attempted_at": "2026-12-30T23:28:01.050889+00:00",
+      "editorial_failure_count": 3,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-30T19:57:04.414684+00:00"
+      "editorial_retry_after": "2027-01-01T23:28:01.050889+00:00"
     },
     {
       "id": "https://www.exibart.com/attualita/legge-di-bilancio-2027-risorse-tagli-e-novita-per-la-cultura/",
@@ -40,10 +40,10 @@
       "image_width": 1280,
       "image_height": 960,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-29T19:57:05.960547+00:00",
-      "editorial_failure_count": 1,
+      "editorial_attempted_at": "2026-12-30T23:28:02.590235+00:00",
+      "editorial_failure_count": 2,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-30T07:57:05.960547+00:00"
+      "editorial_retry_after": "2026-12-31T23:28:02.590235+00:00"
     },
     {
       "id": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
@@ -84,10 +84,10 @@
       "image_width": 1600,
       "image_height": 822,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-29T19:57:07.244327+00:00",
-      "editorial_failure_count": 1,
+      "editorial_attempted_at": "2026-12-30T23:28:07.018086+00:00",
+      "editorial_failure_count": 2,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-30T07:57:07.244327+00:00"
+      "editorial_retry_after": "2026-12-31T23:28:07.018086+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190900/task-eternal-a-museum-within-a-museum-open-architecture",
@@ -107,10 +107,10 @@
       "image_width": 2000,
       "image_height": 1324,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-29T19:57:06.065518+00:00",
-      "editorial_failure_count": 2,
+      "editorial_attempted_at": "2026-12-30T23:28:02.673316+00:00",
+      "editorial_failure_count": 3,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-30T19:57:06.065518+00:00"
+      "editorial_retry_after": "2027-01-01T23:28:02.673316+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/santa-maria-della-consolazione-foro-romano-restaurata",
@@ -179,15 +179,5 @@
       "editorial_failure_reason": "source_insufficient",
       "editorial_retry_after": "2027-01-01T06:27:54.030755+00:00"
     }
-  ],
-  "provider_cooldowns": {
-    "groq:openai/gpt-oss-120b": {
-      "reason": "configuration",
-      "until": 1798633428
-    },
-    "gemini:gemini-3.8-flash": {
-      "reason": "temporary",
-      "until": 1798612973
-    }
-  }
+  ]
 }
