@@ -59,14 +59,14 @@
       "language": "it",
       "source_language": "en",
       "source_title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
-      "editorial_status": "source_unavailable",
+      "editorial_status": "generation_deferred",
       "image_width": 2364,
       "image_height": 2364,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-27T22:18:15.615464+00:00",
-      "editorial_failure_count": 3,
-      "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-29T22:18:15.615464+00:00"
+      "editorial_attempted_at": "2026-12-30T06:27:53.953786+00:00",
+      "editorial_failure_count": 4,
+      "editorial_failure_reason": "invalid_output",
+      "editorial_retry_after": "2027-01-01T06:27:53.953786+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/legge-di-bilancio-2027-manovra-approvata-misure-cultura-e-turismo",
@@ -128,10 +128,10 @@
       "image_width": 1600,
       "image_height": 1143,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-29T07:07:42.669470+00:00",
-      "editorial_failure_count": 1,
+      "editorial_attempted_at": "2026-12-30T06:27:55.714455+00:00",
+      "editorial_failure_count": 2,
       "editorial_failure_reason": "invalid_output",
-      "editorial_retry_after": "2026-12-29T13:07:42.669470+00:00"
+      "editorial_retry_after": "2026-12-30T18:27:55.714455+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190751/snohetta-and-batlleiroig-to-design-liceu-mar-opera-venue-and-public-space-on-barcelonas-waterfront",
@@ -174,10 +174,20 @@
       "image_width": 2000,
       "image_height": 1500,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-27T22:18:15.779925+00:00",
+      "editorial_attempted_at": "2026-12-30T06:27:54.030755+00:00",
       "editorial_failure_count": 4,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-29T22:18:15.779925+00:00"
+      "editorial_retry_after": "2027-01-01T06:27:54.030755+00:00"
     }
-  ]
+  ],
+  "provider_cooldowns": {
+    "groq:openai/gpt-oss-120b": {
+      "reason": "configuration",
+      "until": 1798633428
+    },
+    "gemini:gemini-3.8-flash": {
+      "reason": "temporary",
+      "until": 1798612973
+    }
+  }
 }
