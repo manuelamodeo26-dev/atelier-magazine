@@ -19,10 +19,10 @@
       "image_width": 2364,
       "image_height": 2364,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-31T06:21:09.978555+00:00",
-      "editorial_failure_count": 1,
+      "editorial_attempted_at": "2026-12-31T19:49:58.635007+00:00",
+      "editorial_failure_count": 2,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-31T18:21:09.978555+00:00"
+      "editorial_retry_after": "2027-01-01T19:49:58.635007+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190996/luke-him-sau-educational-foundation-call-for-entries-green-journey-the-2nd-subtropical-sustainable-design-competition",
@@ -88,6 +88,29 @@
       "editorial_failure_count": 2,
       "editorial_failure_reason": "source_insufficient",
       "editorial_retry_after": "2026-12-31T23:28:07.018086+00:00"
+    },
+    {
+      "id": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
+      "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
+      "excerpt": "Dutch architecture studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan , creating a wide deck with seating to encourage passersby to linger. The cable-stayed bridge forms part of Baku's White City masterplan, an ongoing 220-hectare development led by Atkins and Foster + Partners that is transforming a former oil-refining area known as Black City into a mixed-use district. Spanning 230 metres, the bridge crosses 8th November Avenue to connect Fountain Square to the south and a shopping development to the north. Here are a plaza and a pair of retail and office blocks, named Twin Buildings, also by UNS . Photographs According to the studio's founder Ben van Berkel, the bridge was designed not only as a functional connection but also as an elevated social space with seating areas and viewpoints. \"We didn't want 'just a bridge',\" Van Berkel told Dezeen. \"Of course it gets you across 8th November Avenue, but we kept asking: why would anyone want to stay up there? So we brought a bit of the city's social life onto it,\" he added. \"You can pause, you can play, you can just enjoy the view. Getting from A to B is still part of it. It's just not the whole story anymore.\" UNS worked with German firm Werner Sobek on the structural engineering of the cable-stayed bridge, which is supported by a large, wishbone-shaped pylon at its centre. This pylon not only supports the steel trusses of the walkway, but was also designed to be a landmark and a signal of the wider area's transformation on approach from the airport. \"The defining gesture is the gentle bend of the pylon as it emerges from behind the Twin Buildings,\" said Van Berkel. \"On the approach from the international airport, it marks the district’s transformation from the former Black City, giving this wider urban change a recognisable architectural presence,\" he added. Atop the bridge, the deck has a variable width ranging from seven to 13 metres, widening at points intended as spaces to pause and viewpoints, supported by a series of benches at its centre. While the northern side of the bridge connects to the existing plaza, at the southern end, a viewing platform has been created alongside the sta",
+      "author": "Jon Astbury",
+      "category": "Architecture",
+      "source": "dezeen.com",
+      "date": "2026-12-31T11:00:00+00:00",
+      "url": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
+      "image": "https://static-2026.dezeen.com/uploads/2026/12/uns-baku-white-city-pedestrian-bridge-sq_dezeen_2364_col_1.jpg",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
+      "editorial_status": "source_unavailable",
+      "image_width": 2364,
+      "image_height": 2364,
+      "image_format": "webp",
+      "editorial_attempted_at": "2026-12-31T19:50:01.536251+00:00",
+      "editorial_failure_count": 1,
+      "editorial_failure_reason": "source_insufficient",
+      "editorial_retry_after": "2027-01-01T07:50:01.536251+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190900/task-eternal-a-museum-within-a-museum-open-architecture",

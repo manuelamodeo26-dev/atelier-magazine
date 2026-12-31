@@ -1,18 +1,18 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 7,
+  "editorial_queue_count": 8,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-31T06:21:22.963067+00:00",
+  "updated_at": "2026-12-31T19:50:01.642923+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 9,
-      "eligible_articles": 0,
+      "articles": 11,
+      "eligible_articles": 1,
       "error": ""
     },
     {
@@ -61,23 +61,45 @@
       "source": "exibart.com",
       "ok": true,
       "articles": 12,
-      "eligible_articles": 1,
+      "eligible_articles": 0,
       "error": ""
     },
     {
       "source": "finestresullarte.info",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 0,
       "error": ""
     }
   ],
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 36
+    "verified_count": 37
   },
   "articles": [
+    {
+      "id": "https://www.vogue.it/article/dakar-fashion-week-25-anni-sfilate-aeroporto",
+      "title": "La Dakar Fashion Week compie 25 anni e celebra il suo anniversario con una sfilata “aeorportuale”, tra tradizione e nuove visioni",
+      "excerpt": "Dalle passerelle all’aeroporto internazionale, fino ai nuovi spazi dedicati all’arte e al design, Dakar celebra la 25ª edizione della sua Fashion Week",
+      "author": "Sennait Ghebreab",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2026-12-31T06:51:37+00:00",
+      "url": "https://www.vogue.it/article/dakar-fashion-week-25-anni-sfilate-aeroporto",
+      "image": "https://compass-media.vogue.it/photos/6b2a9678f9044aa29d7d673f/16:9/w_1280,c_limit/GettyImages-2307864530.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp",
+      "editorial_summary": "La Dakar Fashion Week, fondata da Adama Paris, ha compiuto 25 anni questo dicembre, celebrando l’edizione anniversario intitolata *African Renaissance: Heritage, Innovation, Global Influence*. L’evento ha riunito 66 designer africani e della diaspora, offrendo sfilate, mostre e incontri che hanno messo in luce la creatività del continente. La manifestazione, ormai consolidata, è diventata una piattaforma professionale che collega i talenti africani ai mercati internazionali, dimostrando la sua rilevanza nel panorama della moda globale.\n\nNel 2025 alcune collezioni sono state presentate a bordo di piroghe senegalesi sull’Atlantico, mentre per il 25° anniversario la sfilata “aeorportuale” si è svolta sull’area aeroportuale di Blaise Diagne. I modelli sono scesi dalla scaletta di un aereo per attraversare una passerella allestita direttamente sull’area di imbarco, trasformando il luogo simbolo dei viaggi in un palcoscenico di creatività africana. L’evento ha attirato l’attenzione di media internazionali e ha evidenziato la capacità di Dakar di reinventare gli spazi.\n\n**La Dakar Fashion Week è un punto di riferimento per la sostenibilità, promuovendo la valorizzazione del lavoro artigianale e la scelta consapevole dei materiali, secondo la fondatrice Adama Paris.** Il tema della sostenibilità è stato approfondito anche nella mostra retrospettiva *25 Years of African Fashion* al Musée Théodore Monod, che ha documentato l’evoluzione della moda africana attraverso la storia della settimana. L’iniziativa ha sottolineato l’importanza di mantenere il legame tra designer, comunità e tradizioni culturali.\n\nTra i talenti in evidenza, la designer nigeriana Ejiro Amos Tafiri ha presentato collezioni che uniscono l’aso oke tradizionale a tessuti moderni come organza e pizzo, mentre Palesa Mokubung del Sudafrica ha mostrato abiti in off‑white e nero con motivi floreali e geometrici. Al Senegal, Adama Paris ha continuato a fondere influenze africane e occidentali, mentre Sisters of Afrika ha celebrato l’artigianato locale con tie‑dye e stampe vivaci. Queste opere hanno consolidato la reputazione della Dakar Fashion Week come incubatore di talenti e innovazione.",
+      "editorial_level": "standard",
+      "editorial_word_count": 311,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.exibart.com/arte-antica/a-roma-il-restauro-incontra-la-stampa-3d-cosi-rinasce-la-chiesa-di-santa-maria-della-consolazione/",
       "title": "A Roma il restauro incontra la stampa 3D: così rinasce la chiesa di Santa Maria della Consolazione",
@@ -884,8 +906,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-30T23:28:00.756141+00:00",
-      "image_retry_after": "2026-12-31T11:28:00.756141+00:00",
+      "image_attempted_at": "2026-12-31T19:49:44.060877+00:00",
+      "image_retry_after": "2027-01-01T07:49:44.060877+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
