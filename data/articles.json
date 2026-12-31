@@ -1,17 +1,17 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 8,
+  "editorial_queue_count": 7,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2026-12-30T23:28:07.101693+00:00",
+  "updated_at": "2026-12-31T06:21:22.963067+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 12,
+      "articles": 9,
       "eligible_articles": 0,
       "error": ""
     },
@@ -32,7 +32,7 @@
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 16,
+      "articles": 15,
       "eligible_articles": 0,
       "error": ""
     },
@@ -40,7 +40,7 @@
       "source": "dezeen.com",
       "ok": true,
       "articles": 18,
-      "eligible_articles": 1,
+      "eligible_articles": 2,
       "error": ""
     },
     {
@@ -75,7 +75,7 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 34
+    "verified_count": 36
   },
   "articles": [
     {
@@ -141,6 +141,28 @@
       "editorial_summary": "La Fédération de la Haute Couture et de la Mode ha ufficializzato il programma per le collezioni femminili di Alta Moda primavera estate 2027, previste a Parigi dal 25 al 28 gennaio. La manifestazione parigina seguirà direttamente la settimana maschile dedicata all'autunno inverno 2027 2028 e comprenderà complessivamente trentuno appuntamenti. Il calendario si aprirà la mattina del 25 gennaio con la sfilata di Schiaparelli alle ore 10:00, mentre la maison Aelis è stata indicata per chiudere ufficialmente la serie delle passerelle nel tardo pomeriggio del 28 gennaio.\n\nIl percorso delle quattro giornate vedrà stilisti affermati consolidare il proprio lavoro: Jonathan Anderson presenterà la sua terza prova sartoriale per Christian Dior, affiancato da Matthieu Blazy per Chanel e da Silvana Armani alla guida di Armani Privé. Duran Lantink proporrà invece la sua seconda collezione per Jean Paul Gaultier. Tra le assenze figurano Fendi e la maison Balenciaga, che ha recentemente nominato Martine Rose prima donna alla direzione creativa, mentre confermano il rientro in calendario Maison Margiela, Iris Van Herpen, Viktor&Rolf ed Elie Saab.\n\nLa sera del 26 gennaio alle ore 20:30 Atelier Versace tornerà ufficialmente sulle passerelle parigine con la prima collezione ideata dal nuovo direttore creativo Pieter Mulier per la linea fondata nel 1989 da Gianni Versace. **Il marchio italiano partecipa alla settimana della moda come divisione di 1913 Group, nuova denominazione assunta dal Gruppo Prada.** Il giorno seguente, mercoledì 27 gennaio alle 19:30, la maison Hermès presenterà il suo debutto assoluto nell'Alta Moda sotto la guida stilistica di Nadège Vanhée, direttrice del prêt-à-porter femminile dal 2014.\n\nIl calendario parigino accoglierà inoltre le collezioni di esordienti internazionali, con le sfilate previste per la creativa turca Dilara Findikoglu e per il marchio cinese Shuxuan G durante la giornata conclusiva. Accanto ai défilé di moda, diverse aziende mostreranno in città le nuove collezioni di Alta Gioielleria. Sebbene gli show dal vivo restino riservati agli addetti ai lavori del settore accreditati, il pubblico potrà seguire le sfilate in tempo reale tramite le dirette in live streaming trasmesse sui canali social ufficiali e sui portali dei marchi.",
       "editorial_level": "approfondimento",
       "editorial_word_count": 347,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.finestresullarte.info/attualita/santa-maria-della-consolazione-foro-romano-restaurata",
+      "title": "A Roma, il restauro recupera la bellezza di Santa Maria della Consolazione: restaurati stucchi, affreschi e dorature",
+      "excerpt": "Il restauro ha restituito luce e leggibilità alla ricca decorazione di Santa Maria della Consolazione al Foro Romano, a Roma. Grazie ai PNRR, sono stati recuperati la facciata, il presbiterio e gli apparati decorativi interni, con un’operazione che ha unito tecniche tradizionali e tecnologie innovative, tra cui la stampa 3D.",
+      "author": "Redazione",
+      "category": "Art & Culture",
+      "source": "finestresullarte.info",
+      "date": "2026-12-28T09:53:50+00:00",
+      "url": "https://www.finestresullarte.info/attualita/santa-maria-della-consolazione-foro-romano-restaurata",
+      "image": "https://www.finestresullarte.info/rivista/immagini/2026/fn/restauro-santa-maria-della-consolazione-facciata.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1600,
+      "image_height": 1143,
+      "image_format": "jpeg",
+      "editorial_summary": "A Roma, il restauro della chiesa di Santa Maria della Consolazione al Foro Romano ha restituito leggibilità all'apparato monumentale dell'edificio progettato nel tardo Cinquecento da Giacomo della Porta e proseguito nel Seicento da Martino Longhi il Vecchio. L'intervento, finanziato con le risorse del PNRR, ha affrontato il deterioramento provocato da polvere, particolato, fuliggine e infiltrazioni d'acqua. Le operazioni conservative hanno interessato la facciata, la volta, il presbiterio decorato da Cristoforo Roncalli detto il Pomarancio e le cappelle con dipinti di Giovanni Baglione, Marzio di Colantonio e Francesco Nappi.\n\nL'intervento esterno ha riguardato la facciata in travertino, scurita dagli agenti atmosferici, armonizzando il primo ordine seicentesco con quello superiore ottocentesco, oltre alla scalinata porosa del 1943. All'interno, le infiltrazioni avevano provocato fessurazioni, lesioni nell'abside e distacchi dell'apparato plastico. I restauratori hanno consolidato gli intonaci, riparato le fessure ed eseguito saggi stratigrafici per mappare le finiture originali. I vuoti negli stucchi sono stati colmati tramite calchi, mentre per le dorature la preparazione a bolo ha guidato le reintegrazioni con foglia d'oro e oro steso a pennello.\n\nSull'arcone della volta le mancanze anatomiche e vegetali di due figure femminili sono state integrate modellando a mano le porzioni perdute. **Per sostituire lo stemma della famiglia Riario e la figura angelica rimossi per il loro peso eccessivo, sono state realizzate riproduzioni in polistirolo resinato mediante stampa 3D.** L'angelo mancante è stato ricostruito specchiando l'esemplare opposto della volta, mentre per lo stemma è servito il manufatto originale; entrambi i pezzi leggeri sono stati rifiniti e dipinti a mano prima della ricollocazione finale.\n\nLe pitture sono state reintegrate distinguendo le parti autentiche dalle integrazioni. Il ministro Alessandro Giuli ha precisato che la chiesa rientra tra i centocinquanta cantieri conclusi dalla Soprintendenza Speciale di Roma con il PNRR. La soprintendente Daniela Porro ha ricordato le origini quattrocentesche del sito legato all'assistenza ai condannati della Rupe Tarpea. Infine, l'architetto della Soprintendenza Chiara Andreotti ha spiegato che l'impiego congiunto di tecniche tradizionali e tecnologie recenti ha consentito di conservare la materia storica rispettando le trasformazioni subite dalle superfici nel tempo.",
+      "editorial_level": "approfondimento",
+      "editorial_word_count": 340,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-21-v2"
     },
@@ -251,6 +273,31 @@
       "editorial_summary": "Le maison più potenti del lusso – Chanel, Dior, Louis Vuitton, Zegna e Gucci – hanno trasformato la sfilata itinerante in un appuntamento fisso, al di fuori dei tradizionali slot delle fashion week. Questo nuovo format attira le community globali con la stessa attenzione riservata agli show ufficiali, creando un’esperienza esclusiva per i top client. Tra i marchi più piccoli, solo Vivienne Westwood riesce a replicare questa strategia, dimostrando che il fenomeno non è limitato ai grandi gruppi nel panorama internazionale della moda.\n\nIl primo caso emblematico risale al 2007, quando Fendi ha presentato la collezione sulla Grande Muraglia cinese, ma allora rimaneva un’eccezione. Oggi quasi tutti i grandi nomi organizzano una tappa annuale in location scelte per ospitare i top client, che secondo Altagamma e Bain rappresentano circa il 48 % degli acquisti di beni personali di lusso. Chi non dispone di risorse per tali esperienze resta confinato nei calendari tradizionali di Milano e Parigi, accentuando il divario tra i big e gli altri.\n\n**Le fashion week di Parigi mantengono la presenza in calendario aggiungendo l’evento itinerante, mentre Milano adotta una logica di alternanza temporanea.** Chanel, Dior e Louis Vuitton continuano a programmare sfilate fuori sede, garantendo visibilità globale, mentre a Milano marchi come Zegna sfruttano lo show itinerante per celebrare anniversari o lanciare collezioni strategiche, per poi rientrare nel programma successivo. Questa dinamica consente a Prada, Dolce&Gabbana e Giorgio Armani di presidiare la settimana tradizionale, mantenendo un equilibrio tra eventi proprietari e quelli collettivi.\n\nIl risultato è un panorama più fluido: lo spazio lasciato libero dai big offre maggiore visibilità ai brand emergenti, ma richiede calendari leggibili e spazi accessibili per attrarre compratori. Milano, infatti, continua ad accogliere designer stranieri come Ralph Lauren, Thom Browne e Paul Smith, trasformandosi in una piattaforma di lancio. Se Parigi resta il punto di partenza dei grandi, la capacità di Milano di integrare eventi proprietari potrebbe ridefinire il ruolo delle fashion week nella strategia globale del lusso internazionale.",
       "editorial_level": "standard",
       "editorial_word_count": 324,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
+    {
+      "id": "https://www.archdaily.com/1190751/snohetta-and-batlleiroig-to-design-liceu-mar-opera-venue-and-public-space-on-barcelonas-waterfront",
+      "title": "Snøhetta e Batlleiroig progetta Liceu Mar, nuovo spazio culturale sul lungomare di Barcellona",
+      "excerpt": "A multidisciplinary team led by Snøhetta and Batlleiroig has been selected to design Liceu Mar, a new cultural venue for the Gran Teatre del Liceu, Barcelona's historic opera house . Located on the Moll d'Espanya in Port Vell, close to the city's historic center, the project covers a total development area of 46,000 square meters and combines a cultural building with the transformation of its urban surroundings. Liceu Mar is a collaboration between the Gran Teatre del Liceu and the Port of Barcelona and forms part of the second major transformation of Port Vell. The announcement came as Barcelona marked its year as World Capital of Architecture 2026 .",
+      "author": "Antonia Piñeiro",
+      "category": "Architecture",
+      "source": "archdaily.com",
+      "date": "2026-12-23T05:30:00+00:00",
+      "url": "https://www.archdaily.com/1190751/snohetta-and-batlleiroig-to-design-liceu-mar-opera-venue-and-public-space-on-barcelonas-waterfront",
+      "image": "https://images.adsttc.com/media/images/6b2b/353f/70ad/ec54/dd7e/f8a1/large_jpg/snohetta-and-batlleiroig_4.jpg?1797993829=",
+      "image_verified": true,
+      "language": "it",
+      "source_language": "en",
+      "source_title": "Snøhetta and Batlleiroig to Design Liceu Mar Opera Venue and Public Space on Barcelona's Waterfront",
+      "editorial_status": "ready",
+      "image_width": 2000,
+      "image_height": 945,
+      "image_format": "jpeg",
+      "editorial_title": "Snøhetta e Batlleiroig progetta Liceu Mar, nuovo spazio culturale sul lungomare di Barcellona",
+      "editorial_summary": "Il progetto Liceu Mar, realizzato da Snøhetta e Batlleiroig, nasce per trasformare il Moll d'Espanya in Port Vell, vicino al centro storico di Barcellona. Con un'area complessiva di 46.000 metri quadrati, la proposta unisce un edificio culturale a una rigenerazione urbana, integrando il nuovo teatro con spazi pubblici e percorsi pedonali. La collaborazione tra Gran Teatre del Liceu e il Porto di Barcellona segna la seconda grande trasformazione del porto, in concomitanza con l'annuncio della città come Capitale Mondiale dell'Architettura 2026.\n\nIl concorso internazionale di architettura e urbanistica ha ricevuto 55 proposte, di cui cinque team multidisciplinari sono stati invitati a sviluppare soluzioni. Il progetto selezionato, intitolato “Ona de Llum” (Onda di Luce), è stato valutato per qualità architettonica, esperienza utente, comfort, accessibilità, requisiti acustici, integrazione audiovisiva e innovazione. Il giuria ha sottolineato la sensibilità al paesaggio, l'integrazione urbana, la permeabilità spaziale e l'equilibrio tra identità architettonica e scala umana.\n\n**Il progetto considera l'edificio come un paesaggio, cercando continuità tra architettura e ambiente circostante, piuttosto che concepire il luogo come un oggetto isolato.** Il design dialoga con la topografia di Barcellona, il Mar Mediterraneo, il porto, le montagne e la città. L'edificio culturale occuperà dal 10 al 15% del sito, posizionando lo spazio pubblico al centro della strategia architettonica e urbana, creando nuovi luoghi di incontro e migliorando le connessioni pedonali.\n\nIl programma culturale prevede un Centro Internazionale per la Nuova Opera, attività educative e familiari tramite Petit Liceu, una stagione di danza regolare e un repertorio operistico che esplora formati e scale diverse. Gli spazi sono concepiti per essere accessibili, permeabili e flessibili, capaci di ospitare performance, apprendimento, attività creative e incontri quotidiani, adattandosi alle esigenze artistiche e sociali future. La gestione della trasformazione spazi pubblici è affidata al Porto di Barcellona, mentre BIMSA si occupa della costruzione dell'edificio culturale, in accordo con il consiglio comunale e il Gran Teatre del Liceu.",
+      "editorial_level": "standard",
+      "editorial_word_count": 314,
       "editorial_source_kind": "article_page",
       "editorial_quality_version": "2026-12-21-v2"
     },
