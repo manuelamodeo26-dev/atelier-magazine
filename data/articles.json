@@ -1,10 +1,10 @@
 {
   "editorial_rebuild_version": "2026-12-01-atelier-editorial-v4",
-  "editorial_queue_count": 7,
+  "editorial_queue_count": 6,
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2027-01-01T06:53:10.749194+00:00",
+  "updated_at": "2027-01-01T19:52:09.368221+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
@@ -75,9 +75,31 @@
   "language": "it",
   "image_verification": {
     "method": "HTTP, MIME, formato reale e risoluzione minima 1000x500",
-    "verified_count": 39
+    "verified_count": 40
   },
   "articles": [
+    {
+      "id": "https://www.vogue.it/article/swahili-fashion-week-2026-il-racconto-dell-evento",
+      "title": "Swahili Fashion Week 2026: a Dar es Salaam, la moda africana ha tutte le “porte aperte”",
+      "excerpt": "In Tanzania, la 19ª edizione della Swahili Fashion Week ha riunito oltre 60 designer provenienti da nove Paesi. Il racconto dell'evento, dalle parole del fondatore Mustafa Hassanali",
+      "author": "Sennait Ghebreab",
+      "category": "Fashion",
+      "source": "vogue.it",
+      "date": "2027-01-01T05:30:00+00:00",
+      "url": "https://www.vogue.it/article/swahili-fashion-week-2026-il-racconto-dell-evento",
+      "image": "https://compass-media.vogue.it/photos/6b2baa18d6c36801255bde5f/16:9/w_1280,c_limit/SDR_2966.jpg",
+      "image_verified": true,
+      "language": "it",
+      "editorial_status": "ready",
+      "image_width": 1280,
+      "image_height": 720,
+      "image_format": "webp",
+      "editorial_summary": "A inizio dicembre la diciannovesima edizione della Swahili Fashion Week si è svolta a Dar es Salaam, capitale economica della Tanzania. Fondata nel 2008 dallo stilista Mustafa Hassanali, la manifestazione ha radunato oltre sessanta creativi giunti da nove nazioni, comprendenti tra le altre Kenya, Uganda, Italia e Trinidad e Tobago. L'appuntamento ha valorizzato i manufatti tessili nazionali, in particolare le stoffe stampate kanga con motti tradizionali e le fantasie geometriche dei kitenge. Il tema scelto si è ispirato direttamente ai portali lignei di Zanzibar, simbolo di scambi.\n\nLa rassegna ha proposto occasioni commerciali accanto ai momenti di sfilata. Presso l'abitazione dell'ambasciatore italiano Giuseppe Seán Coppola è andato in scena il Pop-Up Shop Sundowner, ideato per favorire la vendita diretta dei capi e gli incontri con gli autori. Hassanali ha precisato che la crescita del settore richiede la gestione dell'intera catena produttiva, dalla raccolta del cotone sino all'abito finito, integrando supporti digitali. Il confronto professionale si è articolato tramite il Designers' Roundtable e il Tanzania Fashion Forum, affrontando passaggi specifici come la valorizzazione dell'eredità manifatturiera.\n\nDurante le giornate di studio gli intervenuti hanno esaminato la sostenibilità economica dell'artigianato locale. **Secondo Mustafa Hassanali le competenze manuali sopravvivono solo quando gli operatori ottengono un adeguato sostentamento economico e motivazioni per tramandarle.** La stilista Isagus ha mostrato la serie Trashion nella sede diplomatica francese, impiegando filtri di tè, capsule per bevande, supporti compatti e diapositive. Parallelamente Josephine Kisaka, fondatrice del marchio Jo Kisaka Fashion House in Uganda, ha rigenerato scarti di lavorazione tessile e indumenti usati per costruire nuovi prodotti nell'ambito della circolarità.\n\nNumerose realtà aziendali hanno illustrato modelli operativi legati alle risorse del territorio. Il marchio Noor Tribe, istituito dalla progettista italiana Guia Martinotti forte di un percorso lavorativo ventennale per Prada e Tom Ford, ha unito sartoria e maestranze locali. Nida Textiles Mills ha testimoniato il ruolo delle strutture industriali tanzaniane, mentre Pwani Pure Clothing ha impiegato sarte locali formate nel laboratorio cittadino per favorire l'indipendenza economica femminile. Infine African Touch, diretta dal dirigente Joel Feruzi, ha impiegato tessuti kanga per incentivare riflessioni sul patrimonio culturale continentale.",
+      "editorial_level": "standard",
+      "editorial_word_count": 345,
+      "editorial_source_kind": "article_page",
+      "editorial_quality_version": "2026-12-21-v2"
+    },
     {
       "id": "https://www.vogue.it/article/dakar-fashion-week-25-anni-sfilate-aeroporto",
       "title": "La Dakar Fashion Week compie 25 anni e celebra il suo anniversario con una sfilata “aeorportuale”, tra tradizione e nuove visioni",
@@ -953,8 +975,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2026-12-31T19:49:44.060877+00:00",
-      "image_retry_after": "2027-01-01T07:49:44.060877+00:00",
+      "image_attempted_at": "2027-01-01T19:51:42.673495+00:00",
+      "image_retry_after": "2027-01-02T07:51:42.673495+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""

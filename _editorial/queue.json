@@ -19,10 +19,10 @@
       "image_width": 2364,
       "image_height": 2364,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-31T19:49:58.635007+00:00",
-      "editorial_failure_count": 2,
+      "editorial_attempted_at": "2027-01-01T19:51:52.871728+00:00",
+      "editorial_failure_count": 3,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2027-01-01T19:49:58.635007+00:00"
+      "editorial_retry_after": "2027-01-03T19:51:52.871728+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190996/luke-him-sau-educational-foundation-call-for-entries-green-journey-the-2nd-subtropical-sustainable-design-competition",
@@ -48,27 +48,6 @@
       "editorial_retry_after": "2027-01-01T23:28:01.050889+00:00"
     },
     {
-      "id": "https://www.vogue.it/article/swahili-fashion-week-2026-il-racconto-dell-evento",
-      "title": "Swahili Fashion Week 2026: a Dar es Salaam, la moda africana ha tutte le “porte aperte”",
-      "excerpt": "In Tanzania, la 19ª edizione della Swahili Fashion Week ha riunito oltre 60 designer provenienti da nove Paesi. Il racconto dell'evento, dalle parole del fondatore Mustafa Hassanali",
-      "author": "Sennait Ghebreab",
-      "category": "Fashion",
-      "source": "vogue.it",
-      "date": "2027-01-01T05:30:00+00:00",
-      "url": "https://www.vogue.it/article/swahili-fashion-week-2026-il-racconto-dell-evento",
-      "image": "https://compass-media.vogue.it/photos/6b2baa18d6c36801255bde5f/16:9/w_1280,c_limit/SDR_2966.jpg",
-      "image_verified": true,
-      "language": "it",
-      "editorial_status": "source_unavailable",
-      "image_width": 1280,
-      "image_height": 720,
-      "image_format": "webp",
-      "editorial_attempted_at": "2027-01-01T06:53:05.924086+00:00",
-      "editorial_failure_count": 1,
-      "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2027-01-01T18:53:05.924086+00:00"
-    },
-    {
       "id": "https://www.finestresullarte.info/attualita/legge-di-bilancio-2027-manovra-approvata-misure-cultura-e-turismo",
       "title": "Legge di Bilancio 2027 approvata: ecco le misure per cultura e turismo",
       "excerpt": "Il Senato ha approvato in via definitiva la manovra per il 2027, con 107 voti favorevoli e 60 contrari. Tra le novità per la cultura l’estensione dell’Art Bonus, la stabilizzazione di personale del Ministero, la proroga per Ales, il Fondo per gli archivi delle donne e il recupero dei beni archivistici danneggiati dalle alluvioni. La dotazione del MiC è però rid",
@@ -84,10 +63,10 @@
       "image_width": 1600,
       "image_height": 822,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-30T23:28:07.018086+00:00",
-      "editorial_failure_count": 2,
+      "editorial_attempted_at": "2027-01-01T19:52:06.159384+00:00",
+      "editorial_failure_count": 3,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2026-12-31T23:28:07.018086+00:00"
+      "editorial_retry_after": "2027-01-03T19:52:06.159384+00:00"
     },
     {
       "id": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
@@ -107,10 +86,10 @@
       "image_width": 2364,
       "image_height": 2364,
       "image_format": "webp",
-      "editorial_attempted_at": "2026-12-31T19:50:01.536251+00:00",
-      "editorial_failure_count": 1,
+      "editorial_attempted_at": "2027-01-01T19:52:09.251623+00:00",
+      "editorial_failure_count": 2,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2027-01-01T07:50:01.536251+00:00"
+      "editorial_retry_after": "2027-01-02T19:52:09.251623+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190900/task-eternal-a-museum-within-a-museum-open-architecture",
@@ -160,9 +139,9 @@
     }
   ],
   "provider_cooldowns": {
-    "groq:openai/gpt-oss-20b": {
+    "groq:openai/gpt-oss-120b": {
       "reason": "configuration",
-      "until": 1798807986
+      "until": 1798854719
     }
   }
 }
