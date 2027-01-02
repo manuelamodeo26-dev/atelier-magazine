@@ -4,7 +4,7 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2027-01-02T06:10:40.720967+00:00",
+  "updated_at": "2027-01-02T13:48:05.773508+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
@@ -975,8 +975,8 @@
       "editorial_word_count": 348,
       "image_verified": false,
       "image": "",
-      "image_attempted_at": "2027-01-01T19:51:42.673495+00:00",
-      "image_retry_after": "2027-01-02T07:51:42.673495+00:00",
+      "image_attempted_at": "2027-01-02T13:48:05.632435+00:00",
+      "image_retry_after": "2027-01-03T01:48:05.632435+00:00",
       "image_width": 0,
       "image_height": 0,
       "image_format": ""
