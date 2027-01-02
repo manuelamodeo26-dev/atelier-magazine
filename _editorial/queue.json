@@ -42,10 +42,10 @@
       "image_width": 1728,
       "image_height": 2304,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-30T23:28:01.050889+00:00",
-      "editorial_failure_count": 3,
+      "editorial_attempted_at": "2027-01-02T06:10:40.473426+00:00",
+      "editorial_failure_count": 4,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2027-01-01T23:28:01.050889+00:00"
+      "editorial_retry_after": "2027-01-04T06:10:40.473426+00:00"
     },
     {
       "id": "https://www.finestresullarte.info/attualita/legge-di-bilancio-2027-manovra-approvata-misure-cultura-e-turismo",
@@ -109,10 +109,10 @@
       "image_width": 2000,
       "image_height": 1324,
       "image_format": "jpeg",
-      "editorial_attempted_at": "2026-12-30T23:28:02.673316+00:00",
-      "editorial_failure_count": 3,
+      "editorial_attempted_at": "2027-01-02T06:10:40.630770+00:00",
+      "editorial_failure_count": 4,
       "editorial_failure_reason": "source_insufficient",
-      "editorial_retry_after": "2027-01-01T23:28:02.673316+00:00"
+      "editorial_retry_after": "2027-01-04T06:10:40.630770+00:00"
     },
     {
       "id": "https://www.archdaily.com/1190750/yi-museum-warehouse-conversion-jk-design-office",
@@ -137,11 +137,5 @@
       "editorial_failure_reason": "source_insufficient",
       "editorial_retry_after": "2027-01-03T06:53:10.668257+00:00"
     }
-  ],
-  "provider_cooldowns": {
-    "groq:openai/gpt-oss-120b": {
-      "reason": "configuration",
-      "until": 1798854719
-    }
-  }
+  ]
 }

@@ -4,15 +4,15 @@
   "editorial_api_retry_after": "",
   "archive_reset_at": "2026-12-17T19:50:14.678Z",
   "archive_status": "active",
-  "updated_at": "2027-01-01T19:52:09.368221+00:00",
+  "updated_at": "2027-01-02T06:10:40.720967+00:00",
   "feeds_ok": 9,
   "feeds_total": 9,
   "feed_status": [
     {
       "source": "vogue.it",
       "ok": true,
-      "articles": 8,
-      "eligible_articles": 1,
+      "articles": 6,
+      "eligible_articles": 0,
       "error": ""
     },
     {
@@ -32,7 +32,7 @@
     {
       "source": "ad-italia.it",
       "ok": true,
-      "articles": 15,
+      "articles": 13,
       "eligible_articles": 0,
       "error": ""
     },
